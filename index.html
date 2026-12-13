@@ -1,35 +1,215 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>My Fab Academy Portfolio</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Rigden Nima's digital fabrication and maker portfolio.">
+<title>Rigden Nima | Maker Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fffdf8;color:#202020;font-family:'Space Grotesk',sans-serif}a{color:inherit;text-decoration:none}.top{height:31px;background:#202020;color:#fff;padding:0 5.5%;display:flex;justify-content:space-between;align-items:center;font:10px 'DM Mono',monospace;letter-spacing:.08em}.nav{height:76px;padding:0 5.5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e8e5dc}.logo{font-weight:700;font-size:15px}.logo b{color:#ff6c52;font-size:23px;margin-right:7px}.nav nav{display:flex;gap:30px;font-size:13px}.nav nav a:hover{color:#ff6c52}.contact-link{font-size:12px;border:1px solid #202020;border-radius:30px;padding:10px 17px}.hero{min-height:570px;padding:65px 7.5%;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;overflow:hidden}.eyebrow{font:10px 'DM Mono',monospace;letter-spacing:.09em;color:#65635c}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff6c52;margin-right:7px}.hero h1{font-size:clamp(50px,6.5vw,86px);line-height:.98;letter-spacing:-.075em;margin:27px 0}.coral{color:#ff6c52}.hero-text{font-size:17px;line-height:1.65;max-width:430px;color:#55534d}.actions{display:flex;align-items:center;gap:22px;margin-top:30px}.button{display:inline-flex;align-items:center;gap:25px;padding:15px 20px;border-radius:30px;font-size:13px;font-weight:600;background:#202020;color:white}.button:hover{background:#ff6c52}.text-link{font-size:12px;border-bottom:1px solid #aaa;padding-bottom:3px}.hero-note{font:11px 'DM Mono',monospace;margin-top:44px;color:#777}.hero-art{height:410px;position:relative;background:#f5eddf;border-radius:46% 54% 43% 57% / 55% 45% 55% 45%;display:flex;align-items:center;justify-content:center;transform:rotate(2deg);transition:transform .2s}.paper{width:250px;height:300px;background:#fffdf8;box-shadow:8px 12px #202020;transform:rotate(-7deg);position:relative;border:1px solid #202020;z-index:2}.grid{position:absolute;inset:0;background-image:linear-gradient(#e9e6dd 1px,transparent 1px),linear-gradient(90deg,#e9e6dd 1px,transparent 1px);background-size:20px 20px;opacity:.55}.doodle{position:absolute;width:100%;height:220px;top:26px;z-index:1}.paper-caption{position:absolute;bottom:17px;left:22px;font:14px 'DM Mono',monospace;line-height:1.3;z-index:2}.sun{position:absolute;width:110px;height:110px;background:#ffda5b;border-radius:50%;top:25px;right:25px}.orbit{position:absolute;border:2px dashed #ff6c52;border-radius:50%;width:330px;height:190px;transform:rotate(-33deg)}.orbit.two{width:390px;height:250px;border-color:#72bca0;transform:rotate(35deg)}.float{position:absolute;padding:16px 20px;font:14px 'DM Mono',monospace;line-height:1.15;box-shadow:4px 5px #202020;border:1px solid #202020;z-index:3;animation:bob 3s ease-in-out infinite}.yellow{background:#ffda5b;top:60px;left:22px;transform:rotate(-9deg)}.pink{background:#ff9bb2;bottom:54px;right:28px;transform:rotate(8deg);animation-delay:.7s}.art-label{position:absolute;font:9px 'DM Mono',monospace;letter-spacing:.12em}.toplabel{top:28px;left:35px}.bottomlabel{bottom:24px;left:45px}.star{position:absolute;font-size:32px;color:#ff6c52}.star.one{right:42px;top:145px}.star.two{left:60px;bottom:95px;color:#72bca0}@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -9px}}.ticker{background:#ffda5b;overflow:hidden;border-top:1px solid #202020;border-bottom:1px solid #202020;white-space:nowrap;padding:14px 0;font:12px 'DM Mono',monospace;letter-spacing:.07em}.ticker div{display:inline-block;animation:scroll 27s linear infinite}.ticker span{padding:0 22px;color:#ff6c52}@keyframes scroll{to{transform:translateX(-50%)}}.section{padding:95px 7.5%}.heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:35px}.section h2{font-size:clamp(36px,5vw,57px);letter-spacing:-.065em;line-height:1.05;margin:15px 0 0}.hand{color:#ff6c52;font-weight:500;font-style:italic}.heading>p{font-size:13px;line-height:1.6;color:#777}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.project{min-width:0}.visual{height:280px;position:relative;overflow:hidden;border:1px solid #202020;border-radius:4px}.v1{background:#d8efdc}.v2{background:#dce9ff}.v3{background:#f7e2d1}.num{position:absolute;top:17px;left:17px;font:10px 'DM Mono',monospace;z-index:3}.blob{position:absolute;width:220px;height:220px;background:#78bb8e;border-radius:48% 52% 61% 39%;top:55px;left:60px;transform:rotate(-20deg)}.machine{position:absolute;width:140px;height:115px;background:#fffdf8;border:3px solid #202020;left:50%;top:50%;transform:translate(-50%,-35%) rotate(-4deg);box-shadow:8px 8px #202020}.screen{background:#202020;color:#b8e4c4;margin:12px;width:110px;height:55px;display:flex;align-items:center;justify-content:center;font:11px 'DM Mono',monospace}.scribble{position:absolute;right:20px;bottom:24px;font-style:italic;font-size:18px;transform:rotate(-10deg)}.disc{position:absolute;width:180px;height:180px;border-radius:50%;background:#638ce7;left:35px;top:65px;border:2px solid #202020}.cube{position:absolute;width:100px;height:100px;background:#ff9bb2;right:40px;top:90px;border:2px solid #202020;transform:rotate(20deg);box-shadow:8px 8px #202020}.squiggle{position:absolute;bottom:30px;left:35px;font-size:65px;color:#ffb938}.sticker{position:absolute;right:15px;bottom:20px;background:#ffda5b;padding:13px;border:1px solid #202020;border-radius:50%;font:11px 'DM Mono',monospace;transform:rotate(12deg)}.ring{position:absolute;width:165px;height:165px;border:25px solid #aa8ce0;border-radius:50%;left:50px;top:55px}.shape{position:absolute;width:110px;height:120px;background:#ff9b62;right:30px;bottom:30px;clip-path:polygon(50% 0,100% 100%,0 80%)}.note{position:absolute;right:25px;top:30px;font:11px 'DM Mono',monospace;line-height:1.5;background:#fffdf8;padding:10px;transform:rotate(5deg)}.arrow{position:absolute;bottom:14px;right:17px;font-size:25px}.info{display:flex;justify-content:space-between;align-items:center;padding:18px 2px}.info h3{font-size:19px;margin:0 0 5px}.info p{font-size:12px;color:#777;margin:0}.circle{border:1px solid #202020;width:34px;height:34px;border-radius:50%;display:grid;place-items:center}.project:hover .circle{background:#202020;color:white}.tip{font:10px 'DM Mono',monospace;color:#777;margin-top:20px}.about{background:#f4f1e9;display:grid;grid-template-columns:1.1fr .9fr;gap:70px;align-items:center}.about-intro{font-size:17px;line-height:1.7;max-width:480px;margin-top:27px;color:#555}.tags{display:flex;gap:9px;flex-wrap:wrap;margin-top:28px}.tags span{font:10px 'DM Mono',monospace;border:1px solid #aaa;padding:9px 12px;border-radius:20px}.photo{height:310px;background:#ffda5b;border:2px solid #202020;display:grid;place-items:center;position:relative;transform:rotate(2deg);font:12px 'DM Mono',monospace;text-align:center;line-height:1.6}.photo b{position:absolute;right:20px;top:15px;font-size:40px;color:#ff6c52}.caption{font:10px 'DM Mono',monospace;color:#777;margin-top:18px}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-top:50px}.steps>div{border-top:1px solid #202020;padding:18px 15px 15px 0}.step-icon{font-size:25px;color:#ff6c52}.step-no{font:10px 'DM Mono',monospace;color:#888;float:right}.steps h3{font-size:20px;margin:23px 0 8px}.steps p{font-size:12px;line-height:1.6;color:#777;max-width:200px}.process-note{margin-top:38px;background:#d8efdc;padding:20px;font:13px 'DM Mono',monospace}.contact{background:#ff9bb2;padding:75px 7.5%;display:grid;grid-template-columns:1fr 1fr;gap:30px;position:relative;overflow:hidden}.contact h2{font-size:clamp(44px,6vw,70px);line-height:.98;letter-spacing:-.07em;margin:20px 0}.contact h2 span{color:#fffdf8}.contact-right{align-self:end;max-width:340px}.contact-right p{font-size:14px;line-height:1.7;margin-bottom:25px}.contact-doodle{position:absolute;right:40px;top:20px;font-size:90px;color:#ffda5b}footer{padding:22px 5.5%;display:flex;justify-content:space-between;font:9px 'DM Mono',monospace;letter-spacing:.05em}footer a:hover{color:#ff6c52}
-@media(max-width:800px){.nav{padding:0 5%}.nav nav{gap:14px}.hero{grid-template-columns:1fr;padding:55px 7%}.hero-art{height:350px;max-width:500px;width:100%;margin:auto}.section{padding:70px 7%}.cards{grid-template-columns:1fr 1fr}.project:last-child{grid-column:span 2}.about{grid-template-columns:1fr;gap:35px}.about-right{max-width:440px}.steps{grid-template-columns:1fr 1fr}.contact{grid-template-columns:1fr}footer{gap:15px;flex-wrap:wrap}}@media(max-width:520px){.top{font-size:8px;padding:0 4%}.nav{height:65px}.logo{font-size:12px}.nav nav{display:none}.contact-link{font-size:11px}.hero h1{font-size:56px}.hero-text{font-size:15px}.hero-art{height:300px}.paper{width:205px;height:255px}.doodle{height:180px;top:15px}.heading{display:block}.cards{grid-template-columns:1fr}.project:last-child{grid-column:auto}.visual{height:260px}.steps{grid-template-columns:1fr 1fr}.contact h2{font-size:55px}footer{font-size:8px}}
+:root{--bg:#080a0e;--panel:#11151c;--panel2:#171d26;--ink:#f4f2e9;--muted:#a0a7b2;--line:#303946;--gold:#edc46d;--gold2:#ffdf91;--lime:#d7f36a;--blue:#8ab7ff;--pink:#ff9dba}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:82px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Space Grotesk',sans-serif}
+a{color:inherit;text-decoration:none}
+button,a{-webkit-tap-highlight-color:transparent}
+.topline{height:34px;padding:0 6vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #202833;color:#8c95a2;font:10px 'DM Mono',monospace;letter-spacing:.1em}
+.nav{height:65px;padding:0 6vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #202833;background:rgba(8,10,14,.9);position:sticky;top:0;z-index:20;backdrop-filter:blur(12px)}
+.brand{font-size:13px;font-weight:700;letter-spacing:.06em}.brand-mark{color:var(--gold);font-size:20px;margin-right:8px;vertical-align:-2px}
+.nav-links{display:flex;gap:26px;color:#c3c8d0;font:11px 'DM Mono',monospace}.nav-links a:hover{color:var(--gold)}
+.nav-tag{font:10px 'DM Mono',monospace;color:var(--gold);border:1px solid #655432;padding:8px 12px;border-radius:20px}
+.hero{min-height:calc(100vh - 99px);padding:75px 7vw 65px;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:46px 46px}
+.hero:before{content:"";position:absolute;width:600px;height:450px;left:50%;top:44%;transform:translate(-50%,-50%);background:radial-gradient(ellipse,rgba(181,132,47,.13),transparent 68%);pointer-events:none}
+.hero-content{position:relative;z-index:1;max-width:820px}
+.kicker{font:10px 'DM Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime);margin-right:9px}
+.hero h1{font-size:clamp(48px,8vw,100px);line-height:.94;letter-spacing:-.075em;margin:25px 0 22px;font-weight:600}
+.hero h1 span{color:var(--gold)}
+.hero-copy{max-width:560px;margin:0 auto;color:#b1b8c2;font-size:16px;line-height:1.75}
+.coin-instruction{margin-top:42px;color:#7e8794;font:10px 'DM Mono',monospace;letter-spacing:.15em;text-transform:uppercase}
+.coins{display:flex;justify-content:center;align-items:flex-start;gap:clamp(28px,7vw,90px);margin:28px auto 0;position:relative;z-index:2}
+.coin-link{display:flex;flex-direction:column;align-items:center;gap:14px;min-width:104px}
+.coin{width:116px;height:116px;border-radius:50%;display:grid;place-items:center;position:relative;background:linear-gradient(135deg,#ffe9a7 0%,#bd8b36 19%,#f8d987 38%,#9c6d25 55%,#f4d17c 72%,#a9782c 100%);box-shadow:0 12px 26px #000b,0 0 0 2px #8e6529,0 0 0 5px #342719,0 0 0 7px #d0a34b, inset 0 2px 5px #fff9;transition:transform .35s,box-shadow .35s;animation:coinFloat 4.3s ease-in-out infinite}
+.coin:before{content:"";position:absolute;inset:9px;border-radius:50%;border:1px solid rgba(89,57,13,.75);box-shadow:inset 0 0 0 3px rgba(255,244,195,.4),inset 0 0 20px #754c1c55}
+.coin:after{content:"";position:absolute;inset:17px;border-radius:50%;border:1px dashed rgba(75,49,13,.55)}
+.coin-link:nth-child(2) .coin{animation-delay:-1.4s}.coin-link:nth-child(3) .coin{animation-delay:-2.8s}
+.coin-icon{width:43px;height:43px;position:relative;z-index:1;color:#382710;filter:drop-shadow(0 1px 0 #fff6)}
+.coin-icon svg{width:100%;height:100%;display:block}
+.coin-link:hover .coin,.coin-link:focus-visible .coin{transform:translateY(-12px) rotateY(18deg) rotateZ(-5deg) scale(1.06);box-shadow:0 22px 35px #000c,0 0 0 2px #a77d32,0 0 0 5px #342719,0 0 0 7px #f2cf79,0 0 28px #e8b84b55,inset 0 2px 5px #fff9}
+.coin-label{font-size:13px;font-weight:600;letter-spacing:.03em}.coin-sub{font:9px 'DM Mono',monospace;color:#7e8794;letter-spacing:.1em;text-transform:uppercase;margin-top:-9px}
+@keyframes coinFloat{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-13px) rotate(4deg)}}
+.hero-bottom{position:absolute;bottom:22px;left:7vw;right:7vw;display:flex;justify-content:space-between;color:#66717e;font:9px 'DM Mono',monospace;letter-spacing:.12em}
+.section{padding:100px 8vw;border-top:1px solid #202833}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:25px;margin-bottom:38px}
+.eyebrow{font:10px 'DM Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+h2{font-size:clamp(36px,5vw,62px);line-height:1;letter-spacing:-.065em;margin:14px 0 0;font-weight:600}
+.section-intro{max-width:350px;color:#a7afbb;font-size:13px;line-height:1.7;margin:0}
+.about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:55px;align-items:start}
+.about-copy{font-size:16px;line-height:1.85;color:#c0c6ce;max-width:650px}
+.about-copy strong{color:var(--ink);font-weight:600}
+.skill-list{display:flex;flex-wrap:wrap;gap:9px;margin-top:25px}
+.skill-list span{border:1px solid #394351;border-radius:30px;padding:9px 13px;font:10px 'DM Mono',monospace;color:#d2d8df}
+.experience-card{border:1px solid #394351;background:linear-gradient(145deg,#171e27,#0f1319);padding:24px;border-radius:8px}
+.experience-card .small{font:9px 'DM Mono',monospace;color:var(--gold);letter-spacing:.14em}
+.experience-card h3{font-size:22px;margin:12px 0 8px}
+.experience-card p{font-size:12px;line-height:1.75;color:#aeb6c1;margin:0}
+.experience-card .role{margin-top:14px;padding-top:14px;border-top:1px solid #303946;color:#e5d4aa;font:10px 'DM Mono',monospace}
+.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.project-card{background:var(--panel);border:1px solid #303946;border-radius:8px;overflow:hidden;transition:transform .25s,border-color .25s}
+.project-card:hover{transform:translateY(-5px);border-color:#a47b37}
+.project-art{height:190px;position:relative;overflow:hidden;display:grid;place-items:center}
+.art-waste{background:#1d3027}.art-plant{background:#1c2b31}.art-plotter{background:#2b2438}
+.project-art .art-index{position:absolute;top:15px;left:16px;font:9px 'DM Mono',monospace;letter-spacing:.13em;color:#d5dbe1}
+.waste-bin{display:flex;gap:11px;align-items:end}.bin{width:54px;height:70px;border:2px solid #b9d6a4;border-top:7px solid #b9d6a4;border-radius:5px 5px 10px 10px;position:relative}.bin:after{content:"";position:absolute;width:16px;height:16px;border:2px solid #b9d6a4;border-radius:50%;top:20px;left:17px}.bin:nth-child(2){height:88px;border-color:#e9c56c;border-top-color:#e9c56c}.bin:nth-child(2):after{border-color:#e9c56c}
+.plant-pot{width:76px;height:52px;background:#b86f50;clip-path:polygon(5% 0,95% 0,82% 100%,18% 100%);position:absolute;bottom:37px}.plant-stem{position:absolute;width:4px;height:78px;background:#a9d18e;bottom:83px;border-radius:5px}.leaf{position:absolute;width:32px;height:18px;background:#8cc58c;border-radius:100% 0 100% 0}.leaf.l1{bottom:126px;left:calc(50% - 31px);transform:rotate(20deg)}.leaf.l2{bottom:145px;left:calc(50% + 1px);transform:rotate(75deg) scaleX(-1)}.leaf.l3{bottom:100px;left:calc(50% + 2px);transform:rotate(-5deg)}
+.plotter{width:150px;height:105px;border:3px solid #d2b9ff;position:relative;border-radius:4px;transform:perspective(250px) rotateX(8deg)}.plotter:before{content:"";position:absolute;top:12px;left:12px;right:12px;height:2px;background:#d2b9ff}.plotter:after{content:"";position:absolute;top:13px;left:50%;height:68px;width:2px;background:#d2b9ff}.pen{position:absolute;width:6px;height:37px;background:#ff9dba;top:15px;left:calc(50% - 2px);z-index:2;transform:rotate(12deg)}
+.project-body{padding:21px}.project-meta{display:flex;justify-content:space-between;gap:8px;color:var(--gold);font:9px 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase}.project-body h3{font-size:21px;line-height:1.1;letter-spacing:-.04em;margin:13px 0 9px}.project-body p{color:#aab2bd;font-size:12px;line-height:1.7;min-height:62px;margin:0}.project-link{display:inline-block;margin-top:17px;color:var(--lime);font:10px 'DM Mono',monospace}
+.project-detail{margin-top:28px;border:1px solid #303946;background:#0e1218;border-radius:8px;padding:30px;scroll-margin-top:88px}
+.detail-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}.detail-top h3{font-size:clamp(25px,3vw,36px);margin:9px 0 0;letter-spacing:-.05em}.status{font:9px 'DM Mono',monospace;color:var(--lime);border:1px solid #52652a;border-radius:30px;padding:8px 10px;white-space:nowrap}
+.detail-summary{color:#b3bbc5;line-height:1.8;font-size:13px;max-width:850px;margin:18px 0 26px}
+.detail-columns{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.detail-box{border:1px solid #303946;border-radius:6px;padding:19px;background:#121821}
+.detail-box h4{font:10px 'DM Mono',monospace;color:var(--gold);text-transform:uppercase;letter-spacing:.12em;margin:0 0 11px}
+.detail-box p,.detail-box li{font-size:12px;line-height:1.75;color:#adb6c1}
+.detail-box p{margin:0}.detail-box ul{margin:0;padding-left:18px}
+.add-your-work{margin-top:17px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.work-space{min-height:150px;border:1px dashed #556171;border-radius:6px;padding:20px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:repeating-linear-gradient(135deg,#111720,#111720 10px,#131a23 10px,#131a23 20px)}
+.work-space strong{font:10px 'DM Mono',monospace;color:#e6cb8b;letter-spacing:.12em}
+.work-space span{font-size:11px;color:#8793a1;line-height:1.6;margin-top:9px;max-width:280px}
+.work-space .plus{font-size:25px;color:#8a98a8;margin-bottom:8px}
+.notes-area{margin-top:17px;border:1px solid #303946;background:#121821;border-radius:6px;padding:20px}
+.notes-area h4{font:10px 'DM Mono',monospace;color:var(--gold);letter-spacing:.12em;margin:0 0 8px}
+.notes-area p{font-size:12px;line-height:1.7;color:#8f9aa8;margin:0}
+.process{background:#0c1016}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:37px}
+.process-step{border-top:1px solid #424d5c;padding:18px 8px 0 0}
+.process-step .number{font:10px 'DM Mono',monospace;color:var(--gold)}
+.process-step h3{font-size:19px;margin:17px 0 7px}.process-step p{color:#9fa9b6;font-size:11px;line-height:1.7;margin:0}
+.footer{padding:25px 7vw;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#727e8c;font:9px 'DM Mono',monospace;letter-spacing:.1em;border-top:1px solid #202833}
+.footer a{color:var(--gold)}
+@media(max-width:850px){.hero{min-height:740px}.about-grid{grid-template-columns:1fr;gap:28px}.project-grid{grid-template-columns:1fr 1fr}.project-card:last-child{grid-column:span 2}.section-head{align-items:flex-start;flex-direction:column}.section-intro{max-width:600px}.process-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.topline{font-size:8px;padding:0 4vw}.nav{padding:0 4vw;height:58px}.brand{font-size:11px}.nav-links{gap:13px;font-size:9px}.nav-tag{display:none}.hero{min-height:690px;padding:60px 5vw 70px}.hero h1{font-size:55px}.hero-copy{font-size:14px}.coins{gap:13px;margin-top:26px}.coin-link{min-width:88px;gap:11px}.coin{width:88px;height:88px}.coin-icon{width:32px;height:32px}.coin-label{font-size:11px}.coin-sub{font-size:7px}.hero-bottom{font-size:7px;left:5vw;right:5vw}.section{padding:75px 6vw}.project-grid{grid-template-columns:1fr}.project-card:last-child{grid-column:auto}.project-art{height:180px}.detail-columns,.add-your-work{grid-template-columns:1fr}.project-detail{padding:18px}.detail-top{flex-direction:column}.process-grid{grid-template-columns:1fr 1fr}.footer{font-size:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
-<div class="top"><span>FAB ACADEMY APPLICATION / PORTFOLIO</span><span>DESIGN · MAKE · LEARN</span></div>
-<header class="nav"><a class="logo" href="#home"><b>✳</b> MY MAKER LOG</a><nav><a href="#projects">Projects</a><a href="#about">About</a><a href="#process">My process</a></nav><a class="contact-link" href="#contact">Say hello ↗</a></header>
+<div class="topline"><span>RIGDEN NIMA / MAKER PORTFOLIO</span><span>BHUTAN · DESIGN / MAKE / LEARN</span></div>
+<header class="nav">
+  <a class="brand" href="#home"><span class="brand-mark">✳</span>MAKER LOG</a>
+  <nav class="nav-links"><a href="#home">HOME</a><a href="#about">ABOUT</a><a href="#projects">PROJECTS</a></nav>
+  <span class="nav-tag">FAB ACADEMY PORTFOLIO</span>
+</header>
 <main>
-<section class="hero" id="home"><div><div class="eyebrow"><span class="dot"></span>A WORK IN PROGRESS</div><h1>Curious mind.<br><span class="coral">Busy hands.</span></h1><p class="hero-text">I like figuring out how things work, making ideas real, and learning from the bits that don't go to plan.</p><div class="actions"><a class="button" href="#projects">See what I'm making ↓</a><a class="text-link" href="#about">A little about me ↗</a></div><div class="hero-note">✎ Student maker · Bhutan</div></div>
-<div class="hero-art"><div class="art-label toplabel">IDEAS → THINGS</div><div class="sun"></div><div class="orbit"></div><div class="orbit two"></div><div class="float yellow">MAKE<br>STUFF!</div><div class="paper"><div class="grid"></div><svg class="doodle" viewBox="0 0 300 220" aria-label="Hand drawn light bulb"><path d="M102 164 C86 145 72 123 76 94 C81 54 115 31 153 36 C190 40 216 69 213 107 C211 132 194 151 180 165 L178 185 L108 185 Z" fill="#ffda5b" stroke="#202020" stroke-width="5"/><path d="M112 185 L175 185 M116 198 L170 198 M126 211 L159 211" stroke="#202020" stroke-width="5" stroke-linecap="round"/><path d="M145 66 L145 104 M126 85 L145 104 L164 85" fill="none" stroke="#202020" stroke-width="5" stroke-linecap="round"/></svg><div class="paper-caption">A little spark<br>of an idea ✦</div></div><div class="float pink">TRY<br>AGAIN ↻</div><div class="art-label bottomlabel">SKETCH / TEST / REPEAT</div><span class="star one">✳</span><span class="star two">✦</span></div></section>
-<div class="ticker"><div>THINK IT <span>✳</span> SKETCH IT <span>✳</span> BUILD IT <span>✳</span> BREAK IT <span>✳</span> FIX IT <span>✳</span> LEARN SOMETHING <span>✳</span> THINK IT <span>✳</span> SKETCH IT <span>✳</span> BUILD IT <span>✳</span> BREAK IT <span>✳</span> FIX IT <span>✳</span> LEARN SOMETHING <span>✳</span></div></div>
-<section class="section" id="projects"><div class="heading"><div><div class="eyebrow">THE THINGS I'M WORKING ON</div><h2>Projects <span class="hand">in progress.</span></h2></div><p>Three ideas, lots of experiments.<br>Click in and follow the journey.</p></div><div class="cards">
-<a class="project" href="#project-one"><div class="visual v1"><span class="num">01 / EXPLORE</span><div class="blob"></div><div class="machine"><div class="screen">IDEA<br>IN → OUT</div></div><span class="scribble">hmm...<br>what if?</span><span class="arrow">↗</span></div><div class="info"><div><h3>Project One</h3><p>My idea, design & build story</p></div><span class="circle">↗</span></div></a>
-<a class="project" href="#project-two"><div class="visual v2"><span class="num">02 / EXPERIMENT</span><div class="disc"></div><div class="cube"></div><div class="squiggle">〰</div><span class="sticker">MADE<br>BY ME!</span><span class="arrow">↗</span></div><div class="info"><div><h3>Project Two</h3><p>Trying something new</p></div><span class="circle">↗</span></div></a>
-<a class="project" href="#project-three"><div class="visual v3"><span class="num">03 / MAKE</span><div class="ring"></div><div class="shape"></div><div class="note">sketch →<br>prototype →<br>better version</div><span class="arrow">↗</span></div><div class="info"><div><h3>Project Three</h3><p>From rough sketch to real thing</p></div><span class="circle">↗</span></div></a></div><p class="tip">✎ Replace the project names, shapes, photos and descriptions with your own work.</p></section>
-<section class="section about" id="about"><div><div class="eyebrow">A HUMAN BEHIND THE PROJECTS</div><h2>Hi, I'm <span class="hand">[Your name].</span></h2><p class="about-intro">I'm a student from Bhutan who enjoys learning by doing. I'm interested in technology, design, and making useful things from scratch.</p><div class="tags"><span>Curious</span><span>Learning as I go</span><span>Hands-on</span></div></div><div class="about-right"><div class="photo">YOUR PHOTO<br>OR A HAND-DRAWN<br>SELF PORTRAIT GOES HERE <b>✳</b></div><div class="caption">Not an expert. Just someone who likes to make things.</div></div></section>
-<section class="section" id="process"><div class="eyebrow">HOW I GET FROM IDEA TO OBJECT</div><h2>My process <span class="hand">isn't always neat.</span></h2><div class="steps"><div><span class="step-icon">✎</span><span class="step-no">01</span><h3>Sketch</h3><p>Put the idea on paper. Think through what it might do.</p></div><div><span class="step-icon">⌘</span><span class="step-no">02</span><h3>Design</h3><p>Try it in CAD, draw circuits, and plan the parts.</p></div><div><span class="step-icon">⚙</span><span class="step-no">03</span><h3>Make</h3><p>Fabricate, assemble, code, and see what happens.</p></div><div><span class="step-icon">↻</span><span class="step-no">04</span><h3>Improve</h3><p>Test it, write down what went wrong, and try again.</p></div></div><div class="process-note">The mistakes are part of the project too. <span>★</span></div></section>
-<section class="section" id="project-one"><div class="eyebrow">PROJECT 01 / ADD YOUR CATEGORY</div><h2>Project One <span class="hand">[your title].</span></h2><p class="hero-text">Write about your idea, what you designed, and what you learned. Add your own sketches and photos below.</p><div class="photo" style="margin-top:25px;transform:none">ADD YOUR HAND-DRAWN SKETCH OR PROJECT PHOTO HERE</div></section>
-<section class="section" id="project-two" style="background:#dce9ff"><div class="eyebrow">PROJECT 02 / ADD YOUR CATEGORY</div><h2>Project Two <span class="hand">[your title].</span></h2><p class="hero-text">Describe the problem, your first design, the materials you used, and how you tested it.</p><div class="photo" style="margin-top:25px;transform:none">ADD YOUR DESIGN, NOTES OR MAKING PHOTOS HERE</div></section>
-<section class="section" id="project-three" style="background:#f7e2d1"><div class="eyebrow">PROJECT 03 / ADD YOUR CATEGORY</div><h2>Project Three <span class="hand">[your title].</span></h2><p class="hero-text">Tell the story of your project. What worked, what did not work, and what would you change?</p><div class="photo" style="margin-top:25px;transform:none">ADD YOUR PROCESS AND FINAL RESULT PHOTOS HERE</div></section>
-<section class="contact" id="contact"><div><div class="eyebrow">THANKS FOR STOPPING BY</div><h2>Let's make<br><span>something good.</span></h2></div><div class="contact-right"><p>This portfolio is a record of ideas, experiments, and things I learn along the way.</p><a class="button" href="mailto:your-email@example.com">Get in touch ↗</a></div><div class="contact-doodle">✳</div></section>
-</main><footer><span>MY MAKER LOG © 2026</span><span>MADE WITH CURIOSITY, IN BHUTAN</span><a href="#home">BACK TO TOP ↑</a></footer>
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="kicker"><span class="live-dot"></span> A STUDENT MAKER FROM BHUTAN</div>
+    <h1>Ideas are just<br><span>the beginning.</span></h1>
+    <p class="hero-copy">I enjoy exploring how things work, testing ideas, and turning sketches into real objects. This is where I keep the projects, experiments, and lessons along the way.</p>
+    <div class="coin-instruction">Choose a coin to explore</div>
+  </div>
+  <div class="coins" aria-label="Main navigation">
+    <a class="coin-link" href="#home" aria-label="Go to home">
+      <span class="coin coin-home"><span class="coin-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 22 24 8l17 14"/><path d="M12 20v20h24V20"/><path d="M20 40V27h8v13"/></svg></span></span>
+      <span class="coin-label">Home</span><span class="coin-sub">Start here</span>
+    </a>
+    <a class="coin-link" href="#about" aria-label="Go to about me">
+      <span class="coin coin-about"><span class="coin-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><circle cx="24" cy="16" r="8"/><path d="M8 41c1-9 7-14 16-14s15 5 16 14"/></svg></span></span>
+      <span class="coin-label">About me</span><span class="coin-sub">The person</span>
+    </a>
+    <a class="coin-link" href="#projects" aria-label="Go to projects">
+      <span class="coin coin-projects"><span class="coin-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="m24 6 18 10v16L24 42 6 32V16L24 6Z"/><path d="m6 16 18 10 18-10M24 26v16M15 11l18 10"/></svg></span></span>
+      <span class="coin-label">Projects</span><span class="coin-sub">Things I make</span>
+    </a>
+  </div>
+  <div class="hero-bottom"><span>PORTFOLIO / 2026</span><span>SCROLL TO EXPLORE ↓</span></div>
+</section>
+
+<section class="section" id="about">
+  <div class="section-head"><div><div class="eyebrow">01 / A LITTLE ABOUT ME</div><h2>Curious by nature.<br>Learning by making.</h2></div><p class="section-intro">A little background, the skills I am building, and the experiences that have shaped my interest in digital fabrication.</p></div>
+  <div class="about-grid">
+    <div>
+      <p class="about-copy">Hi, I'm <strong>Rigden Nima</strong>, a student from Bhutan interested in technology, design, electronics, and digital fabrication. I like learning how different parts work together, from a circuit on a breadboard to a finished prototype. I am still learning, and I want this portfolio to show the real process: the first sketch, the attempts that do not work, the changes I make, and what I learn from them.</p>
+      <p class="about-copy">I have explored Arduino, sensors, motor control, circuit building, and 3D design. I am especially interested in projects where I can combine physical making with programming.</p>
+      <div class="skill-list"><span>ARDUINO</span><span>ELECTRONICS</span><span>FUSION 360</span><span>CAD DESIGN</span><span>PROTOTYPING</span><span>PROGRAMMING</span></div>
+    </div>
+    <aside class="experience-card">
+      <div class="small">A BIT OF MY EXPERIENCE</div>
+      <h3>Solar Furnace / TechTrek</h3>
+      <p>I was part of a team developing a solar furnace. My work focused on circuit building and simulation, exploring how the controller, sensors, and moving parts could work together.</p>
+      <div class="role">MY CONTRIBUTION · CIRCUITS & SIMULATION</div>
+    </aside>
+  </div>
+</section>
+
+<section class="section" id="projects">
+  <div class="section-head"><div><div class="eyebrow">02 / IDEAS & PROJECTS</div><h2>Things to <span style="color:var(--gold)">make real.</span></h2></div><p class="section-intro">Three project directions with room for the actual design process. Open each one to see its purpose, proposed build, and documentation spaces.</p></div>
+  <div class="project-grid">
+    <article class="project-card"><div class="project-art art-waste"><span class="art-index">PROJECT / 01</span><div class="waste-bin"><div class="bin"></div><div class="bin"></div></div></div><div class="project-body"><div class="project-meta"><span>MECHANICAL / ELECTRONICS</span><span>01</span></div><h3>Smart Waste Sorter</h3><p>A small sorting prototype that identifies metal objects and directs them into a separate container.</p><a class="project-link" href="#waste-sorter">VIEW PROJECT DETAILS ↗</a></div></article>
+    <article class="project-card"><div class="project-art art-plant"><span class="art-index">PROJECT / 02</span><div class="plant-stem"></div><div class="leaf l1"></div><div class="leaf l2"></div><div class="leaf l3"></div><div class="plant-pot"></div></div><div class="project-body"><div class="project-meta"><span>SENSORS / AUTOMATION</span><span>02</span></div><h3>Plant Care System</h3><p>A device that checks soil moisture and waters a plant when the soil becomes too dry.</p><a class="project-link" href="#plant-care">VIEW PROJECT DETAILS ↗</a></div></article>
+    <article class="project-card"><div class="project-art art-plotter"><span class="art-index">PROJECT / 03</span><div class="plotter"><div class="pen"></div></div></div><div class="project-body"><div class="project-meta"><span>CAD / MOTION CONTROL</span><span>03</span></div><h3>Drawing Robot</h3><p>A computer-controlled pen plotter that turns a digital drawing into a physical sketch.</p><a class="project-link" href="#drawing-robot">VIEW PROJECT DETAILS ↗</a></div></article>
+  </div>
+
+  <article class="project-detail" id="waste-sorter">
+    <div class="detail-top"><div><div class="eyebrow">PROJECT 01 / SMART WASTE SORTER</div><h3>A small step towards better sorting.</h3></div><span class="status">PROJECT CONCEPT / TO DEVELOP</span></div>
+    <p class="detail-summary">The aim is to make a desktop prototype that separates metal objects from non-metal objects. The first version will keep the task simple: detect an object, identify whether it is metal, and move a small gate so the object falls into the correct container. This is a starting design that can be improved after testing.</p>
+    <div class="detail-columns">
+      <div class="detail-box"><h4>What problem am I exploring?</h4><p>Sorting mixed waste can be confusing and time-consuming. This prototype explores how a simple automated system could help separate one material type at a time.</p></div>
+      <div class="detail-box"><h4>How could it work?</h4><ul><li>An IR sensor detects an object at the entry.</li><li>An inductive sensor checks whether it is metal.</li><li>An Arduino reads the sensor signals.</li><li>A servo-operated flap directs the object to a collection bin.</li></ul></div>
+      <div class="detail-box"><h4>Possible tools & materials</h4><p>Arduino, IR sensor, inductive proximity sensor, servo motor, jumper wires, external power supply, and a frame made from laser-cut or 3D-printed parts.</p></div>
+      <div class="detail-box"><h4>What I want to learn</h4><p>Sensor testing, servo control, designing a moving mechanism, making a stable enclosure, and improving the prototype based on repeated tests.</p></div>
+    </div>
+    <div class="add-your-work"><div class="work-space"><div class="plus">＋</div><strong>ADD HAND-DRAWN SKETCH</strong><span>Replace this box with a photo or scan of your first idea, labelled parts, and measurements.</span></div><div class="work-space"><div class="plus">＋</div><strong>ADD CAD / CIRCUIT DESIGN</strong><span>Add your Fusion 360 model, wiring diagram, and notes about the components.</span></div></div>
+    <div class="notes-area"><h4>MY BUILD NOTES & EXPERIENCE</h4><p>Write in your own words: what you tried, what worked, what failed, how you changed the design, and what you learned. Add dates and real test results as you build.</p></div>
+  </article>
+
+  <article class="project-detail" id="plant-care">
+    <div class="detail-top"><div><div class="eyebrow">PROJECT 02 / AUTONOMOUS PLANT CARE</div><h3>Helping a plant get what it needs.</h3></div><span class="status">PROJECT CONCEPT / TO DEVELOP</span></div>
+    <p class="detail-summary">This project explores a simple plant-care device that measures soil moisture and waters a plant when the soil becomes too dry. The goal is to build a compact system that responds to sensor readings instead of watering on a fixed schedule.</p>
+    <div class="detail-columns">
+      <div class="detail-box"><h4>What problem am I exploring?</h4><p>Plants may be watered too often or not often enough. A moisture-based system could help make watering more consistent.</p></div>
+      <div class="detail-box"><h4>How could it work?</h4><ul><li>A soil-moisture sensor measures the soil condition.</li><li>A microcontroller checks the reading against a chosen threshold.</li><li>A small pump runs briefly when watering is needed.</li><li>An LED or display shows the current status.</li></ul></div>
+      <div class="detail-box"><h4>Possible tools & materials</h4><p>Arduino or another microcontroller, capacitive soil-moisture sensor, small low-voltage pump, tubing, LED or display, water container, and a fabricated enclosure.</p></div>
+      <div class="detail-box"><h4>What I want to learn</h4><p>Reading analogue sensor values, calibrating a sensor, controlling a pump, designing an enclosure, and keeping water and electronics safely separated.</p></div>
+    </div>
+    <div class="add-your-work"><div class="work-space"><div class="plus">＋</div><strong>ADD HAND-DRAWN SKETCH</strong><span>Show the pot, sensor position, water container, and the path of the tubing.</span></div><div class="work-space"><div class="plus">＋</div><strong>ADD CAD / CIRCUIT DESIGN</strong><span>Add the enclosure model, circuit diagram, and code screenshots.</span></div></div>
+    <div class="notes-area"><h4>MY BUILD NOTES & EXPERIENCE</h4><p>Record how you calibrated the sensor, selected the watering threshold, tested the pump, and improved the design. Add your own observations and measurements.</p></div>
+  </article>
+
+  <article class="project-detail" id="drawing-robot">
+    <div class="detail-top"><div><div class="eyebrow">PROJECT 03 / COMPUTER-CONTROLLED DRAWING ROBOT</div><h3>From a digital line to a real drawing.</h3></div><span class="status">PROJECT CONCEPT / TO DEVELOP</span></div>
+    <p class="detail-summary">The idea is to build a small pen plotter that moves a pen across paper using controlled motors. A digital drawing is converted into movement instructions, and the machine follows those instructions to create a physical drawing.</p>
+    <div class="detail-columns">
+      <div class="detail-box"><h4>What problem am I exploring?</h4><p>This project explores how a computer can control physical movement accurately and repeat the same drawing more than once.</p></div>
+      <div class="detail-box"><h4>How could it work?</h4><ul><li>A digital design is prepared on a computer.</li><li>The design is converted into movement commands.</li><li>Two stepper motors move the pen along the X and Y axes.</li><li>A small servo lifts and lowers the pen.</li></ul></div>
+      <div class="detail-box"><h4>Possible tools & materials</h4><p>Arduino, motor driver, two stepper motors, servo motor, belts or lead screws, pen holder, frame, and laser-cut or 3D-printed brackets.</p></div>
+      <div class="detail-box"><h4>What I want to learn</h4><p>CAD for moving parts, stepper-motor control, coordinate systems, calibration, mechanical alignment, and testing drawing accuracy.</p></div>
+    </div>
+    <div class="add-your-work"><div class="work-space"><div class="plus">＋</div><strong>ADD HAND-DRAWN SKETCH</strong><span>Draw the frame, axes, motor positions, pen holder, and paper area.</span></div><div class="work-space"><div class="plus">＋</div><strong>ADD CAD / CODE / TESTS</strong><span>Add your CAD files, wiring diagram, code, and photos of test drawings.</span></div></div>
+    <div class="notes-area"><h4>MY BUILD NOTES & EXPERIENCE</h4><p>Write about alignment problems, motor movement, pen pressure, calibration, and the changes you made after testing.</p></div>
+  </article>
+  <p style="font:10px 'DM Mono',monospace;color:#798492;line-height:1.8;margin-top:22px">PORTFOLIO NOTE: These three entries are project starting points, not claims of completed builds. Update the status and add your own evidence, designs, code, photos, and reflections as you work on them.</p>
+</section>
+
+<section class="section process" id="process">
+  <div class="eyebrow">03 / HOW I WORK</div><h2>Sketch. Make. Learn.<br><span style="color:var(--gold)">Then try again.</span></h2>
+  <div class="process-grid">
+    <div class="process-step"><span class="number">01 / THINK</span><h3>Start with a question</h3><p>Identify a problem, explore possible ideas, and decide what the first version should do.</p></div>
+    <div class="process-step"><span class="number">02 / DESIGN</span><h3>Draw it out</h3><p>Make hand sketches, plan the parts, create CAD models, and prepare circuit diagrams.</p></div>
+    <div class="process-step"><span class="number">03 / BUILD</span><h3>Make a prototype</h3><p>Fabricate the parts, connect the electronics, write the code, and assemble the system.</p></div>
+    <div class="process-step"><span class="number">04 / TEST</span><h3>Learn from it</h3><p>Test carefully, record what happens, fix problems, and document the next improvement.</p></div>
+  </div>
+</section>
+</main>
+<footer class="footer"><span>© 2026 RIGDEN NIMA</span><span>MADE WITH CURIOSITY · BHUTAN</span><a href="#home">BACK TO TOP ↑</a></footer>
 <script>
-const art=document.querySelector('.hero-art');
-if(art&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){let frame;window.addEventListener('pointermove',e=>{const x=(e.clientX/window.innerWidth-.5)*5,y=(e.clientY/window.innerHeight-.5)*5;cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{art.style.transform='rotate(2deg) translate('+x+'px, '+y+'px)'});});window.addEventListener('pointerleave',()=>{art.style.transform='rotate(2deg)'});}
+document.querySelectorAll('.coin-link').forEach(function(link){
+  link.addEventListener('click',function(){
+    document.querySelectorAll('.coin-link').forEach(function(item){item.classList.remove('selected')});
+    link.classList.add('selected');
+  });
+});
 </script>
-</body></html>
+</body>
+</html>
