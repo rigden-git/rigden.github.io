@@ -3,110 +3,37 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Three science and digital fabrication project plans by Rigden Nima.">
-  <title>Projects | Rigden Nima's Maker Portfolio</title>
+  <meta name="description" content="Three project ideas by Rigden Nima.">
+  <title>Projects | Rigden's Maker Log</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="site-header">
-    <a class="site-logo" href="index.html"><span class="logo-mark">✳</span> RIGDEN'S MAKER LOG</a>
-    <nav class="main-nav" aria-label="Main navigation"><a href="index.html">Home</a><a class="active" href="projects.html">Projects</a><a href="about.html">About me</a></nav>
-  </header>
-  <main class="page-main">
-    <section class="page-heading">
-      <p class="eyebrow">MY PROJECT NOTEBOOK</p>
-      <h1>Three ideas.<br><span>Three things to explore.</span></h1>
-      <p>These are the three projects I plan to develop. The descriptions below are starting plans. I will update them with my own design choices, build photographs, test results, and experiences as the work progresses.</p>
-      <div class="page-index"><a href="#waste-sorter">01 Waste sorter</a><a href="#plant-care">02 Plant care</a><a href="#drawing-robot">03 Drawing robot</a></div>
-    </section>
-
-    <section class="project-section" id="waste-sorter">
-      <div class="project-heading"><div><p class="eyebrow">PROJECT 01 · SENSORS & MECHANICAL DESIGN</p><h2>Smart Waste Sorter</h2></div><span class="project-status">Project plan</span></div>
-      <p class="project-lead">A small sorting prototype that detects metal objects and directs them into a separate container. The first version will focus on one simple sorting decision: metal or non-metal.</p>
-      <div class="project-overview-grid">
-        <div class="info-panel"><h3>Why I Made It</h3><p>I chose this idea because separating waste can make recycling easier. I want to explore how sensors and a simple moving mechanism can help sort materials. Starting with metal and non-metal keeps the first prototype manageable.</p></div>
-        <figure class="media-placeholder">
-          <!-- Add your project photograph to images/waste-sorter.jpg, then replace this placeholder with: <img src="images/waste-sorter.jpg" alt="My smart waste sorter prototype"> -->
-          <span class="placeholder-icon">＋</span><figcaption><strong>PICTURE</strong><br>Add a photograph of your prototype here.<br><small>Suggested file: images/waste-sorter.jpg</small></figcaption>
-        </figure>
-        <figure class="media-placeholder sketch-placeholder">
-          <!-- Add your hand-drawn diagram to images/waste-sorter-sketch.jpg, then replace this placeholder with an img element. -->
-          <span class="placeholder-icon">✎</span><figcaption><strong>DRAWING / DIAGRAM</strong><br>Add your hand-drawn sketch, labels, and measurements here.<br><small>Suggested file: images/waste-sorter-sketch.jpg</small></figcaption>
-        </figure>
-        <div class="info-panel"><h3>Design</h3><p>The sorter will have an entry chute, a sensor area, a small servo-controlled gate, and two collection spaces. An Arduino will read the sensors and control the gate. The frame can be designed in CAD and made from suitable sheet material or 3D-printed parts.</p><p class="materials"><strong>Possible parts:</strong> Arduino, IR sensor, inductive proximity sensor, small servo, jumper wires, suitable low-voltage power source, and a fabricated frame.</p></div>
-      </div>
-      <div class="steps-panel"><h3>Steps</h3><ol>
-        <li><strong>Research and plan.</strong> Decide what kinds of objects the first version will sort and set a clear limit for the project.</li>
-        <li><strong>Draw the layout.</strong> Sketch the entry chute, sensor positions, moving gate, and collection bins. Add approximate measurements.</li>
-        <li><strong>Design the frame.</strong> Make a CAD model of the base, supports, chute, and gate. Check that the moving part has enough space.</li>
-        <li><strong>Make the structure.</strong> Fabricate and assemble the frame using an appropriate school workshop process.</li>
-        <li><strong>Build the sensor circuit.</strong> Connect the sensors and controller, checking the component pin labels and circuit diagram before powering it.</li>
-        <li><strong>Program the sorting action.</strong> Read the sensor values and use them to control the servo gate.</li>
-        <li><strong>Test and record.</strong> Try a small set of safe, clean sample objects. Record correct and incorrect sorting attempts.</li>
-        <li><strong>Improve the design.</strong> Adjust the sensor position, gate movement, or chute shape based on the test results.</li>
-      </ol></div>
-      <div class="reflection-box"><strong>MY DESIGN & EXPERIENCE NOTES</strong><p>Write what you personally designed, what you built, what did not work, how you changed it, and what you learned. Add dates and real test results after each session.</p></div>
-    </section>
-
-    <section class="project-section" id="plant-care">
-      <div class="project-heading"><div><p class="eyebrow">PROJECT 02 · SENSORS & AUTOMATION</p><h2>Autonomous Plant Care System</h2></div><span class="project-status">Project plan</span></div>
-      <p class="project-lead">A compact device that checks soil moisture and waters a plant when the soil becomes too dry. The system will respond to sensor readings rather than following a fixed timer.</p>
-      <div class="project-overview-grid">
-        <div class="info-panel"><h3>Why I Made It</h3><p>I chose this project because looking after a plant requires regular attention. I want to see how a sensor can help a device respond to a real condition. It is also a useful way to practise connecting electronics, code, and a physical structure.</p></div>
-        <figure class="media-placeholder">
-          <!-- Add your project photograph to images/plant-care.jpg, then replace this placeholder with: <img src="images/plant-care.jpg" alt="My autonomous plant care prototype"> -->
-          <span class="placeholder-icon">＋</span><figcaption><strong>PICTURE</strong><br>Add a photograph of your plant-care prototype here.<br><small>Suggested file: images/plant-care.jpg</small></figcaption>
-        </figure>
-        <figure class="media-placeholder sketch-placeholder">
-          <!-- Add your hand-drawn diagram to images/plant-care-sketch.jpg, then replace this placeholder with an img element. -->
-          <span class="placeholder-icon">✎</span><figcaption><strong>DRAWING / DIAGRAM</strong><br>Show the plant, sensor, water container, pump, and tubing.<br><small>Suggested file: images/plant-care-sketch.jpg</small></figcaption>
-        </figure>
-        <div class="info-panel"><h3>Design</h3><p>A moisture sensor will sit in the soil and send a reading to a microcontroller. When the reading reaches the chosen dry-soil threshold, the controller can switch on a small low-voltage pump for a short period. An LED or display can show the system status.</p><p class="materials"><strong>Possible parts:</strong> Arduino or similar controller, capacitive soil-moisture sensor, small low-voltage pump, tubing, water container, LED or display, and a case.</p></div>
-      </div>
-      <div class="steps-panel"><h3>Steps</h3><ol>
-        <li><strong>Plan the system.</strong> Decide the plant size, where the sensor will sit, and where the water container will be placed.</li>
-        <li><strong>Sketch the design.</strong> Draw the pot, sensor, pump, tubing route, controller enclosure, and water container.</li>
-        <li><strong>Design the enclosure.</strong> Use CAD to plan a case that holds the electronics and keeps them separated from water.</li>
-        <li><strong>Test the moisture sensor.</strong> Read its values in different soil conditions and record the results.</li>
-        <li><strong>Connect the controller.</strong> Build the low-voltage circuit and check the wiring before testing it.</li>
-        <li><strong>Program the response.</strong> Choose a threshold and write code that activates the pump briefly when watering is needed.</li>
-        <li><strong>Assemble and test.</strong> Check the water flow and sensor response using a small amount of water. Keep the electronics dry.</li>
-        <li><strong>Improve the system.</strong> Adjust the threshold, pump timing, tubing position, and enclosure after observing how the plant and soil respond.</li>
-      </ol></div>
-      <div class="safety-note"><strong>Safety note:</strong> Keep water away from the controller and electrical connections. Use suitable low-voltage parts and ask a teacher or workshop supervisor to check the setup before testing.</div>
-      <div class="reflection-box"><strong>MY DESIGN & EXPERIENCE NOTES</strong><p>Record how you tested the sensor, how you chose the moisture threshold, whether the pump delivered the right amount of water, and what you changed after testing.</p></div>
-    </section>
-
-    <section class="project-section" id="drawing-robot">
-      <div class="project-heading"><div><p class="eyebrow">PROJECT 03 · CAD & MOTION CONTROL</p><h2>Computer-Controlled Drawing Robot</h2></div><span class="project-status">Project plan</span></div>
-      <p class="project-lead">A small pen plotter that moves a pen across paper using motor control. A digital drawing is converted into movement instructions, which the machine follows to create a physical drawing.</p>
-      <div class="project-overview-grid">
-        <div class="info-panel"><h3>Why I Made It</h3><p>I chose this idea because it combines digital design with a machine that moves in the real world. I want to understand how a drawing can be translated into coordinates and how motors can follow those instructions accurately.</p></div>
-        <figure class="media-placeholder">
-          <!-- Add your project photograph to images/drawing-robot.jpg, then replace this placeholder with: <img src="images/drawing-robot.jpg" alt="My computer-controlled drawing robot"> -->
-          <span class="placeholder-icon">＋</span><figcaption><strong>PICTURE</strong><br>Add a photograph of your drawing robot here.<br><small>Suggested file: images/drawing-robot.jpg</small></figcaption>
-        </figure>
-        <figure class="media-placeholder sketch-placeholder">
-          <!-- Add your hand-drawn diagram to images/drawing-robot-sketch.jpg, then replace this placeholder with an img element. -->
-          <span class="placeholder-icon">✎</span><figcaption><strong>DRAWING / DIAGRAM</strong><br>Draw the frame, X and Y movement, motors, and pen holder.<br><small>Suggested file: images/drawing-robot-sketch.jpg</small></figcaption>
-        </figure>
-        <div class="info-panel"><h3>Design</h3><p>The machine will have a flat drawing area, a frame, two controlled movement axes, and a pen holder. Two stepper motors will move the pen along the X and Y directions. A small servo can lift and lower the pen between lines. The frame and brackets can be designed in CAD.</p><p class="materials"><strong>Possible parts:</strong> Arduino, motor driver, two stepper motors, small servo, belts or lead screws, frame material, pen holder, and suitable low-voltage power supply.</p></div>
-      </div>
-      <div class="steps-panel"><h3>Steps</h3><ol>
-        <li><strong>Choose the drawing area.</strong> Decide the paper size and the space the machine needs to cover.</li>
-        <li><strong>Sketch the mechanism.</strong> Draw the frame, X and Y axes, motor positions, pen holder, and movement path.</li>
-        <li><strong>Create the CAD model.</strong> Design the frame, motor mounts, moving parts, and pen holder. Check that the parts can move without hitting the frame.</li>
-        <li><strong>Fabricate the parts.</strong> Make the frame and brackets using suitable workshop tools and materials.</li>
-        <li><strong>Assemble the movement system.</strong> Fit the motors and mechanical parts, then check that each axis moves freely.</li>
-        <li><strong>Connect the electronics.</strong> Wire the motor driver, controller, and pen-lift servo according to their documentation.</li>
-        <li><strong>Write and test the code.</strong> Start with simple movements, then test a small shape before trying a full drawing.</li>
-        <li><strong>Calibrate and improve.</strong> Compare the output with the original design and adjust alignment, movement, and pen pressure.</li>
-      </ol></div>
-      <div class="safety-note"><strong>Safety note:</strong> Keep fingers clear of moving parts while the machine is running. Check the frame and wiring with a teacher or workshop supervisor before operating it.</div>
-      <div class="reflection-box"><strong>MY DESIGN & EXPERIENCE NOTES</strong><p>Write about the movement system you chose, how you aligned the axes, what happened during the first drawing test, and how you improved the result.</p></div>
-    </section>
-    <p class="portfolio-note">PORTFOLIO NOTE: These three entries are project starting points, not claims of completed builds. Add your own evidence, designs, code, photos, observations, and reflections as you work.</p>
-  </main>
-  <footer class="site-footer"><span>© 2026 RIGDEN NIMA</span><span>PROJECTS · EXPERIMENTS · LEARNING</span><a href="index.html">Home ↑</a></footer>
+<header class="site-header">
+  <a class="site-logo" href="index.html"><span class="logo-mark">✳</span> RIGDEN'S MAKER LOG</a>
+  <nav class="main-nav" aria-label="Main navigation"><a href="index.html">Home</a><a class="active" href="projects.html">Projects</a><a href="about.html">About me</a></nav>
+</header>
+<main class="page-main">
+  <section class="page-heading">
+    <p class="eyebrow">MY PROJECT NOTEBOOK</p>
+    <h1>Three projects.<br><span>Three separate journeys.</span></h1>
+    <p>Choose a project to see its purpose, design plan, materials, build steps, and spaces for my own sketches, photographs, and notes.</p>
+  </section>
+  <section class="project-menu-grid">
+    <a class="project-menu-card" href="smart-waste-station.html">
+      <div class="project-menu-art waste-art"><span class="menu-number">01</span><div class="waste-symbol"><i></i><i></i></div></div>
+      <div class="project-menu-content"><p class="eyebrow">SCHOOL INNOVATION</p><h2>Smart School<br>Waste Station</h2><p>A two-bin station that monitors how full each bin is and displays its status using lights.</p><span class="project-menu-link">VIEW PROJECT ↗</span></div>
+    </a>
+    <a class="project-menu-card" href="plant-care.html">
+      <div class="project-menu-art plant-art"><span class="menu-number">02</span><div class="plant-symbol"><span></span><i></i><i></i><b></b></div></div>
+      <div class="project-menu-content"><p class="eyebrow">SENSORS & AUTOMATION</p><h2>Autonomous<br>Plant Care System</h2><p>A small system that measures soil moisture and waters a plant when needed.</p><span class="project-menu-link">VIEW PROJECT ↗</span></div>
+    </a>
+    <a class="project-menu-card" href="drawing-robot.html">
+      <div class="project-menu-art robot-art"><span class="menu-number">03</span><div class="plotter-symbol"><i></i><b></b></div></div>
+      <div class="project-menu-content"><p class="eyebrow">CAD & MOTION CONTROL</p><h2>Computer-Controlled<br>Drawing Robot</h2><p>A pen plotter that follows digital movement instructions to draw on paper.</p><span class="project-menu-link">VIEW PROJECT ↗</span></div>
+    </a>
+  </section>
+  <p class="project-menu-note">These are project plans. I will update each page with my actual design work, files, build photographs, testing, and reflections as I complete the projects.</p>
+</main>
+<footer class="site-footer"><span>© 2026 RIGDEN NIMA</span><span>PROJECTS · EXPERIMENTS · LEARNING</span><a href="index.html">Home ↑</a></footer>
 </body>
 </html>
