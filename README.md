@@ -25,3 +25,12 @@ No JavaScript is needed. The coin animation and navigation use HTML and CSS only
 5. Open the Pages URL shown on that settings screen.
 
 The three project descriptions are proposed plans. Add your own real sketches, build photos, code, observations and reflections as you complete the work.
+
+
+## Individual project pages
+The Projects page links to three separate project write-ups:
+- `smart-waste-station.html`
+- `plant-care.html`
+- `drawing-robot.html`
+
+Each page includes purpose, design notes, a picture placeholder, a hand-drawn sketch placeholder, steps, and personal documentation spaces. Add your own images to the `images/` folder and replace each placeholder as described in the HTML comments.
