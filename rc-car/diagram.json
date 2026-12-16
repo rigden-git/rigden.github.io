@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "author": "Rigden Nima - Autonomous RC Car",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 180, "left": 40, "attrs": {} },
+
+    { "type": "wokwi-hc-sr04", "id": "frontSensor", "top": 25, "left": 340, "attrs": { "distance": "80" } },
+    { "type": "wokwi-hc-sr04", "id": "leftSensor", "top": 220, "left": 340, "attrs": { "distance": "80" } },
+    { "type": "wokwi-hc-sr04", "id": "rightSensor", "top": 415, "left": 340, "attrs": { "distance": "80" } },
+
+    { "type": "wokwi-servo", "id": "cameraPan", "top": 35, "left": 625, "attrs": { "horn": "single" } },
+    { "type": "wokwi-lcd1602", "id": "lcd", "top": 185, "left": 650, "attrs": { "pins": "i2c", "i2cAddress": "0x27", "color": "black", "background": "green" } },
+    { "type": "wokwi-mpu6050", "id": "imu", "top": 370, "left": 650, "attrs": { "accelX": "0", "accelY": "0", "accelZ": "1" } },
+
+    { "type": "wokwi-buzzer", "id": "buzzer", "top": 35, "left": 850, "attrs": { "volume": "0.3" } },
+    { "type": "wokwi-pushbutton", "id": "estop", "top": 105, "left": 850, "attrs": { "color": "red", "label": "E-STOP", "key": "x", "bounce": "0" } },
+
+    { "type": "wokwi-resistor", "id": "rENA", "top": 220, "left": 965, "attrs": { "value": "220" } },
+    { "type": "wokwi-led", "id": "ledENA", "top": 220, "left": 1080, "attrs": { "color": "blue", "label": "ENA PWM" } },
+
+    { "type": "wokwi-resistor", "id": "rIN1", "top": 280, "left": 965, "attrs": { "value": "220" } },
+    { "type": "wokwi-led", "id": "ledIN1", "top": 280, "left": 1080, "attrs": { "color": "green", "label": "Left FWD" } },
+
+    { "type": "wokwi-resistor", "id": "rIN2", "top": 340, "left": 965, "attrs": { "value": "220" } },
+    { "type": "wokwi-led", "id": "ledIN2", "top": 340, "left": 1080, "attrs": { "color": "red", "label": "Left REV" } },
+
+    { "type": "wokwi-resistor", "id": "rIN3", "top": 400, "left": 965, "attrs": { "value": "220" } },
+    { "type": "wokwi-led", "id": "ledIN3", "top": 400, "left": 1080, "attrs": { "color": "green", "label": "Right FWD" } },
+
+    { "type": "wokwi-resistor", "id": "rIN4", "top": 460, "left": 965, "attrs": { "value": "220" } },
+    { "type": "wokwi-led", "id": "ledIN4", "top": 460, "left": 1080, "attrs": { "color": "red", "label": "Right REV" } },
+
+    { "type": "wokwi-resistor", "id": "rENB", "top": 520, "left": 965, "attrs": { "value": "220" } },
+    { "type": "wokwi-led", "id": "ledENB", "top": 520, "left": 1080, "attrs": { "color": "blue", "label": "ENB PWM" } }
+  ],
+  "connections": [
+    ["uno:2", "frontSensor:TRIG", "green", []],
+    ["uno:3", "frontSensor:ECHO", "blue", []],
+    ["uno:A0", "leftSensor:TRIG", "green", []],
+    ["uno:A1", "leftSensor:ECHO", "blue", []],
+    ["uno:A2", "rightSensor:TRIG", "green", []],
+    ["uno:A3", "rightSensor:ECHO", "blue", []],
+
+    ["uno:5V", "frontSensor:VCC", "red", []],
+    ["uno:GND.1", "frontSensor:GND", "black", []],
+    ["uno:5V", "leftSensor:VCC", "red", []],
+    ["uno:GND.1", "leftSensor:GND", "black", []],
+    ["uno:5V", "rightSensor:VCC", "red", []],
+    ["uno:GND.1", "rightSensor:GND", "black", []],
+
+    ["uno:4", "cameraPan:PWM", "orange", []],
+    ["uno:5V", "cameraPan:V+", "red", []],
+    ["uno:GND.1", "cameraPan:GND", "black", []],
+
+    ["uno:A4", "lcd:SDA", "green", []],
+    ["uno:A5", "lcd:SCL", "blue", []],
+    ["uno:5V", "lcd:VCC", "red", []],
+    ["uno:GND.1", "lcd:GND", "black", []],
+
+    ["uno:A4", "imu:SDA", "green", []],
+    ["uno:A5", "imu:SCL", "blue", []],
+    ["uno:5V", "imu:VCC", "red", []],
+    ["uno:GND.1", "imu:GND", "black", []],
+
+    ["uno:11", "buzzer:2", "orange", []],
+    ["uno:GND.1", "buzzer:1", "black", []],
+    ["uno:12", "estop:1.l", "red", []],
+    ["uno:GND.1", "estop:2.l", "black", []],
+
+    ["uno:5", "rENA:1", "blue", []],
+    ["rENA:2", "ledENA:A", "blue", []],
+    ["ledENA:C", "uno:GND.1", "black", []],
+
+    ["uno:6", "rIN1:1", "green", []],
+    ["rIN1:2", "ledIN1:A", "green", []],
+    ["ledIN1:C", "uno:GND.1", "black", []],
+
+    ["uno:7", "rIN2:1", "red", []],
+    ["rIN2:2", "ledIN2:A", "red", []],
+    ["ledIN2:C", "uno:GND.1", "black", []],
+
+    ["uno:8", "rIN3:1", "green", []],
+    ["rIN3:2", "ledIN3:A", "green", []],
+    ["ledIN3:C", "uno:GND.1", "black", []],
+
+    ["uno:9", "rIN4:1", "red", []],
+    ["rIN4:2", "ledIN4:A", "red", []],
+    ["ledIN4:C", "uno:GND.1", "black", []],
+
+    ["uno:10", "rENB:1", "blue", []],
+    ["rENB:2", "ledENB:A", "blue", []],
+    ["ledENB:C", "uno:GND.1", "black", []]
+  ],
+  "serialMonitor": { "display": "always", "newline": "lf" }
+}
