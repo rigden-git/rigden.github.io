@@ -266,9 +266,9 @@ void loop() {
   }
 
   long frontDistance = readDistanceCm(FRONT_TRIG, FRONT_ECHO);
-  delay(25);
+  delay(60); // Allow the previous ultrasonic echo to settle.
   long leftDistance = readDistanceCm(LEFT_TRIG, LEFT_ECHO);
-  delay(25);
+  delay(60); // Reduce cross-talk between ultrasonic sensors.
   long rightDistance = readDistanceCm(RIGHT_TRIG, RIGHT_ECHO);
 
   showDistances(frontDistance, leftDistance, rightDistance);
