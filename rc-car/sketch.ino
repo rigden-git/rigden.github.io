@@ -172,14 +172,14 @@ void showDistances(long front, long left, long right) {
   if (left < 100) lcd.print(' ');
   if (left < 10) lcd.print(' ');
   lcd.print(left);
-  lcd.print(" ");
+  lcd.print("     ");
 
   lcd.setCursor(0, 1);
   lcd.print("R:");
   if (right < 100) lcd.print(' ');
   if (right < 10) lcd.print(' ');
   lcd.print(right);
-  lcd.print(" AUTO        ");
+  lcd.print(" AUTO      ");
 }
 
 void beepAlert(int frequency, int durationMs) {
