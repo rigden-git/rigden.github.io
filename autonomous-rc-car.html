@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="An autonomous RC car prototype with ultrasonic obstacle detection, camera pan, tilt monitoring and automatic steering.">
+<title>Autonomous Camera RC Car | Rigden's Maker Log</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header"><a class="site-logo" href="index.html"><span class="logo-mark">✳</span> RIGDEN'S MAKER LOG</a><nav class="main-nav"><a href="index.html">Home</a><a class="active" href="projects.html">Projects</a><a href="about.html">About me</a></nav></header>
+<main class="page-main project-detail-page">
+<nav class="project-breadcrumb"><a href="projects.html">← All projects</a><span>PROJECT 03 OF 03</span></nav>
+<section class="project-page-heading"><p class="eyebrow">ROBOTICS · EMBEDDED SYSTEMS · SENSORS · CAD</p><h1>Autonomous Camera<br><span>RC Car.</span></h1><p>A small robotic car that detects nearby obstacles, stops, checks which side has more space, and turns safely. A camera module can provide a live view of the route.</p><span class="project-status">PROJECT PLAN · TO BE DEVELOPED</span></section>
+
+<section class="project-content-section">
+  <div class="project-content-block"><p class="eyebrow">01 / PURPOSE</p><h2>Why I Chose This Project</h2><p>I want to build a small smart car that can move around a simple course without continuously being controlled by a person. It will use distance sensors to detect obstacles and make decisions, while a camera can help the operator see what is in front of the car. The project combines electronics, programming, mechanical design, sensor testing and problem-solving.</p></div>
+
+  <div class="project-content-block">
+    <p class="eyebrow">02 / DESIGN OVERVIEW</p><h2>How the Car Is Arranged</h2>
+    <p>The car will use a two-wheel-drive chassis with a caster wheel. Three ultrasonic sensors are mounted at the front, front-left and front-right to measure clearance. An Arduino Uno reads the sensors and controls a dual motor driver. A small servo can pan the camera mount. An MPU6050 checks the chassis tilt, and an LCD shows distances and system status.</p>
+    <figure class="media-placeholder project-media wide-media" style="background:#eef3f3;border-style:solid;">
+      <svg viewBox="0 0 760 340" role="img" aria-label="Top-view concept diagram of the autonomous RC car showing camera, three distance sensors, Arduino, motor driver and two wheels" width="100%" style="max-width:760px;height:auto;">
+        <rect x="215" y="45" width="330" height="255" rx="48" fill="#e2e9e4" stroke="#60766a" stroke-width="4"/>
+        <rect x="175" y="92" width="38" height="92" rx="9" fill="#39434a"/><rect x="175" y="205" width="38" height="68" rx="9" fill="#39434a"/>
+        <rect x="547" y="92" width="38" height="92" rx="9" fill="#39434a"/><rect x="547" y="205" width="38" height="68" rx="9" fill="#39434a"/>
+        <rect x="310" y="18" width="140" height="48" rx="12" fill="#d7e7f5" stroke="#51718a" stroke-width="3"/>
+        <circle cx="380" cy="42" r="12" fill="#3f586f"/><circle cx="380" cy="42" r="5" fill="#c5e1ef"/>
+        <text x="460" y="39" font-size="14" fill="#344b5b">Camera + pan servo</text>
+        <path d="M380 67 L380 83" stroke="#51718a" stroke-width="2"/>
+        <rect x="235" y="77" width="70" height="36" rx="8" fill="#f6e9c9" stroke="#a9853e" stroke-width="2"/>
+        <rect x="455" y="77" width="70" height="36" rx="8" fill="#f6e9c9" stroke="#a9853e" stroke-width="2"/>
+        <rect x="344" y="92" width="72" height="36" rx="8" fill="#f6e9c9" stroke="#a9853e" stroke-width="2"/>
+        <text x="270" y="100" text-anchor="middle" font-size="12" fill="#725a2d">Left</text><text x="490" y="100" text-anchor="middle" font-size="12" fill="#725a2d">Right</text><text x="380" y="115" text-anchor="middle" font-size="12" fill="#725a2d">Front</text>
+        <rect x="285" y="145" width="260" height="62" rx="10" fill="#dcecf0" stroke="#678892" stroke-width="2"/>
+        <text x="415" y="172" text-anchor="middle" font-size="16" font-weight="bold" fill="#38565d">Arduino Uno</text><text x="415" y="191" text-anchor="middle" font-size="12" fill="#526e75">Controller + sensor logic</text>
+        <rect x="294" y="222" width="105" height="45" rx="8" fill="#f0e3d9" stroke="#a87b61" stroke-width="2"/>
+        <text x="346" y="249" text-anchor="middle" font-size="13" fill="#734f3d">Motor driver</text>
+        <rect x="410" y="222" width="105" height="45" rx="8" fill="#e8e5f3" stroke="#8176a4" stroke-width="2"/>
+        <text x="462" y="249" text-anchor="middle" font-size="13" fill="#5c527c">Battery</text>
+        <circle cx="380" cy="286" r="10" fill="#fff" stroke="#60766a" stroke-width="3"/>
+        <text x="380" y="322" text-anchor="middle" font-size="13" fill="#54655b">Two drive wheels + caster wheel</text>
+        <path d="M272 113 L317 145 M380 128 L380 145 M488 113 L450 145" stroke="#a9853e" stroke-width="2" fill="none"/>
+      </svg>
+      <figcaption><strong>CONCEPT DESIGN · TOP VIEW</strong><br>Planning diagram only. The final chassis, sensor mounts and camera bracket should be modelled in CAD using the actual parts.</figcaption>
+    </figure>
+    <div class="project-feature-grid">
+      <div><strong>Three distance sensors</strong><p>Front, left and right HC-SR04 sensors measure nearby obstacles.</p></div>
+      <div><strong>Camera and pan mount</strong><p>A separate camera board can stream video; a servo can turn its view left or right.</p></div>
+      <div><strong>Dual motor control</strong><p>A two-channel H-bridge drives the left and right DC gear motors independently.</p></div>
+      <div><strong>Tilt monitoring</strong><p>An MPU6050 detects excessive chassis tilt and tells the controller to stop.</p></div>
+    </div>
+  </div>
+
+  <div class="project-content-block">
+    <p class="eyebrow">03 / HOW IT MAKES DECISIONS</p><h2>Obstacle Detection and Movement</h2>
+    <ol class="project-steps">
+      <li><strong>Measure.</strong> The three ultrasonic sensors take distance readings one after another.</li>
+      <li><strong>Move forward.</strong> When the front path is clear and the side clearances are safe, the two motors move the car forward.</li>
+      <li><strong>Slow steering.</strong> If one side becomes too close, the controller reduces the speed of one motor to steer away.</li>
+      <li><strong>Stop and compare.</strong> When an obstacle is detected in front, both motors stop and the controller compares the left and right distances.</li>
+      <li><strong>Turn.</strong> The camera mount pans toward the clearer side and the car turns in that direction. If neither side has enough clearance, it remains stopped.</li>
+      <li><strong>Safety stop.</strong> The emergency-stop button or excessive tilt reading stops both motors.</li>
+    </ol>
+    <p class="small-note">The ultrasonic sensors make the automatic movement decisions. The camera is an additional visual-view feature; the first prototype does not claim to recognise objects from camera images.</p>
+  </div>
+
+  <div class="project-content-block">
+    <p class="eyebrow">04 / ELECTRONICS AND WOKWI</p><h2>Controller Circuit</h2>
+    <p>The Wokwi prototype includes an Arduino Uno, three HC-SR04 ultrasonic sensors, an SG90 servo, an I²C LCD, an MPU6050 tilt sensor, a buzzer and an emergency-stop button. Six LEDs represent the signals normally sent to a real L298N motor driver.</p>
+    <div class="write-placeholder wiring-links">
+      <strong>WOKWI PROJECT FILES</strong>
+      <span><a href="https://github.com/rigden-git/rigden.github.io/blob/main/rc-car/diagram.json">Open diagram.json</a> · <a href="https://github.com/rigden-git/rigden.github.io/blob/main/rc-car/sketch.ino">Open sketch.ino</a> · <a href="https://github.com/rigden-git/rigden.github.io/blob/main/rc-car/libraries.txt">Open libraries.txt</a> · <a href="https://github.com/rigden-git/rigden.github.io/tree/main/rc-car">View all circuit files</a></span>
+    </div>
+    <p><strong>Arduino Uno pin connections</strong></p>
+    <div class="table-scroll"><table class="pin-table">
+      <thead><tr><th>Arduino pin</th><th>Component connection</th></tr></thead>
+      <tbody>
+        <tr><td>D2 / D3</td><td>Front HC-SR04 TRIG / ECHO</td></tr>
+        <tr><td>A0 / A1</td><td>Left HC-SR04 TRIG / ECHO</td></tr>
+        <tr><td>A2 / A3</td><td>Right HC-SR04 TRIG / ECHO</td></tr>
+        <tr><td>D4</td><td>Camera-pan servo signal</td></tr>
+        <tr><td>D5</td><td>L298N ENA (PWM)</td></tr>
+        <tr><td>D6 / D7</td><td>L298N IN1 / IN2</td></tr>
+        <tr><td>D8 / D9</td><td>L298N IN3 / IN4</td></tr>
+        <tr><td>D10</td><td>L298N ENB (PWM)</td></tr>
+        <tr><td>D11</td><td>Buzzer positive</td></tr>
+        <tr><td>D12</td><td>Emergency-stop button to GND</td></tr>
+        <tr><td>D13</td><td>Built-in status LED</td></tr>
+        <tr><td>A4 / A5</td><td>I²C SDA / SCL shared by LCD and MPU6050</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small-note">The MPU6050 uses I²C address 0x68 and the LCD uses 0x27. Both share the same SDA and SCL wires.</p>
+  </div>
+
+  <div class="project-content-block">
+    <p class="eyebrow">05 / CAMERA DESIGN</p><h2>Live View and Camera Limitations</h2>
+    <p>A separate ESP32-CAM can be mounted at the front of the car to send a live video feed over Wi-Fi. The servo can pan the camera mount so the operator can view the left or right side. The Arduino Uno remains responsible for the obstacle sensors and motor control.</p>
+    <p>Wokwi's standard simulator parts do not include a camera module, so the camera image feed is not part of this simulation. The Wokwi version tests the distance-sensor and motor-control logic, while the camera can be added to the physical prototype as a separate stage.</p>
+  </div>
+
+  <div class="project-content-block">
+    <p class="eyebrow">06 / COMPONENTS</p><h2>What I May Need</h2>
+    <ul class="plain-list">
+      <li>Arduino Uno controller</li>
+      <li>Three HC-SR04 ultrasonic distance sensors</li>
+      <li>MPU6050 accelerometer and gyroscope module</li>
+      <li>SG90 servo for the camera pan bracket</li>
+      <li>ESP32-CAM module for optional live video</li>
+      <li>Dual H-bridge motor driver, such as an L298N module</li>
+      <li>Two low-voltage DC geared motors, wheels and caster wheel</li>
+      <li>16×2 I²C LCD, buzzer, emergency-stop push button and status LEDs</li>
+      <li>Suitable low-voltage battery pack, chassis material, wires, connectors and mounting brackets</li>
+    </ul>
+  </div>
+
+  <div class="project-content-block">
+    <p class="eyebrow">07 / BUILD PLAN</p><h2>Steps</h2>
+    <ol class="project-steps">
+      <li><strong>Define the use.</strong> Choose a safe indoor course and decide the car's approximate size and speed.</li>
+      <li><strong>Sketch the chassis.</strong> Plan the two drive wheels, caster wheel, sensor positions, battery, controller and camera bracket.</li>
+      <li><strong>Build and test the Wokwi circuit.</strong> Paste the saved diagram and code into Wokwi, then adjust each ultrasonic sensor's distance slider to test clear and blocked paths.</li>
+      <li><strong>Design the parts in CAD.</strong> Model the chassis, sensor holders, electronics tray and camera bracket.</li>
+      <li><strong>Fabricate the chassis.</strong> Make the frame and mounts using suitable school workshop tools.</li>
+      <li><strong>Assemble the electronics.</strong> Connect sensors, controller, motor driver and motors using the component documentation and teacher-checked wiring.</li>
+      <li><strong>Add the camera.</strong> Mount the camera board separately and test its live view without interfering with the car controller.</li>
+      <li><strong>Calibrate and test.</strong> Measure stopping distance, compare left and right turns, test the emergency stop and record any missed obstacles.</li>
+    </ol>
+  </div>
+
+  <div class="project-content-block">
+    <p class="eyebrow">08 / TESTING AND LIMITATIONS</p><h2>What I Need to Improve</h2>
+    <p>Ultrasonic sensors can give unreliable readings on soft, angled or very narrow objects. The sensors are read one at a time to reduce interference. This first design has no rear sensor, so it does not reverse when blocked. It stops if both sides are too close. The camera is for a live view in this version, not AI object recognition. I will record these limitations and improve the design based on test results.</p>
+  </div>
+
+  <div class="safety-note"><strong>SAFETY</strong>Build and test a small low-voltage model on a clear indoor course, at low speed, with a teacher or workshop supervisor checking the wiring and battery. Keep fingers, loose clothing and cables away from moving wheels. Use the emergency stop during testing. Do not modify or experiment with mains electricity.</div>
+
+  <div class="project-content-block">
+    <p class="eyebrow">09 / DOCUMENTATION</p><h2>My Experience and Results</h2>
+    <p>Document the actual CAD work, sensor readings, stopping distances, turning tests, camera setup, errors and design improvements. Add only photographs and results from tests I have completed.</p>
+    <div class="write-placeholder"><strong>MY BUILD NOTES</strong><span>[Add dates, sketches, test results, problems and solutions.]</span></div>
+    <div class="write-placeholder"><strong>FILES AND LINKS</strong><span>[Add CAD files, Wokwi simulation, final circuit, code, camera demonstration and test videos.]</span></div>
+  </div>
+</section>
+<nav class="project-pagination"><a href="plant-care.html">← Previous project: Plant Care</a><a href="projects.html">Back to all projects →</a></nav>
+</main>
+<footer class="site-footer"><span>© 2026 RIGDEN NIMA</span><span>PROJECT 03 · AUTONOMOUS RC CAR</span><a href="projects.html">All projects ↑</a></footer>
+</body></html>
