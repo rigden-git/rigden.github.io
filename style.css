@@ -39,3 +39,11 @@
 .project-pagination{display:flex;justify-content:space-between;gap:15px;padding-top:30px;color:#82652f;font-size:12px;font-weight:bold}.project-pagination a:hover{text-decoration:underline}
 @media(max-width:800px){.project-menu-grid{grid-template-columns:1fr 1fr}.project-menu-card:last-child{grid-column:span 2}}
 @media(max-width:560px){.project-menu-grid{grid-template-columns:1fr}.project-menu-card:last-child{grid-column:auto}.project-menu-art{height:165px}.project-menu-content>p:not(.eyebrow){min-height:0}.project-page-heading{margin:35px auto 42px}.project-breadcrumb{font-size:8px}.project-media-grid{grid-template-columns:1fr}.project-media{min-height:205px}.project-feature-grid{grid-template-columns:1fr}.project-pagination{font-size:10px}.project-content-block{padding:27px 0}}
+
+
+/* Smart classroom energy project illustration */
+.energy-art{background:#f3efe2}
+.energy-symbol{width:130px;height:105px;position:relative;display:flex;align-items:center;justify-content:center;color:#9a772e}
+.energy-symbol span{font-size:67px;line-height:1;position:relative;z-index:2}
+.energy-symbol i{position:absolute;width:65px;height:65px;border:3px solid #78917c;border-radius:50%;right:3px;top:10px;opacity:.8}
+.energy-symbol b{position:absolute;left:5px;bottom:5px;width:44px;height:44px;border:3px solid #8ba5b3;border-radius:50%;opacity:.9}
