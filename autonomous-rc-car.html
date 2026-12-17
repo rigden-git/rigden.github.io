@@ -131,6 +131,91 @@
     <p>Ultrasonic sensors can give unreliable readings on soft, angled or very narrow objects. The sensors are read one at a time to reduce interference. This first design has no rear sensor, so it does not reverse when blocked. It stops if both sides are too close. The camera is for a live view in this version, not AI object recognition. I will record these limitations and improve the design based on test results.</p>
   </div>
 
+
+  <div class="project-content-block build-documentation" id="circuit-build">
+    <p class="eyebrow">10 / CIRCUIT BUILD DOCUMENTATION</p>
+    <h2>Step-by-Step Circuit Connections</h2>
+    <p>This section records the circuit in the same order it is assembled. Add a clear photograph of your own wiring to each step. The Wokwi diagram and sketch are the reference for the simulated controller circuit.</p>
+    <div class="build-reference">
+      <strong>IMPORTANT: SIMULATION AND PHYSICAL CIRCUIT</strong>
+      <p>In Wokwi, six LEDs with resistors stand in for the L298N motor-driver input signals. The simulator therefore demonstrates the Arduino control logic, not actual motor movement. For the physical car, connect a suitable dual H-bridge motor driver and motors using the driver's own documentation. Keep the camera module separate: it is not part of the current Wokwi simulation.</p>
+    </div>
+    <div class="build-step-list">
+      <article class="build-step">
+        <div class="build-step-heading"><span>01</span><div><h3>Prepare the Arduino Uno</h3><p>Place the Uno on a non-conductive surface. Identify the 5V, GND, digital pins and analogue pins. Keep power disconnected while wiring.</p></div></div>
+        <figure class="build-photo-slot"><div class="photo-placeholder-icon">＋</div><strong>ADD YOUR PHOTO: ARDUINO UNO</strong><figcaption>Show the board clearly before connecting the modules. Caption: Arduino Uno prepared for wiring.</figcaption></figure>
+        <p class="connection-note"><b>Record:</b> Board used, power source and any notes about the layout.</p>
+      </article>
+      <article class="build-step">
+        <div class="build-step-heading"><span>02</span><div><h3>Connect the three HC-SR04 sensors</h3><p>Connect each sensor's VCC to the Uno 5V pin and GND to GND. Connect the signal pins according to the Wokwi circuit reference.</p></div></div>
+        <div class="connection-table-wrap"><table class="pin-table"><thead><tr><th>Sensor</th><th>TRIG</th><th>ECHO</th><th>Purpose</th></tr></thead><tbody><tr><td>Front</td><td>D2</td><td>D3</td><td>Measures ahead</td></tr><tr><td>Left</td><td>A0</td><td>A1</td><td>Measures left clearance</td></tr><tr><td>Right</td><td>A2</td><td>A3</td><td>Measures right clearance</td></tr></tbody></table></div>
+        <figure class="build-photo-slot"><div class="photo-placeholder-icon">＋</div><strong>ADD YOUR PHOTO: THREE ULTRASONIC SENSORS</strong><figcaption>Show the front, left and right sensor wiring. Caption: Connecting the three HC-SR04 distance sensors.</figcaption></figure>
+        <p class="connection-note"><b>Record:</b> Wire colours and the position of each sensor on the chassis.</p>
+      </article>
+      <article class="build-step">
+        <div class="build-step-heading"><span>03</span><div><h3>Connect the LCD1602 I²C display</h3><p>Connect VCC to 5V, GND to GND, SDA to A4 and SCL to A5. The LCD address in the current Wokwi diagram is 0x27.</p></div></div>
+        <figure class="build-photo-slot"><div class="photo-placeholder-icon">＋</div><strong>ADD YOUR PHOTO: LCD CONNECTIONS</strong><figcaption>Show the four I²C connections and the display. Caption: Connecting the LCD status display.</figcaption></figure>
+        <p class="connection-note"><b>Check:</b> The display powers on and can show a test message.</p>
+      </article>
+      <article class="build-step">
+        <div class="build-step-heading"><span>04</span><div><h3>Connect the MPU6050 tilt sensor</h3><p>Connect VCC and GND, then share the I²C bus: SDA to A4 and SCL to A5. The current code expects the MPU6050 at address 0x68.</p></div></div>
+        <figure class="build-photo-slot"><div class="photo-placeholder-icon">＋</div><strong>ADD YOUR PHOTO: MPU6050 WIRING</strong><figcaption>Show the sensor and its I²C wiring. Caption: Connecting the tilt-monitoring sensor.</figcaption></figure>
+        <p class="connection-note"><b>Check:</b> The LCD or serial monitor should not report an MPU6050 error during the test.</p>
+      </article>
+      <article class="build-step">
+        <div class="build-step-heading"><span>05</span><div><h3>Connect the servo for the camera pan mount</h3><p>Connect the servo signal wire to D4, its supply to the appropriate rated supply and its ground to common ground. The Wokwi diagram uses the Uno 5V pin for the simulated servo. Check the current requirements before choosing the physical supply.</p></div></div>
+        <figure class="build-photo-slot"><div class="photo-placeholder-icon">＋</div><strong>ADD YOUR PHOTO: SERVO AND CAMERA BRACKET</strong><figcaption>Show the servo signal, supply and ground, plus the planned camera mount. Caption: Setting up the camera-pan servo.</figcaption></figure>
+      </article>
+      <article class="build-step">
+        <div class="build-step-heading"><span>06</span><div><h3>Connect the buzzer and emergency-stop button</h3><p>In the Wokwi diagram, the buzzer positive connection is on D11 and its other pin goes to GND. The emergency-stop button connects D12 to GND; the code uses INPUT_PULLUP.</p></div></div>
+        <figure class="build-photo-slot"><div class="photo-placeholder-icon">＋</div><strong>ADD YOUR PHOTO: BUZZER AND E-STOP</strong><figcaption>Show the button and buzzer wiring. Caption: Adding the alert and emergency-stop controls.</figcaption></figure>
+        <p class="connection-note"><b>Check:</b> Pressing the emergency-stop button should stop the motor-control outputs in the program.</p>
+      </article>
+      <article class="build-step">
+        <div class="build-step-heading"><span>07</span><div><h3>Connect the motor-control outputs</h3><p>The sketch assigns D5 to ENA, D6 and D7 to IN1 and IN2, D8 and D9 to IN3 and IN4, and D10 to ENB. In the Wokwi circuit these six signals go through resistors to LEDs, which show the control states.</p></div></div>
+        <div class="connection-table-wrap"><table class="pin-table"><thead><tr><th>Arduino pin</th><th>Signal</th><th>Wokwi representation</th></tr></thead><tbody><tr><td>D5</td><td>ENA</td><td>Blue LED + resistor</td></tr><tr><td>D6</td><td>IN1</td><td>Green LED + resistor</td></tr><tr><td>D7</td><td>IN2</td><td>Red LED + resistor</td></tr><tr><td>D8</td><td>IN3</td><td>Green LED + resistor</td></tr><tr><td>D9</td><td>IN4</td><td>Red LED + resistor</td></tr><tr><td>D10</td><td>ENB</td><td>Blue LED + resistor</td></tr></tbody></table></div>
+        <figure class="build-photo-slot"><div class="photo-placeholder-icon">＋</div><strong>ADD YOUR PHOTO: MOTOR SIGNAL INDICATORS</strong><figcaption>Show the six LED and resistor indicators in the simulation. Caption: Testing the motor-driver control signals.</figcaption></figure>
+        <p class="connection-note"><b>Physical build note:</b> Replace the LED demonstration with a suitable motor driver and connect its logic inputs as specified by its datasheet. Use a separate motor supply rated for the motors, connect grounds as required by the driver design, and have the wiring checked before powering it.</p>
+      </article>
+      <article class="build-step">
+        <div class="build-step-heading"><span>08</span><div><h3>Inspect, power and test one section at a time</h3><p>With power disconnected, check polarity, loose strands, shorts and connector placement. Ask a teacher or workshop supervisor to inspect the circuit. Then test the sensor readings, LCD, tilt sensor, servo, buzzer and stop button separately before a movement test.</p></div></div>
+        <figure class="build-photo-slot"><div class="photo-placeholder-icon">＋</div><strong>ADD YOUR PHOTO: COMPLETED CIRCUIT</strong><figcaption>Show the complete circuit before the first full test. Caption: Completed and inspected controller circuit.</figcaption></figure>
+        <p class="connection-note"><b>Record:</b> What worked, what did not work and what you changed.</p>
+      </article>
+    </div>
+    <div class="build-reference"><strong>FILES USED FOR THIS CIRCUIT</strong><p><a href="https://github.com/rigden-git/rigden.github.io/blob/main/rc-car/diagram.json">Wokwi diagram.json</a> · <a href="https://github.com/rigden-git/rigden.github.io/blob/main/rc-car/sketch.ino">Arduino sketch.ino</a> · <a href="https://github.com/rigden-git/rigden.github.io/tree/main/rc-car">All RC car simulation files</a></p></div>
+  </div>
+
+  <div class="project-content-block design-evidence" id="design-record">
+    <p class="eyebrow">11 / DESIGN DEVELOPMENT</p>
+    <h2>Hand-Drawn Design and Planning</h2>
+    <p>Use this space for your original hand-drawn sketches. Include dimensions, sensor positions, wheel locations, camera position and notes showing how the design changed.</p>
+    <figure class="design-upload-slot"><div class="photo-placeholder-icon">＋</div><strong>INSERT HAND-DRAWN DESIGN</strong><figcaption>Upload a clear photograph or scan of your labelled sketch here. Add a caption and explain the design decisions.</figcaption></figure>
+    <div class="design-upload-grid">
+      <figure class="design-upload-slot"><div class="photo-placeholder-icon">＋</div><strong>TOP VIEW SKETCH</strong><figcaption>Show component placement and dimensions.</figcaption></figure>
+      <figure class="design-upload-slot"><div class="photo-placeholder-icon">＋</div><strong>SIDE VIEW SKETCH</strong><figcaption>Show chassis height, wheel size and camera mount.</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="project-content-block" id="circuit-video">
+    <p class="eyebrow">12 / BUILD VIDEO</p>
+    <h2>Video: Making the Circuit</h2>
+    <p>Keep this space for a video showing the circuit assembly from the first component to the completed wiring. You can add a YouTube embed or a video link when your recording is ready.</p>
+    <div class="project-video-slot"><div class="photo-placeholder-icon">▶</div><strong>ADD YOUR CIRCUIT-BUILD VIDEO</strong><span>16:9 video placeholder · Replace with your own video embed or link.</span></div>
+  </div>
+
+  <div class="project-content-block" id="cad-model">
+    <p class="eyebrow">13 / 3D CAD DESIGN</p>
+    <h2>3D Model Development</h2>
+    <p>Use this section to show how the physical car is designed in CAD before fabrication. Include screenshots of the full assembly and close-ups of the chassis, sensor holders, motor mounts and camera bracket.</p>
+    <figure class="design-upload-slot cad-slot"><div class="photo-placeholder-icon">＋</div><strong>INSERT 3D MODEL OVERVIEW</strong><figcaption>Upload a screenshot or rendered view of the complete 3D car assembly.</figcaption></figure>
+    <div class="design-upload-grid">
+      <figure class="design-upload-slot"><div class="photo-placeholder-icon">＋</div><strong>CHASSIS MODEL</strong><figcaption>Show dimensions, mounting holes and material thickness.</figcaption></figure>
+      <figure class="design-upload-slot"><div class="photo-placeholder-icon">＋</div><strong>SENSOR AND CAMERA MOUNTS</strong><figcaption>Show how the sensors and camera bracket attach.</figcaption></figure>
+    </div>
+    <div class="build-reference"><strong>CAD NOTES</strong><p>Software used: [Add software name] · Units: [mm/inches] · Main dimensions: [Add measurements] · File format: [Add STL/STEP/F3D or other format].</p></div>
+  </div>
+
   <div class="safety-note"><strong>SAFETY</strong>Build and test a small low-voltage model on a clear indoor course, at low speed, with a teacher or workshop supervisor checking the wiring and battery. Keep fingers, loose clothing and cables away from moving wheels. Use the emergency stop during testing. Do not modify or experiment with mains electricity.</div>
 
   <div class="project-content-block">
