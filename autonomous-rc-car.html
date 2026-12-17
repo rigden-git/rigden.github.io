@@ -217,210 +217,96 @@
       <p class="rc-note">In Wokwi, the LEDs stand in for the motor-driver signals. They do not show real wheels moving. The camera feed is not part of this simulation.</p>
     </div>
 
-    <!-- BUILDING THE CIRCUIT -->
-    <div class="rc-section">
-      <p class="eyebrow">05 / BUILDING THE CIRCUIT</p>
-      <h2>My Step-by-Step Build</h2>
-      <p>These are the main stages I will follow while putting the circuit together.</p>
+    <!-- STEP 1 -->
+<article class="rc-step">
+    <span class="rc-step-num">1</span>
+    <div>
+        <h3>Place the Arduino</h3>
+        <p>Start with the Arduino Uno and make sure there is enough space around it for the other parts.</p>
+    </div>
+    <figure class="rc-image-slot rc-photo">
+        <img src="images/ehehe.png" alt="Step 1 Arduino circuit screenshot">
+        <figcaption>Step 1: Arduino Uno setup in Wokwi.</figcaption>
+    </figure>
+</article>
 
-      <!-- STEP 1 -->
-      <article class="rc-step">
-        <span class="rc-step-num">1</span>
-        <div>
-          <h3>Place the Arduino</h3>
-          <p>Start with the Arduino Uno and make sure there is enough space around it for the other parts.</p>
-        </div>
+<!-- STEP 2 -->
+<article class="rc-step">
+    <span class="rc-step-num">2</span>
+    <div>
+        <h3>Add the distance sensors</h3>
+        <p>Place one sensor at the front, one on the left and one on the right. These help the car detect obstacles.</p>
+    </div>
+    <figure class="rc-image-slot rc-photo">
+        <img src="images/2.png" alt="Step 2 RC car circuit screenshot">
+        <figcaption>Step 2: Adding the ultrasonic sensors in Wokwi.</figcaption>
+    </figure>
+</article>
 
-        <figure class="rc-drawing">
-          <svg viewBox="0 0 620 150" role="img" aria-label="Hand drawn Arduino Uno board">
-            <rect class="soft" x="220" y="22" width="180" height="105" rx="12"/>
-            <rect class="ink" x="245" y="40" width="55" height="68" rx="5"/>
-            <rect class="accent" x="320" y="48" width="48" height="38" rx="4"/>
-            <circle class="ink" cx="238" cy="34" r="5"/>
-            <circle class="ink" cx="382" cy="34" r="5"/>
-            <path class="ink" d="M220 55h-35v20h35M400 55h35v20h-35M260 22V8m20 14V8m20 14V8m20 14V8m20 14V8m20 14V8"/>
-            <text x="310" y="143" text-anchor="middle">Arduino Uno · main controller</text>
-          </svg>
-          <figcaption>Simple hand-drawn guide for this stage.</figcaption>
-        </figure>
+<!-- STEP 3 -->
+<article class="rc-step">
+    <span class="rc-step-num">3</span>
+    <div>
+        <h3>Connect the screen and tilt sensor</h3>
+        <p>Add the LCD screen and MPU6050. They share the Arduino's I²C connection.</p>
+    </div>
+    <figure class="rc-image-slot rc-photo">
+        <img src="images/3.png" alt="Step 3 RC car circuit screenshot">
+        <figcaption>Step 3: Adding the LCD display and MPU6050 sensor in Wokwi.</figcaption>
+    </figure>
+</article>
 
-        <figure class="rc-image-slot rc-photo">
-          <img src="images/ehehe.png" alt="Step 1 Arduino circuit screenshot">
-          <figcaption>Step 1: Arduino Uno setup in Wokwi.</figcaption>
-        </figure>
-      </article>
+<!-- STEP 4 -->
+<article class="rc-step">
+    <span class="rc-step-num">4</span>
+    <div>
+        <h3>Add the servo</h3>
+        <p>Connect the servo so it can turn the camera mount from side to side.</p>
+    </div>
+    <figure class="rc-image-slot rc-photo">
+        <img src="images/4.png" alt="Step 4 RC car circuit screenshot">
+        <figcaption>Step 4: Adding the SG90 servo motor in Wokwi.</figcaption>
+    </figure>
+</article>
 
-      <!-- STEP 2 -->
-      <article class="rc-step">
-        <span class="rc-step-num">2</span>
-        <div>
-          <h3>Add the distance sensors</h3>
-          <p>Place one sensor at the front, one on the left and one on the right. These will help the car notice obstacles.</p>
-        </div>
-        <figure class="rc-drawing">
-          <svg viewBox="0 0 620 150" role="img" aria-label="Three ultrasonic distance sensors">
-            <g transform="translate(65 25)">
-              <rect class="soft" width="120" height="72" rx="8"/>
-              <circle class="ink" cx="35" cy="35" r="22"/>
-              <circle class="ink" cx="85" cy="35" r="22"/>
-              <text x="60" y="90" text-anchor="middle">FRONT</text>
-            </g>
-            <g transform="translate(250 25)">
-              <rect class="soft" width="120" height="72" rx="8"/>
-              <circle class="ink" cx="35" cy="35" r="22"/>
-              <circle class="ink" cx="85" cy="35" r="22"/>
-              <text x="60" y="90" text-anchor="middle">LEFT</text>
-            </g>
-            <g transform="translate(435 25)">
-              <rect class="soft" width="120" height="72" rx="8"/>
-              <circle class="ink" cx="35" cy="35" r="22"/>
-              <circle class="ink" cx="85" cy="35" r="22"/>
-              <text x="60" y="90" text-anchor="middle">RIGHT</text>
-            </g>
-          </svg>
-          <figcaption>Simple hand-drawn guide for this stage.</figcaption>
-        </figure>
-       <figure class="rc-image-slot rc-photo">
-    <img src="images/2.png" alt="Step 2 RC car circuit screenshot">
-    <figcaption>Step 2: Adding the ultrasonic sensors in Wokwi.</figcaption>
-</figure>
-      </article>
+<!-- STEP 5 -->
+<article class="rc-step">
+    <span class="rc-step-num">5</span>
+    <div>
+        <h3>Add the buzzer and stop button</h3>
+        <p>Connect the buzzer for alerts and the button so the system can be stopped quickly.</p>
+    </div>
+    <figure class="rc-image-slot rc-photo">
+        <img src="images/5.png" alt="Step 5 RC car circuit screenshot">
+        <figcaption>Step 5: Adding the buzzer and emergency-stop button in Wokwi.</figcaption>
+    </figure>
+</article>
 
-      <!-- STEP 3 -->
-      <article class="rc-step">
-        <span class="rc-step-num">3</span>
-        <div>
-          <h3>Connect the screen and tilt sensor</h3>
-          <p>Add the LCD screen and MPU6050. They share the Arduino's I²C connection.</p>
-        </div>
-        <figure class="rc-drawing">
-          <svg viewBox="0 0 620 150" role="img" aria-label="LCD screen and MPU6050 sensor">
-            <rect class="soft" x="75" y="22" width="205" height="82" rx="8"/>
-            <rect class="ink" x="92" y="39" width="170" height="46" rx="4"/>
-            <path class="ink" d="M105 55h70m-70 14h105"/>
-            <text x="178" y="125" text-anchor="middle">LCD screen</text>
-            <rect class="accent" x="390" y="30" width="90" height="70" rx="8"/>
-            <rect class="ink" x="420" y="48" width="30" height="30" rx="4"/>
-            <path class="ink" d="M390 45h-15m15 18h-15m15 18h-15m90-36h15m-15 18h15m-15 18h15"/>
-            <text x="435" y="125" text-anchor="middle">MPU6050</text>
-          </svg>
-          <figcaption>Simple hand-drawn guide for this stage.</figcaption>
-        </figure>
-        <figure class="rc-image-slot rc-photo">
-    <img src="images/3.png" alt="Step 3 RC car circuit screenshot">
-    <figcaption>Step 3: Adding the LCD display and MPU6050 sensor in Wokwi.</figcaption>
-</figure>
-      </article>
+<!-- STEP 6 -->
+<article class="rc-step">
+    <span class="rc-step-num">6</span>
+    <div>
+        <h3>Add the indicator LEDs</h3>
+        <p>Place the LEDs with their resistors. In the simulation, they show the signals that would control the motors.</p>
+    </div>
+    <figure class="rc-image-slot rc-photo">
+        <img src="images/6.png" alt="Step 6 RC car circuit screenshot">
+        <figcaption>Step 6: Adding the LED indicators and resistors in Wokwi.</figcaption>
+    </figure>
+</article>
 
-      <!-- STEP 4 -->
-      <article class="rc-step">
-        <span class="rc-step-num">4</span>
-        <div>
-          <h3>Add the servo</h3>
-          <p>Connect the servo so it can turn the camera mount from side to side.</p>
-        </div>
-        <figure class="rc-drawing">
-          <svg viewBox="0 0 620 150" role="img" aria-label="Servo turning a camera mount">
-            <path class="ink" d="M180 112h260"/>
-            <rect class="soft" x="250" y="76" width="120" height="42" rx="8"/>
-            <rect class="accent" x="292" y="20" width="36" height="56" rx="7"/>
-            <path class="ink" d="M310 20V8m0 0h70v18h-70"/>
-            <rect class="ink" x="370" y="8" width="48" height="18" rx="4"/>
-            <path class="ink" d="M310 76V58m0 0q-60-40-95 0"/>
-            <text x="310" y="143" text-anchor="middle">Servo turns the camera mount</text>
-          </svg>
-          <figcaption>Simple hand-drawn guide for this stage.</figcaption>
-        </figure>
-      <figure class="rc-image-slot rc-photo">
-    <img src="images/4.png" alt="Step 4 RC car circuit screenshot">
-    <figcaption>Step 4: Adding the SG90 servo motor in Wokwi.</figcaption>
-</figure>
-      </article>
-
-      <!-- STEP 5 -->
-      <article class="rc-step">
-        <span class="rc-step-num">5</span>
-        <div>
-          <h3>Add the buzzer and stop button</h3>
-          <p>Connect the buzzer for alerts and the button so the system can be stopped quickly.</p>
-        </div>
-        <figure class="rc-drawing">
-          <svg viewBox="0 0 620 150" role="img" aria-label="Buzzer and emergency stop button">
-            <circle class="soft" cx="210" cy="62" r="38"/>
-            <circle class="ink" cx="210" cy="62" r="9"/>
-            <path class="ink" d="M185 36q25-20 50 0m-62-12q37-32 74 0"/>
-            <text x="210" y="125" text-anchor="middle">Buzzer</text>
-            <rect class="soft" x="365" y="28" width="95" height="68" rx="9"/>
-            <circle cx="412" cy="60" r="22" fill="#d66d62" stroke="#42544d" stroke-width="2"/>
-            <text x="412" y="125" text-anchor="middle">Emergency stop</text>
-          </svg>
-          <figcaption>Simple hand-drawn guide for this stage.</figcaption>
-        </figure>
-       <figure class="rc-image-slot rc-photo">
-    <img src="images/5.png" alt="Step 5 RC car circuit screenshot">
-    <figcaption>Step 5: Adding the buzzer and emergency-stop button in Wokwi.</figcaption>
-</figure>
-        </article>
-      
-      <!-- STEP 6 -->
-      <article class="rc-step">
-        <span class="rc-step-num">6</span>
-        <div>
-          <h3>Add the indicator LEDs</h3>
-          <p>Place the LEDs with their resistors. In the simulation, they show the signals that would control the motors.</p>
-        </div>
-        <figure class="rc-drawing">
-          <svg viewBox="0 0 620 150" role="img" aria-label="LED indicators with resistors">
-            <g>
-              <circle class="soft" cx="85" cy="48" r="13"/>
-              <path class="ink" d="M85 61v15m-12 0h24m-12 0v12"/>
-              <circle class="soft" cx="173" cy="48" r="13"/>
-              <path class="ink" d="M173 61v15m-12 0h24m-12 0v12"/>
-              <circle class="soft" cx="261" cy="48" r="13"/>
-              <path class="ink" d="M261 61v15m-12 0h24m-12 0v12"/>
-              <circle class="soft" cx="349" cy="48" r="13"/>
-              <path class="ink" d="M349 61v15m-12 0h24m-12 0v12"/>
-              <circle class="soft" cx="437" cy="48" r="13"/>
-              <path class="ink" d="M437 61v15m-12 0h24m-12 0v12"/>
-              <circle class="soft" cx="525" cy="48" r="13"/>
-              <path class="ink" d="M525 61v15m-12 0h24m-12 0v12"/>
-            </g>
-            <path class="ink" d="M65 105h490"/>
-            <text x="310" y="137" text-anchor="middle">LED indicators · each LED needs a series resistor</text>
-          </svg>
-          <figcaption>Simple hand-drawn guide for this stage.</figcaption>
-        </figure>
-        <figure class="rc-image-slot rc-photo">
-    <img src="images/6.png" alt="Step 6 RC car circuit screenshot">
-    <figcaption>Step 6: Adding the LED indicators and resistors in Wokwi.</figcaption>
-</figure>
-      </article>
-
-      <!-- STEP 7 -->
-      <article class="rc-step">
-        <span class="rc-step-num">7</span>
-        <div>
-          <h3>Connect and check the wires</h3>
-          <p>Connect each part to the correct Arduino pin. Check the wiring before starting the simulation.</p>
-        </div>
-        <figure class="rc-drawing">
-          <svg viewBox="0 0 620 150" role="img" aria-label="Check the circuit wiring and power before testing">
-            <rect class="soft" x="235" y="20" width="150" height="95" rx="9"/>
-            <path class="ink" d="M260 44h35m-35 18h55m-55 18h42"/>
-            <path class="ink" d="M385 47q75-48 105 10m-105 26q65 40 105-10"/>
-            <circle class="accent" cx="490" cy="60" r="17"/>
-            <path class="ink" d="m482 60 6 6 12-14"/>
-            <text x="310" y="140" text-anchor="middle">Check every connection before starting the simulation</text>
-          </svg>
-          <figcaption>Simple hand-drawn guide for this stage.</figcaption>
-        </figure>
-        <figure class="rc-image-slot rc-photo">
-    <img src="images/7.png" alt="Step 7 completed RC car circuit in Wokwi">
-    <figcaption>Step 7: Completed circuit with all connections checked.</figcaption>
-</figure>
-      </article>
-    
-
+<!-- STEP 7 -->
+<article class="rc-step">
+    <span class="rc-step-num">7</span>
+    <div>
+        <h3>Connect and check the wires</h3>
+        <p>Connect each part to the correct Arduino pin. Check the wiring before starting the simulation.</p>
+    </div>
+    <figure class="rc-image-slot rc-photo">
+        <img src="images/7.png" alt="Step 7 completed RC car circuit in Wokwi">
+        <figcaption>Step 7: Completed circuit with all connections checked.</figcaption>
+    </figure>
+</article>
    
 
     <!-- VIDEO -->
