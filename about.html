@@ -1,49 +1,68 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="About Rigden Nima and his interest in science, making and digital fabrication.">
-  <title>About Me | Rigden Nima's Maker Portfolio</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A little about Rigden, his interests, hobbies and passion for learning.">
+<title>About Me | Rigden's Maker Log</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.about-intro{max-width:780px;margin:0 auto 38px;text-align:center}
+.about-intro p{color:#626d71;font-size:14px;line-height:1.85}
+.about-profile{display:grid;grid-template-columns:minmax(240px,.8fr) 1.2fr;gap:34px;align-items:start;margin:30px auto 54px;max-width:1000px}
+.about-profile img,.service-photo{width:100%;height:auto;display:block;object-fit:cover;border-radius:8px}
+.about-profile img{max-height:560px;object-position:center 28%}
+.about-copy{padding:8px 0}
+.about-copy h2{margin:0 0 12px;font-size:26px;letter-spacing:-.04em}
+.about-copy p{color:#626d71;font-size:13px;line-height:1.9;margin:0 0 16px}
+.about-service{max-width:1000px;margin:0 auto 50px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.about-service h2{font-size:26px;letter-spacing:-.04em;margin:6px 0 12px}
+.about-service p{color:#626d71;font-size:13px;line-height:1.9}
+.about-service figure{margin:0}
+.about-service figcaption{margin-top:8px;color:#78827e;font-size:11px}
+.about-bottom{max-width:1000px;margin:0 auto 30px}
+@media(max-width:700px){.about-profile,.about-service{grid-template-columns:1fr}.about-profile{max-width:520px}.about-profile img{max-height:620px}.about-service figure{order:-1}}
+</style>
 </head>
 <body>
-  <header class="site-header">
-    <a class="site-logo" href="index.html"><span class="logo-mark">✳</span> RIGDEN'S MAKER LOG</a>
-    <nav class="main-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="projects.html">Projects</a><a class="active" href="about.html">About me</a></nav>
-  </header>
-  <main class="page-main about-page">
-    <section class="page-heading">
-      <p class="eyebrow">A LITTLE INTRODUCTION</p>
-      <h1>Hello, I'm <span>Rigden.</span></h1>
-      <p>This page is where I will introduce myself, explain what interests me, and share why I want to learn more about digital fabrication.</p>
-    </section>
-    <section class="about-layout">
-      <figure class="about-photo media-placeholder">
-        <!-- Add your portrait to images/about-me.jpg, then replace this placeholder with: <img src="images/about-me.jpg" alt="Portrait of Rigden Nima"> -->
-        <span class="placeholder-icon">＋</span><figcaption><strong>ADD A PHOTO</strong><br>Use a portrait or a picture of you working on a project.<br><small>Suggested file: images/about-me.jpg</small></figcaption>
-      </figure>
-      <div class="about-writing">
-        <!-- Edit your bio here. Write a short introduction in your own words. -->
-        <h2>About me</h2>
-        <p>[Write a few sentences about who you are, where you are from, and what you enjoy learning.]</p>
-        <!-- Edit your interests here. You can add or remove list items. -->
-        <h2>My interests</h2>
-        <p>[Write about the subjects, activities, tools, or technologies that interest you.]</p>
-        <!-- Edit your experience here. Mention your real role and contribution in each activity. -->
-        <h2>Things I have tried</h2>
-        <p>[Describe projects, school activities, workshops, or experiences you have taken part in. Explain what you personally contributed.]</p>
-        <!-- Edit your reason for applying here. Keep it personal and honest. -->
-        <h2>Why I want to join Fab Academy</h2>
-        <p>[Explain what you hope to learn, what you want to make, and how the programme connects with your interests.]</p>
-      </div>
-    </section>
-    <section class="about-bottom">
-      <p class="eyebrow">MY APPROACH</p>
-      <h2>Learn by trying.<br><span>Improve by doing.</span></h2>
-      <p>[Add a short personal statement about how you approach challenges, learn new skills, and work with others.]</p>
-    </section>
-  </main>
-  <footer class="site-footer"><span>© 2026 RIGDEN NIMA</span><span>ABOUT ME</span><a href="index.html">Home ↑</a></footer>
+<header class="site-header">
+  <a class="site-logo" href="index.html"><span class="logo-mark">✳</span> RIGDEN'S MAKER LOG</a>
+  <nav class="main-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="projects.html">Projects</a><a class="active" href="about.html">About me</a></nav>
+</header>
+<main class="page-main about-page">
+  <section class="page-heading about-intro">
+    <p class="eyebrow">A LITTLE INTRODUCTION</p>
+    <h1>Hello, I'm <span>Rigden.</span></h1>
+    <p>I'm a student in Bhutan who enjoys learning new things, taking part in activities and trying out ideas.</p>
+  </section>
+
+  <section class="about-profile">
+    <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABsSFBcUERsXFhceHBsgKEIrKCUlKFE6PTBCYFVlZF9VXVtqeJmBanGQc1tdhbWGkJ6jq62rZ4C8ybqmx5moq6T/2wBDARweHigjKE4rK06kbl1upKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKT/wAARCADVAKADASIAAhEBAxEB/8QAGgAAAgMBAQAAAAAAAAAAAAAAAQIAAwQFBv/EADMQAAICAQMDAgUCBgIDAQAAAAECABEDEiExBEFRImEFE3GBoSORFDJCUrHBYvAkcuGD/8QAGAEBAQEBAQAAAAAAAAAAAAAAAAEDAgT/xAAfEQEBAQACAwEBAQEAAAAAAAAAARECMQMSIUFRMnH/2gAMAwEAAhEDEQA/ADkzJh6dAbLOdhX/AH/ol2NdOMA89/rMQJzfEhjJtMPA+n/2dCb+Lj81l5L+Fkhgm7IIIYIAghMEAQQyQpZIYIAgjQSAQQyQBJDJAEkMkBfhafpNlO7MeZtlXSIE6ZAPFy6ThMkXldpYI0E6chBDBAEEMEAQQmCAIIYIVIIZIAghkkAjBPRqJodveCWIVADE2R2gV0fEkZ3LsSe8v6LCMjktwP8AMluTVzTKulFXwKkjSAXLsjnssEfTFJUf1D95Jyl/V9bCwGNUBE6QsBjGAwFghggCCGSFLJDJAEkMkgEkMkAATd0YXENTPu3AmKGzJZsxZcaiaFypspFm6WN1J09O7eBc5+Vv4lgig/LoBj9uJj5b9aeKaD9Z/E5dA1/KU8L/AF/U+JZmzsq6Vx0h7AcSdHgCYW3AI7QutkbfcHiY2t5x+Kun+Ihj8txoPAm9G141byLmB+kGfqEoChu3vOjQAobAT0eK2zXn8skuAYpjGAzZkWAxoICmCNBAEkMKgEizQ7wpYJob5BoKrR26Sk1avrOfaLjLUlQgWam/H0aKLZt4vKTsktc+pKmvJhxY+Wv7zMZZdSzGllDKVYWCKInKHTN0/WZaDfLoaT2M69ESnqTqwAjcat/8TDzWSNfDL7My8RGcaq7+Ij5PlDUTt3lmAp1ThUYHufaeebr1WxpwKAuoDdo5j6NIAHAime3hMmPDzvtdKYITAZ24LBHCs3AJ+gkfFkQWyMB7iNikghkgCSGSAUoMLuvabB1OMIUIvb95ikqc3jL26lxZqSyQteIrZHbljLR0mUpq017E7ytsTod1MSwukkqGoGYKPeLynGbUktuR0cpU42IAJA2HvPM9R8Qyu3o/TUmyt3Z8ztKVGH+IyZPSEv2szidYoyYMPUAVrGlq8ieSfe3pvzo+ZlfAHdtyNl8zKn6bhsZKv2NxbJA5ocRSuqdSY5t16Hp/iGLIqhnCudiD5mhiD2qeYxhla7+k9N8Nz4+q6dSdJzLsw8+81987Z3h/D4unfMfSKHcmacXRYwbdtRHbtG1NRF17AbQ47INg87+Jny8lrqcJFj5EQUtbeIwIYeZnQVzuxPAj5m0YyQaNUJm7K4xMSDjUi64mbJ0qlWZBpI4HYyzGGFgjcHeWqpo6p3OV49JkrnfIy/2H7SudXGVa6BFGK2DFlILA35G00nl/ri+P+OfjQuwVZ0MWNcaDQo+p5JjJjx4h6EA/yYuS9Vnb28Tjn5Pbp1x4Z2ajpthEz2AHXgmjUGXPpTc7DsJlz9SXXQlqp5BPMy3GmarzFQCV28+0zWdyBQIu5aMTObc+muIH0lSOPcznlzvLt1x4ydJ8XyFOiw4/5SWWxOblVx0ToFBVMzAmtxF+J5NfXZjZ2fbxDnyvjy5sSk1ke6/aaxnVD42xEBwRYBF+IFqu07XxXFgXpF1Y/wBQelKPH/ycWtp1LqX4baW9LmbD1COhohpT/kwoRe3bvKj15fg0d/AlgDFSGBrxMnQ51OHGS27gbEzVZ18bTOuoVyuEemg3bvK1Ls24BHuJouiP9xcrcmgxHAEgSyW8dtoyltVEWON+8pJyMwGlQTuQDvLceNgPXlZj3IFSh1A37A+PMCkaub9hCMaB9e5btvxGujIpWsC6qZ2UbvkyV/uacuUY14s9h5nMfKDlYudTe3b2nNuLJouC5JOyjzKwoG+/3h1sxN8+Owgo3Z48zLly1pJgE+8U97G0ZioNbE8xWIA1PsJyrz+XJrzZH/uYmbOoXE/WY9LnUzLqFcTmAy4ZiMoe7K1PWwd/qyMydRl7IpVf9/mcrPptFUVSLfuaub+rpPhjaLA2P5nI+ZZiFRr7SxBQP0lOTJVAcx1Y6d+TLqO38OzoVxo+xGwM6uPOlhC3bmcTpF1dOjKprVwDx7y4t2Csa8E8zm/XTtmq5i5MePIou/ejVzl9N1OU6MdEajQLjia9ORkI00wJ3vtJ0LcXy2f5gFBRpWWnKt7AmYRj+QgLDURxZhGcEnUdvaS2LI2/MBPFXK8/VJh2/mbwJjyZ2diE2H5lGglhq9RnF5OvVZm6l85IUab/AHMC4wgoHeAKF3O3iRnA5Mzt11DcbCIxJ2BIrtIWte6r5hA29Jof5kUFUKSeSefEJsjizJuylTe/eRV02L+klHlBN3TYVPw3qcmxbYD2Ewidf4eob4TnXuS34AnsrBob9T4P/wDmPxOIDQudrobf4XpP9pnDkUCSWuaVO28zkUBLQ06R3vhR/wDDH/sZsNKtk7fSZPhyMvRICNzv+80E6cRABZvrMbfrSQTlAF/LvvzI3WPW5Cg+OZWVvvIEUbncznVwA7ZPUbPuYw3HqgJJ06Vu/wARzV7zi1QoeN4DRFQXbbHYxgd72gITp2a6H+Yqpqb1Hjt2lqrudXc2L7QmgNt40LVcbd4TxcAJs0Pv2kYHb87zlRB23hNBSzbKPMAJNXt7VIVBUK3qA/u3geRB7zufDl+X0QD7a1Zt/B2/1OHNyZi3TrZOw08+J62Lp9AyL06Y9QuqIHmcLIKdh4JE6Xw4qmIu5C/qczDkAOVyOCTApftHx3YHmWYNId9QsHE/71tFwDU/4jTHqOjWukxAmvTLSqjwftLFXEiAbUABxA1Dgj9p5rW0IUU9pDiUnxASfFwgHuBJq4YYEI2IuA9MAbB/Emm9+PpFKt2aNTDL01j+YD7Qjplr+e4ml65/MgDA8X940w7dOSPSR9IjdM4PpP7Rgf8AjGTa+fvKioYctbC/NxTjyLzNWquQCfMUuT4+0DIVcH0gAQ2SANDX32mokkWQpA8x0cdmA+8mDw5ogV9ZZhP6ORe4IMoBqOjU1+RRnpZLnylsS4xwDcQcRbHmQnbaFFMoxs9rq1IVHtfeWdM64yrnbS0zAW0sRSWHJ3gevx5EzYw6MCp3BjC1NhiJ5/oviX8KflZFtL5udkZldA6EvsCADPNeNlay61amO2r8ReL3Js9+0RG9AsEMRf0kFkjYn6dpwpx4MOw7ExK02G3HvK/4kB2RVutuZRdf/Hb6wM6oBqXY94iOrMzFjQ227xmyowA039Z1IHU4nuu3NQ2g4P2Mz1jxnWoNEciK+YqQwRjf2seYGr0nf8yaR2P5lJIA1LRP0jesgEH327SfaLABx+DEGMKbAWzDjJI9dccjvFd9OUrsQd18+86y59R40LJpjDiQzdmUL7wsABGUbbwMIF3TYFdAzDmbOm6TE2UA6tz2Ms6GAp6R2YfyLY+sv6HHrzihsu5md5NZxmLU+F9MnqbHrb/kbqaFxjGg2CrWwEdsbHckj2Ei9lJOocAiZ+2mKqV3t8h0A7KNhLMn9KqxNb7d4z/M3CgE9r7SnRTqWyPa3sDtG6YZsyHUjgn+4DeIQdXpxjn6R8asXbI9AHioSQpAqzdR/wAAtXAQE3GQMnpd/V2sSYB6mNDb+oCWBtYBr9xvJopYOrCmJvmhK8qu25YoPHMvyZEXVyWPYRV0OosEgdmEaKOpylelYotn+kDk/tKOhydYpL5hpQ8L3M6BGMqLFAce0ob5eojWWI4XgTqX4i05wrBqOw3HtCN2ZgLB2FjiV6WY6crBW7bcx9AKUG1FT22j2MeUvaECSq2MdRNmYARgtmSpYgkqt+JMr4cYA0p5JoGdDolTEGSyXO91zHxY1ODGrDZFFbx8SDcCwKAqY260Wb1sbHtFCst735JjLYPGwG0hJI2E4VT8kkHRkr6i6ky7AY2UvtueLly2QNqlXUZEAJIZiOwG8s+iYTakfLKAbbyZkx6BdEdt4cSA4dmLBu5kGIBAgBA71AAyUF4Gvgd7jMXGPbZvNRXxjEdaJ6+5HJgb9TSzKRtwe0fKhDidnFUB5lh0g8+0RcqZC2NW/UXsY/ywAL5AqLqqmOobpsPMz6Wxtd7ci99PnebNOw8e5kIogH8y6mFTKHUUVJbdD5i41YOVYKSdzQijGuXU2xB2sbQ/D87ZMbq51PiYoT58GOoPOVwfIhAkkm7M0AcrZ8SSQOp0fV5sip6qNG677Tdj6iwCV3sd/Mkky5yO41k1UDbLV895JJk6QAaQu8TNiORNIcqfIEkkqCMXyekYaixUcmVdHlbIW17lAN/P/akknd/yk7aaB5FyvqQBiLVuATJJOP10oAAwjNQsm+ONpMuZlxO4/pUGpJJpYi5PWgJv1CKr6sgxMLFEg+JJJOPZei5ALutxUHTY1xM+kbu2okbSSR+2Jen/2Q==" alt="Portrait of Rigden in the mountains">
+    <div class="about-copy">
+      <h2>A little about me</h2>
+      <p>I'm a student in Bhutan, and I enjoy learning by trying things out for myself. I like understanding how things work, asking questions and taking part in activities that help me learn something new.</p>
+      <p>Outside class, I enjoy playing badminton and chess, spending time outdoors and being involved in school activities. Badminton is one of my favourite hobbies because it keeps me active and teaches me focus, patience and practice.</p>
+      <p>I'm passionate about learning practical skills and using ideas to make useful things. I enjoy working with technology, solving problems and helping others. Taking part in activities such as helping the monks at Ugyen Guru has also reminded me how important kindness, teamwork and service are.</p>
+    </div>
+  </section>
+
+  <section class="about-service">
+    <div>
+      <p class="eyebrow">LEARNING THROUGH SERVICE</p>
+      <h2>Helping at Ugyen Guru</h2>
+      <p>One experience I value was visiting Ugyen Guru and helping the monks. It gave me a chance to contribute, work with others and learn through service. I have added this photograph as a memory of that experience.</p>
+    </div>
+    <figure><img class="service-photo" src="data:image/jpeg;base64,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" alt="Group photograph at Ugyen Guru with the monks">
+      <figcaption>Remembering a day of helping and learning through service.</figcaption>
+    </figure>
+  </section>
+
+  <section class="about-bottom">
+    <p class="eyebrow">MY APPROACH</p>
+    <h2>Learn by trying.<br><span>Improve by doing.</span></h2>
+    <p>I want to keep improving, learn from mistakes and use what I learn to make a positive contribution to the people around me.</p>
+  </section>
+</main>
+<footer class="site-footer"><span>© 2026 RIGDEN NIMA</span><span>ABOUT ME</span><a href="index.html">Home ↑</a></footer>
 </body>
 </html>
