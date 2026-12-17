@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,6 +7,7 @@
 <meta name="description" content="A simple project record of an autonomous RC car, its circuit, parts and testing.">
 <title>Autonomous RC Car | Rigden's Maker Log</title>
 <link rel="stylesheet" href="style.css">
+
 <style>
 .rc-intro{max-width:760px;margin:0 auto 38px;text-align:center}
 .rc-intro p{color:#626d71;font-size:14px;line-height:1.85}
@@ -17,6 +19,11 @@
 .rc-image-slot .photo-placeholder-icon{margin-bottom:8px}
 .rc-image-slot strong{font-size:10px;letter-spacing:.1em;color:#50635a}
 .rc-image-slot figcaption{margin-top:7px;color:#858e89;font-size:10px;line-height:1.6}
+
+.rc-photo{padding:0;overflow:hidden}
+.rc-photo img{display:block;width:100%;height:auto;max-height:480px;object-fit:contain}
+.rc-photo figcaption{padding:12px}
+
 .rc-parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0 0;padding:0;list-style:none}
 .rc-parts li{padding:13px 15px;background:#fff;border:1px solid var(--line);border-radius:6px;color:#58676c;font-size:12px}
 .rc-parts strong{display:block;margin-bottom:3px;color:#34484f;font-size:12px}
@@ -31,7 +38,6 @@
 .rc-step .rc-image-slot{grid-column:1/-1;min-height:170px}
 .rc-video{margin-top:20px;min-height:0;aspect-ratio:16/9}
 .rc-note{margin-top:16px;padding:15px 18px;border-radius:6px;background:#edf2e8;color:#596850;font-size:11px;line-height:1.7}
-@media(max-width:600px){.rc-image-grid,.rc-parts{grid-template-columns:1fr}.rc-step{grid-template-columns:34px 1fr;padding:14px}.rc-step-num{width:32px;height:32px}.rc-image-slot{min-height:170px}}
 
 .rc-drawing{grid-column:1/-1;margin:0;padding:14px 16px 10px;border:1px solid #d9ded6;border-radius:8px;background:#fbfcf8}
 .rc-drawing svg{display:block;width:100%;height:auto;max-height:190px}
@@ -45,18 +51,34 @@
 .rc-video-space{margin-top:18px;min-height:250px;aspect-ratio:16/9;border:1px dashed #b9c4bf;border-radius:8px;background:#f3f6f2;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#65736c;text-align:center}
 .rc-video-space strong{font-size:11px;letter-spacing:.1em}
 .rc-video-space span{font-size:11px;margin-top:7px}
-@media(max-width:600px){.rc-sim-layout{grid-template-columns:1fr}}
 
+@media(max-width:600px){
+.rc-image-grid,.rc-parts{grid-template-columns:1fr}
+.rc-step{grid-template-columns:34px 1fr;padding:14px}
+.rc-step-num{width:32px;height:32px}
+.rc-image-slot{min-height:170px}
+.rc-sim-layout{grid-template-columns:1fr}
+}
 </style>
 </head>
+
 <body>
+
 <header class="site-header">
   <a class="site-logo" href="index.html"><span class="logo-mark">✳</span> RIGDEN'S MAKER LOG</a>
-  <nav class="main-nav"><a href="index.html">Home</a><a class="active" href="projects.html">Projects</a><a href="about.html">About me</a></nav>
+  <nav class="main-nav">
+    <a href="index.html">Home</a>
+    <a class="active" href="projects.html">Projects</a>
+    <a href="about.html">About me</a>
+  </nav>
 </header>
 
 <main class="page-main project-detail-page">
-  <nav class="project-breadcrumb"><a href="projects.html">← All projects</a><span>PROJECT 03 OF 03</span></nav>
+
+  <nav class="project-breadcrumb">
+    <a href="projects.html">← All projects</a>
+    <span>PROJECT 03 OF 03</span>
+  </nav>
 
   <section class="project-page-heading">
     <p class="eyebrow">ROBOTICS · ELECTRONICS</p>
@@ -66,6 +88,8 @@
   </section>
 
   <section class="project-content-section">
+
+    <!-- PROJECT OVERVIEW -->
     <div class="rc-section rc-overview">
       <p class="eyebrow">PROJECT OVERVIEW</p>
       <h2>At a Glance</h2>
@@ -75,16 +99,24 @@
       <p><strong>Simulation note:</strong> Wokwi is being used to test the circuit and sensor behaviour. The physical car will also need a motor driver, motors, a suitable battery, wheels and a chassis.</p>
     </div>
 
+    <!-- THE IDEA -->
     <div class="rc-section">
       <p class="eyebrow">01 / THE IDEA</p>
       <h2>What I Want to Make</h2>
       <p>I want to make a small car that can move without someone steering it all the time. Sensors at the front and sides help it notice obstacles. When something is in its way, the car stops, checks which side has more space, and turns that way. A small servo can turn the camera mount so I can look in different directions.</p>
-      <figure class="rc-image-slot"><div class="photo-placeholder-icon">＋</div><strong>PROJECT DESIGN PICTURE</strong><figcaption>Project sketch or picture of the planned car.</figcaption></figure>
+
+      <!-- UPLOADED IMAGE -->
+      <figure class="rc-image-slot rc-photo">
+        <img src="images/ehehe.png" alt="Autonomous RC Car project picture">
+        <figcaption>Autonomous RC Car project picture.</figcaption>
+      </figure>
     </div>
 
+    <!-- PARTS -->
     <div class="rc-section">
       <p class="eyebrow">02 / PARTS</p>
       <h2>Parts I Am Using</h2>
+
       <ul class="rc-parts">
         <li><strong>Arduino Uno</strong>The main board that controls the project.</li>
         <li><strong>3 ultrasonic sensors</strong>Check the space in front, on the left and on the right.</li>
@@ -97,73 +129,349 @@
         <li><strong>Motor driver, motors and battery</strong>Needed for the real moving car.</li>
         <li><strong>Chassis and wheels</strong>Hold the parts and allow the car to move.</li>
       </ul>
-      <figure class="rc-image-slot" style="margin-top:18px"><div class="photo-placeholder-icon">＋</div><strong>COMPONENTS PICTURE</strong><figcaption>Picture of the parts laid out before assembly.</figcaption></figure>
+
+      <figure class="rc-image-slot" style="margin-top:18px">
+        <div class="photo-placeholder-icon">＋</div>
+        <strong>COMPONENTS PICTURE</strong>
+        <figcaption>Picture of the parts laid out before assembly.</figcaption>
+      </figure>
     </div>
 
+    <!-- HOW IT WORKS -->
     <div class="rc-section">
       <p class="eyebrow">03 / HOW IT WORKS</p>
       <h2>How the Car Makes Decisions</h2>
+
       <div class="rc-how-list">
-        <div class="rc-how-item"><h3>1. It checks the path</h3><p>The three distance sensors check whether anything is close to the car.</p></div>
-        <div class="rc-how-item"><h3>2. It moves forward</h3><p>If the path is clear, the controller tells the motor driver to move the car forward.</p></div>
-        <div class="rc-how-item"><h3>3. It stops near an obstacle</h3><p>If something is in front, the car stops so it does not keep moving towards it.</p></div>
-        <div class="rc-how-item"><h3>4. It checks both sides</h3><p>The left and right sensors help the car choose the side with more space.</p></div>
-        <div class="rc-how-item"><h3>5. It turns</h3><p>The car turns towards the clearer side. If both sides are blocked, it stays stopped.</p></div>
+        <div class="rc-how-item">
+          <h3>1. It checks the path</h3>
+          <p>The three distance sensors check whether anything is close to the car.</p>
+        </div>
+        <div class="rc-how-item">
+          <h3>2. It moves forward</h3>
+          <p>If the path is clear, the controller tells the motor driver to move the car forward.</p>
+        </div>
+        <div class="rc-how-item">
+          <h3>3. It stops near an obstacle</h3>
+          <p>If something is in front, the car stops so it does not keep moving towards it.</p>
+        </div>
+        <div class="rc-how-item">
+          <h3>4. It checks both sides</h3>
+          <p>The left and right sensors help the car choose the side with more space.</p>
+        </div>
+        <div class="rc-how-item">
+          <h3>5. It turns</h3>
+          <p>The car turns towards the clearer side. If both sides are blocked, it stays stopped.</p>
+        </div>
       </div>
-      <figure class="rc-image-slot" style="margin-top:18px"><div class="photo-placeholder-icon">＋</div><strong>HOW IT WORKS PICTURE</strong><figcaption>Simple drawing or screenshot showing the sensor positions and turning direction.</figcaption></figure>
+
+      <figure class="rc-image-slot" style="margin-top:18px">
+        <div class="photo-placeholder-icon">＋</div>
+        <strong>HOW IT WORKS PICTURE</strong>
+        <figcaption>Simple drawing or screenshot showing the sensor positions and turning direction.</figcaption>
+      </figure>
     </div>
 
+    <!-- WOKWI SIMULATION -->
     <div class="rc-section">
       <p class="eyebrow">04 / WOKWI SIMULATION</p>
       <h2>My Circuit in Wokwi</h2>
       <p>I am using Wokwi to build and test the circuit on screen before making the physical version. The Arduino is connected to the sensors, screen, servo, buzzer, button and indicator LEDs.</p>
-      <figure class="rc-drawing"><svg viewBox="0 0 620 210" role="img" aria-label="Top view concept drawing of an autonomous car and its three distance sensors"><rect class="soft" x="235" y="62" width="150" height="100" rx="25"/><rect class="accent" x="275" y="85" width="70" height="48" rx="8"/><circle class="ink" cx="245" cy="85" r="12"/><circle class="ink" cx="375" cy="85" r="12"/><circle class="ink" cx="245" cy="140" r="12"/><circle class="ink" cx="375" cy="140" r="12"/><path class="ink" d="M310 62V25m-10 12 10-12 10 12M235 110H155m12-10-12 10 12 10M385 110h80m-12-10 12 10-12 10"/><path class="ink" d="M310 20q-35-18-65 0m-90 90q-25-20-45 0m355 0q25-20 45 0"/><text x="310" y="195" text-anchor="middle">Concept drawing: front, left and right sensors check the space around the car</text></svg><figcaption>Illustration of where the three sensors look. This is a guide, not a Wokwi screenshot.</figcaption></figure>
+
+      <figure class="rc-drawing">
+        <svg viewBox="0 0 620 210" role="img" aria-label="Top view concept drawing of an autonomous car and its three distance sensors">
+          <rect class="soft" x="235" y="62" width="150" height="100" rx="25"/>
+          <rect class="accent" x="275" y="85" width="70" height="48" rx="8"/>
+          <circle class="ink" cx="245" cy="85" r="12"/>
+          <circle class="ink" cx="375" cy="85" r="12"/>
+          <circle class="ink" cx="245" cy="140" r="12"/>
+          <circle class="ink" cx="375" cy="140" r="12"/>
+          <path class="ink" d="M310 62V25m-10 12 10-12 10 12M235 110H155m12-10-12 10 12 10M385 110h80m-12-10 12 10-12 10"/>
+          <path class="ink" d="M310 20q-35-18-65 0m-90 90q-25-20-45 0m355 0q25-20 45 0"/>
+          <text x="310" y="195" text-anchor="middle">Concept drawing: front, left and right sensors check the space around the car</text>
+        </svg>
+        <figcaption>Illustration of where the three sensors look. This is a guide, not a Wokwi screenshot.</figcaption>
+      </figure>
+
       <div class="rc-image-grid">
-        <figure class="rc-image-slot"><div class="photo-placeholder-icon">＋</div><strong>COMPONENT LAYOUT</strong><figcaption>Screenshot of all the parts placed in Wokwi.</figcaption></figure>
-        <figure class="rc-image-slot"><div class="photo-placeholder-icon">＋</div><strong>COMPLETED CIRCUIT</strong><figcaption>Screenshot of the circuit with all the wires connected.</figcaption></figure>
-        <figure class="rc-image-slot"><div class="photo-placeholder-icon">＋</div><strong>SIMULATION RUNNING</strong><figcaption>Screenshot while the simulation is running.</figcaption></figure>
-        <figure class="rc-image-slot"><div class="photo-placeholder-icon">＋</div><strong>OBSTACLE TEST</strong><figcaption>Screenshot showing the car responding to an obstacle.</figcaption></figure>
+        <figure class="rc-image-slot">
+          <div class="photo-placeholder-icon">＋</div>
+          <strong>COMPONENT LAYOUT</strong>
+          <figcaption>Screenshot of all the parts placed in Wokwi.</figcaption>
+        </figure>
+        <figure class="rc-image-slot">
+          <div class="photo-placeholder-icon">＋</div>
+          <strong>COMPLETED CIRCUIT</strong>
+          <figcaption>Screenshot of the circuit with all the wires connected.</figcaption>
+        </figure>
+        <figure class="rc-image-slot">
+          <div class="photo-placeholder-icon">＋</div>
+          <strong>SIMULATION RUNNING</strong>
+          <figcaption>Screenshot while the simulation is running.</figcaption>
+        </figure>
+        <figure class="rc-image-slot">
+          <div class="photo-placeholder-icon">＋</div>
+          <strong>OBSTACLE TEST</strong>
+          <figcaption>Screenshot showing the car responding to an obstacle.</figcaption>
+        </figure>
       </div>
+
       <p class="rc-note">In Wokwi, the LEDs stand in for the motor-driver signals. They do not show real wheels moving. The camera feed is not part of this simulation.</p>
     </div>
 
+    <!-- BUILDING THE CIRCUIT -->
     <div class="rc-section">
       <p class="eyebrow">05 / BUILDING THE CIRCUIT</p>
       <h2>My Step-by-Step Build</h2>
       <p>These are the main stages I will follow while putting the circuit together.</p>
 
-      <article class="rc-step"><span class="rc-step-num">1</span><div><h3>Place the Arduino</h3><p>Start with the Arduino Uno and make sure there is enough space around it for the other parts.</p></div><figure class="rc-drawing"><svg viewBox="0 0 620 150" role="img" aria-label="Hand drawn Arduino Uno board"><rect class="soft" x="220" y="22" width="180" height="105" rx="12"/><rect class="ink" x="245" y="40" width="55" height="68" rx="5"/><rect class="accent" x="320" y="48" width="48" height="38" rx="4"/><circle class="ink" cx="238" cy="34" r="5"/><circle class="ink" cx="382" cy="34" r="5"/><path class="ink" d="M220 55h-35v20h35M400 55h35v20h-35M260 22V8m20 14V8m20 14V8m20 14V8m20 14V8m20 14V8"/><text x="310" y="143" text-anchor="middle">Arduino Uno · main controller</text></svg><figcaption>Simple hand-drawn guide for this stage.</figcaption></figure><figure class="rc-image-slot"><div class="photo-placeholder-icon">＋</div><strong>YOUR STEP 1 SCREENSHOT</strong><figcaption>Add your own Wokwi screenshot for this step.</figcaption></figure></article>
-      <article class="rc-step"><span class="rc-step-num">2</span><div><h3>Add the distance sensors</h3><p>Place one sensor at the front, one on the left and one on the right. These will help the car notice obstacles.</p></div><figure class="rc-drawing"><svg viewBox="0 0 620 150" role="img" aria-label="Three ultrasonic distance sensors"><g transform="translate(65 25)"><rect class="soft" width="120" height="72" rx="8"/><circle class="ink" cx="35" cy="35" r="22"/><circle class="ink" cx="85" cy="35" r="22"/><text x="60" y="90" text-anchor="middle">FRONT</text></g><g transform="translate(250 25)"><rect class="soft" width="120" height="72" rx="8"/><circle class="ink" cx="35" cy="35" r="22"/><circle class="ink" cx="85" cy="35" r="22"/><text x="60" y="90" text-anchor="middle">LEFT</text></g><g transform="translate(435 25)"><rect class="soft" width="120" height="72" rx="8"/><circle class="ink" cx="35" cy="35" r="22"/><circle class="ink" cx="85" cy="35" r="22"/><text x="60" y="90" text-anchor="middle">RIGHT</text></g></svg><figcaption>Simple hand-drawn guide for this stage.</figcaption></figure><figure class="rc-image-slot"><div class="photo-placeholder-icon">＋</div><strong>YOUR STEP 2 SCREENSHOT</strong><figcaption>Add your own Wokwi screenshot for this step.</figcaption></figure></article>
-      <article class="rc-step"><span class="rc-step-num">3</span><div><h3>Connect the screen and tilt sensor</h3><p>Add the LCD screen and MPU6050. They share the Arduino's I²C connection.</p></div><figure class="rc-drawing"><svg viewBox="0 0 620 150" role="img" aria-label="LCD screen and MPU6050 sensor"><rect class="soft" x="75" y="22" width="205" height="82" rx="8"/><rect class="ink" x="92" y="39" width="170" height="46" rx="4"/><path class="ink" d="M105 55h70m-70 14h105"/><text x="178" y="125" text-anchor="middle">LCD screen</text><rect class="accent" x="390" y="30" width="90" height="70" rx="8"/><rect class="ink" x="420" y="48" width="30" height="30" rx="4"/><path class="ink" d="M390 45h-15m15 18h-15m15 18h-15m90-36h15m-15 18h15m-15 18h15"/><text x="435" y="125" text-anchor="middle">MPU6050</text></svg><figcaption>Simple hand-drawn guide for this stage.</figcaption></figure><figure class="rc-image-slot"><div class="photo-placeholder-icon">＋</div><strong>YOUR STEP 3 SCREENSHOT</strong><figcaption>Add your own Wokwi screenshot for this step.</figcaption></figure></article>
-      <article class="rc-step"><span class="rc-step-num">4</span><div><h3>Add the servo</h3><p>Connect the servo so it can turn the camera mount from side to side.</p></div><figure class="rc-drawing"><svg viewBox="0 0 620 150" role="img" aria-label="Servo turning a camera mount"><path class="ink" d="M180 112h260"/><rect class="soft" x="250" y="76" width="120" height="42" rx="8"/><rect class="accent" x="292" y="20" width="36" height="56" rx="7"/><path class="ink" d="M310 20V8m0 0h70v18h-70"/><rect class="ink" x="370" y="8" width="48" height="18" rx="4"/><path class="ink" d="M310 76V58m0 0q-60-40-95 0"/><text x="310" y="143" text-anchor="middle">Servo turns the camera mount</text></svg><figcaption>Simple hand-drawn guide for this stage.</figcaption></figure><figure class="rc-image-slot"><div class="photo-placeholder-icon">＋</div><strong>YOUR STEP 4 SCREENSHOT</strong><figcaption>Add your own Wokwi screenshot for this step.</figcaption></figure></article>
-      <article class="rc-step"><span class="rc-step-num">5</span><div><h3>Add the buzzer and stop button</h3><p>Connect the buzzer for alerts and the button so the system can be stopped quickly.</p></div><figure class="rc-drawing"><svg viewBox="0 0 620 150" role="img" aria-label="Buzzer and emergency stop button"><circle class="soft" cx="210" cy="62" r="38"/><circle class="ink" cx="210" cy="62" r="9"/><path class="ink" d="M185 36q25-20 50 0m-62-12q37-32 74 0"/><text x="210" y="125" text-anchor="middle">Buzzer</text><rect class="soft" x="365" y="28" width="95" height="68" rx="9"/><circle cx="412" cy="60" r="22" fill="#d66d62" stroke="#42544d" stroke-width="2"/><text x="412" y="125" text-anchor="middle">Emergency stop</text></svg><figcaption>Simple hand-drawn guide for this stage.</figcaption></figure><figure class="rc-image-slot"><div class="photo-placeholder-icon">＋</div><strong>YOUR STEP 5 SCREENSHOT</strong><figcaption>Add your own Wokwi screenshot for this step.</figcaption></figure></article>
-      <article class="rc-step"><span class="rc-step-num">6</span><div><h3>Add the indicator LEDs</h3><p>Place the LEDs with their resistors. In the simulation, they show the signals that would control the motors.</p></div><figure class="rc-drawing"><svg viewBox="0 0 620 150" role="img" aria-label="LED indicators with resistors"><g><circle class="soft" cx="85" cy="48" r="13"/><path class="ink" d="M85 61v15m-12 0h24m-12 0v12"/><circle class="soft" cx="173" cy="48" r="13"/><path class="ink" d="M173 61v15m-12 0h24m-12 0v12"/><circle class="soft" cx="261" cy="48" r="13"/><path class="ink" d="M261 61v15m-12 0h24m-12 0v12"/><circle class="soft" cx="349" cy="48" r="13"/><path class="ink" d="M349 61v15m-12 0h24m-12 0v12"/><circle class="soft" cx="437" cy="48" r="13"/><path class="ink" d="M437 61v15m-12 0h24m-12 0v12"/><circle class="soft" cx="525" cy="48" r="13"/><path class="ink" d="M525 61v15m-12 0h24m-12 0v12"/></g><path class="ink" d="M65 105h490"/><text x="310" y="137" text-anchor="middle">LED indicators · each LED needs a series resistor</text></svg><figcaption>Simple hand-drawn guide for this stage.</figcaption></figure><figure class="rc-image-slot"><div class="photo-placeholder-icon">＋</div><strong>YOUR STEP 6 SCREENSHOT</strong><figcaption>Add your own Wokwi screenshot for this step.</figcaption></figure></article>
-      <article class="rc-step"><span class="rc-step-num">7</span><div><h3>Connect and check the wires</h3><p>Connect each part to the correct Arduino pin. Check the wiring before starting the simulation.</p></div><figure class="rc-drawing"><svg viewBox="0 0 620 150" role="img" aria-label="Check the circuit wiring and power before testing"><rect class="soft" x="235" y="20" width="150" height="95" rx="9"/><path class="ink" d="M260 44h35m-35 18h55m-55 18h42"/><path class="ink" d="M385 47q75-48 105 10m-105 26q65 40 105-10"/><circle class="accent" cx="490" cy="60" r="17"/><path class="ink" d="m482 60 6 6 12-14"/><text x="310" y="140" text-anchor="middle">Check every connection before starting the simulation</text></svg><figcaption>Simple hand-drawn guide for this stage.</figcaption></figure><figure class="rc-image-slot"><div class="photo-placeholder-icon">＋</div><strong>YOUR STEP 7 SCREENSHOT</strong><figcaption>Add your own Wokwi screenshot for this step.</figcaption></figure></article>
+      <article class="rc-step">
+        <span class="rc-step-num">1</span>
+        <div>
+          <h3>Place the Arduino</h3>
+          <p>Start with the Arduino Uno and make sure there is enough space around it for the other parts.</p>
+        </div>
+        <figure class="rc-drawing">
+          <svg viewBox="0 0 620 150" role="img" aria-label="Hand drawn Arduino Uno board">
+            <rect class="soft" x="220" y="22" width="180" height="105" rx="12"/>
+            <rect class="ink" x="245" y="40" width="55" height="68" rx="5"/>
+            <rect class="accent" x="320" y="48" width="48" height="38" rx="4"/>
+            <circle class="ink" cx="238" cy="34" r="5"/>
+            <circle class="ink" cx="382" cy="34" r="5"/>
+            <path class="ink" d="M220 55h-35v20h35M400 55h35v20h-35M260 22V8m20 14V8m20 14V8m20 14V8m20 14V8m20 14V8"/>
+            <text x="310" y="143" text-anchor="middle">Arduino Uno · main controller</text>
+          </svg>
+          <figcaption>Simple hand-drawn guide for this stage.</figcaption>
+        </figure>
+        <figure class="rc-image-slot">
+          <div class="photo-placeholder-icon">＋</div>
+          <strong>YOUR STEP 1 SCREENSHOT</strong>
+          <figcaption>Add your own Wokwi screenshot for this step.</figcaption>
+        </figure>
+      </article>
+
+      <article class="rc-step">
+        <span class="rc-step-num">2</span>
+        <div>
+          <h3>Add the distance sensors</h3>
+          <p>Place one sensor at the front, one on the left and one on the right. These will help the car notice obstacles.</p>
+        </div>
+        <figure class="rc-drawing">
+          <svg viewBox="0 0 620 150" role="img" aria-label="Three ultrasonic distance sensors">
+            <g transform="translate(65 25)">
+              <rect class="soft" width="120" height="72" rx="8"/>
+              <circle class="ink" cx="35" cy="35" r="22"/>
+              <circle class="ink" cx="85" cy="35" r="22"/>
+              <text x="60" y="90" text-anchor="middle">FRONT</text>
+            </g>
+            <g transform="translate(250 25)">
+              <rect class="soft" width="120" height="72" rx="8"/>
+              <circle class="ink" cx="35" cy="35" r="22"/>
+              <circle class="ink" cx="85" cy="35" r="22"/>
+              <text x="60" y="90" text-anchor="middle">LEFT</text>
+            </g>
+            <g transform="translate(435 25)">
+              <rect class="soft" width="120" height="72" rx="8"/>
+              <circle class="ink" cx="35" cy="35" r="22"/>
+              <circle class="ink" cx="85" cy="35" r="22"/>
+              <text x="60" y="90" text-anchor="middle">RIGHT</text>
+            </g>
+          </svg>
+          <figcaption>Simple hand-drawn guide for this stage.</figcaption>
+        </figure>
+        <figure class="rc-image-slot">
+          <div class="photo-placeholder-icon">＋</div>
+          <strong>YOUR STEP 2 SCREENSHOT</strong>
+          <figcaption>Add your own Wokwi screenshot for this step.</figcaption>
+        </figure>
+      </article>
+
+      <article class="rc-step">
+        <span class="rc-step-num">3</span>
+        <div>
+          <h3>Connect the screen and tilt sensor</h3>
+          <p>Add the LCD screen and MPU6050. They share the Arduino's I²C connection.</p>
+        </div>
+        <figure class="rc-drawing">
+          <svg viewBox="0 0 620 150" role="img" aria-label="LCD screen and MPU6050 sensor">
+            <rect class="soft" x="75" y="22" width="205" height="82" rx="8"/>
+            <rect class="ink" x="92" y="39" width="170" height="46" rx="4"/>
+            <path class="ink" d="M105 55h70m-70 14h105"/>
+            <text x="178" y="125" text-anchor="middle">LCD screen</text>
+            <rect class="accent" x="390" y="30" width="90" height="70" rx="8"/>
+            <rect class="ink" x="420" y="48" width="30" height="30" rx="4"/>
+            <path class="ink" d="M390 45h-15m15 18h-15m15 18h-15m90-36h15m-15 18h15m-15 18h15"/>
+            <text x="435" y="125" text-anchor="middle">MPU6050</text>
+          </svg>
+          <figcaption>Simple hand-drawn guide for this stage.</figcaption>
+        </figure>
+        <figure class="rc-image-slot">
+          <div class="photo-placeholder-icon">＋</div>
+          <strong>YOUR STEP 3 SCREENSHOT</strong>
+          <figcaption>Add your own Wokwi screenshot for this step.</figcaption>
+        </figure>
+      </article>
+
+      <article class="rc-step">
+        <span class="rc-step-num">4</span>
+        <div>
+          <h3>Add the servo</h3>
+          <p>Connect the servo so it can turn the camera mount from side to side.</p>
+        </div>
+        <figure class="rc-drawing">
+          <svg viewBox="0 0 620 150" role="img" aria-label="Servo turning a camera mount">
+            <path class="ink" d="M180 112h260"/>
+            <rect class="soft" x="250" y="76" width="120" height="42" rx="8"/>
+            <rect class="accent" x="292" y="20" width="36" height="56" rx="7"/>
+            <path class="ink" d="M310 20V8m0 0h70v18h-70"/>
+            <rect class="ink" x="370" y="8" width="48" height="18" rx="4"/>
+            <path class="ink" d="M310 76V58m0 0q-60-40-95 0"/>
+            <text x="310" y="143" text-anchor="middle">Servo turns the camera mount</text>
+          </svg>
+          <figcaption>Simple hand-drawn guide for this stage.</figcaption>
+        </figure>
+        <figure class="rc-image-slot">
+          <div class="photo-placeholder-icon">＋</div>
+          <strong>YOUR STEP 4 SCREENSHOT</strong>
+          <figcaption>Add your own Wokwi screenshot for this step.</figcaption>
+        </figure>
+      </article>
+
+      <article class="rc-step">
+        <span class="rc-step-num">5</span>
+        <div>
+          <h3>Add the buzzer and stop button</h3>
+          <p>Connect the buzzer for alerts and the button so the system can be stopped quickly.</p>
+        </div>
+        <figure class="rc-drawing">
+          <svg viewBox="0 0 620 150" role="img" aria-label="Buzzer and emergency stop button">
+            <circle class="soft" cx="210" cy="62" r="38"/>
+            <circle class="ink" cx="210" cy="62" r="9"/>
+            <path class="ink" d="M185 36q25-20 50 0m-62-12q37-32 74 0"/>
+            <text x="210" y="125" text-anchor="middle">Buzzer</text>
+            <rect class="soft" x="365" y="28" width="95" height="68" rx="9"/>
+            <circle cx="412" cy="60" r="22" fill="#d66d62" stroke="#42544d" stroke-width="2"/>
+            <text x="412" y="125" text-anchor="middle">Emergency stop</text>
+          </svg>
+          <figcaption>Simple hand-drawn guide for this stage.</figcaption>
+        </figure>
+        <figure class="rc-image-slot">
+          <div class="photo-placeholder-icon">＋</div>
+          <strong>YOUR STEP 5 SCREENSHOT</strong>
+          <figcaption>Add your own Wokwi screenshot for this step.</figcaption>
+        </figure>
+      </article>
+
+      <article class="rc-step">
+        <span class="rc-step-num">6</span>
+        <div>
+          <h3>Add the indicator LEDs</h3>
+          <p>Place the LEDs with their resistors. In the simulation, they show the signals that would control the motors.</p>
+        </div>
+        <figure class="rc-drawing">
+          <svg viewBox="0 0 620 150" role="img" aria-label="LED indicators with resistors">
+            <g>
+              <circle class="soft" cx="85" cy="48" r="13"/>
+              <path class="ink" d="M85 61v15m-12 0h24m-12 0v12"/>
+              <circle class="soft" cx="173" cy="48" r="13"/>
+              <path class="ink" d="M173 61v15m-12 0h24m-12 0v12"/>
+              <circle class="soft" cx="261" cy="48" r="13"/>
+              <path class="ink" d="M261 61v15m-12 0h24m-12 0v12"/>
+              <circle class="soft" cx="349" cy="48" r="13"/>
+              <path class="ink" d="M349 61v15m-12 0h24m-12 0v12"/>
+              <circle class="soft" cx="437" cy="48" r="13"/>
+              <path class="ink" d="M437 61v15m-12 0h24m-12 0v12"/>
+              <circle class="soft" cx="525" cy="48" r="13"/>
+              <path class="ink" d="M525 61v15m-12 0h24m-12 0v12"/>
+            </g>
+            <path class="ink" d="M65 105h490"/>
+            <text x="310" y="137" text-anchor="middle">LED indicators · each LED needs a series resistor</text>
+          </svg>
+          <figcaption>Simple hand-drawn guide for this stage.</figcaption>
+        </figure>
+        <figure class="rc-image-slot">
+          <div class="photo-placeholder-icon">＋</div>
+          <strong>YOUR STEP 6 SCREENSHOT</strong>
+          <figcaption>Add your own Wokwi screenshot for this step.</figcaption>
+        </figure>
+      </article>
+
+      <article class="rc-step">
+        <span class="rc-step-num">7</span>
+        <div>
+          <h3>Connect and check the wires</h3>
+          <p>Connect each part to the correct Arduino pin. Check the wiring before starting the simulation.</p>
+        </div>
+        <figure class="rc-drawing">
+          <svg viewBox="0 0 620 150" role="img" aria-label="Check the circuit wiring and power before testing">
+            <rect class="soft" x="235" y="20" width="150" height="95" rx="9"/>
+            <path class="ink" d="M260 44h35m-35 18h55m-55 18h42"/>
+            <path class="ink" d="M385 47q75-48 105 10m-105 26q65 40 105-10"/>
+            <circle class="accent" cx="490" cy="60" r="17"/>
+            <path class="ink" d="m482 60 6 6 12-14"/>
+            <text x="310" y="140" text-anchor="middle">Check every connection before starting the simulation</text>
+          </svg>
+          <figcaption>Simple hand-drawn guide for this stage.</figcaption>
+        </figure>
+        <figure class="rc-image-slot">
+          <div class="photo-placeholder-icon">＋</div>
+          <strong>YOUR STEP 7 SCREENSHOT</strong>
+          <figcaption>Add your own Wokwi screenshot for this step.</figcaption>
+        </figure>
+      </article>
     </div>
 
+    <!-- TESTING -->
     <div class="rc-section">
       <p class="eyebrow">06 / TESTING</p>
       <h2>Testing the Simulation</h2>
       <p>I will test the circuit with a clear path and then place an obstacle in front of the sensor. I will check that the system stops, compares the two sides and chooses a direction. I will also check the screen, servo, buzzer and emergency-stop button.</p>
+
       <div class="rc-image-grid">
-        <figure class="rc-image-slot"><div class="photo-placeholder-icon">＋</div><strong>CLEAR PATH TEST</strong><figcaption>Screenshot of the simulation with no obstacle in front.</figcaption></figure>
-        <figure class="rc-image-slot"><div class="photo-placeholder-icon">＋</div><strong>OBSTACLE TEST</strong><figcaption>Screenshot of the simulation after an obstacle is detected.</figcaption></figure>
+        <figure class="rc-image-slot">
+          <div class="photo-placeholder-icon">＋</div>
+          <strong>CLEAR PATH TEST</strong>
+          <figcaption>Screenshot of the simulation with no obstacle in front.</figcaption>
+        </figure>
+        <figure class="rc-image-slot">
+          <div class="photo-placeholder-icon">＋</div>
+          <strong>OBSTACLE TEST</strong>
+          <figcaption>Screenshot of the simulation after an obstacle is detected.</figcaption>
+        </figure>
       </div>
     </div>
 
+    <!-- VIDEO -->
     <div class="rc-section">
       <p class="eyebrow">07 / VIDEO</p>
       <h2>My Circuit-Build Video</h2>
       <p>A video showing the circuit being built, one stage at a time.</p>
-      <div class="rc-video-space"><div class="photo-placeholder-icon">▶</div><strong>ADD YOUR CIRCUIT-BUILD VIDEO HERE</strong><span>Keep this space for your video link or embed.</span></div>
+
+      <div class="rc-video-space">
+        <div class="photo-placeholder-icon">▶</div>
+        <strong>ADD YOUR CIRCUIT-BUILD VIDEO HERE</strong>
+        <span>Keep this space for your video link or embed.</span>
+      </div>
     </div>
 
-    <div class="rc-note"><strong>Safety:</strong> The Wokwi simulation uses LEDs to represent motor signals. A real car needs a suitable motor driver and a separate power supply for its motors. Check the physical circuit with a teacher or adult before powering it.</div>
+    <div class="rc-note">
+      <strong>Safety:</strong> The Wokwi simulation uses LEDs to represent motor signals. A real car needs a suitable motor driver and a separate power supply for its motors. Check the physical circuit with a teacher or adult before powering it.
+    </div>
+
   </section>
 
-  <nav class="project-pagination"><a href="plant-care.html">← Previous project: Plant Care</a><a href="projects.html">Back to all projects →</a></nav>
+  <nav class="project-pagination">
+    <a href="plant-care.html">← Previous project: Plant Care</a>
+    <a href="projects.html">Back to all projects →</a>
+  </nav>
+
 </main>
 
-<footer class="site-footer"><span>© 2026 RIGDEN NIMA</span><span>PROJECT 03 · AUTONOMOUS RC CAR</span><a href="projects.html">All projects ↑</a></footer>
+<footer class="site-footer">
+  <span>© 2026 RIGDEN NIMA</span>
+  <span>PROJECT 03 · AUTONOMOUS RC CAR</span>
+  <a href="projects.html">All projects ↑</a>
+</footer>
+
 </body>
 </html>
