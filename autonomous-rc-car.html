@@ -74,65 +74,198 @@
     <p class="small-note">The ultrasonic sensors make the automatic movement decisions. The camera is an additional visual-view feature; the first prototype does not claim to recognise objects from camera images.</p>
   </div>
 
-  <div class="project-content-block">
-    <p class="eyebrow">04 / ELECTRONICS AND WOKWI</p><h2>Controller Circuit</h2>
-    <p>The circuit shown here is the current Wokwi Arduino Uno simulation saved in this repository. Use the links below to open the exact diagram and code files. To display a live interactive Wokwi window here, a public Wokwi project share link must first be created.</p>
-    <div class="circuit-visual" role="img" aria-label="Simplified overview of the Wokwi Arduino Uno circuit and connected sensors and modules">
-      <div class="circuit-visual-title">WOKWI CIRCUIT OVERVIEW · SIMPLIFIED CONNECTION MAP</div>
-      <svg viewBox="0 0 920 510" xmlns="http://www.w3.org/2000/svg" aria-label="Arduino Uno connected to three ultrasonic sensors, LCD, MPU6050, servo, buzzer, emergency stop and six motor signal LEDs">
-        <defs><style>.cvbox{fill:#fffefa;stroke:#9eaaa3;stroke-width:2}.cvmain{fill:#e5edf0;stroke:#55717a;stroke-width:3}.cvtxt{font:14px Arial,sans-serif;fill:#33434a}.cvsmall{font:11px Arial,sans-serif;fill:#58676b}.cvwire{fill:none;stroke:#9b7c43;stroke-width:2.5}.cvbus{fill:none;stroke:#71918b;stroke-width:2.5;stroke-dasharray:6 5}</style></defs>
-        <rect x="335" y="165" width="250" height="170" rx="16" class="cvmain"/><text x="460" y="205" text-anchor="middle" class="cvtxt" style="font-weight:bold;font-size:20px">ARDUINO UNO</text><text x="460" y="230" text-anchor="middle" class="cvsmall">Main controller</text><text x="460" y="257" text-anchor="middle" class="cvsmall">Reads sensors · Runs decisions</text><text x="460" y="280" text-anchor="middle" class="cvsmall">Controls servo, buzzer and signals</text><text x="460" y="307" text-anchor="middle" class="cvsmall">I²C bus: A4 SDA / A5 SCL</text>
-        <rect x="25" y="35" width="205" height="65" rx="9" class="cvbox"/><text x="127" y="61" text-anchor="middle" class="cvtxt">Front HC-SR04</text><text x="127" y="82" text-anchor="middle" class="cvsmall">D2 TRIG · D3 ECHO</text>
-        <rect x="25" y="130" width="205" height="65" rx="9" class="cvbox"/><text x="127" y="156" text-anchor="middle" class="cvtxt">Left HC-SR04</text><text x="127" y="177" text-anchor="middle" class="cvsmall">A0 TRIG · A1 ECHO</text>
-        <rect x="25" y="225" width="205" height="65" rx="9" class="cvbox"/><text x="127" y="251" text-anchor="middle" class="cvtxt">Right HC-SR04</text><text x="127" y="272" text-anchor="middle" class="cvsmall">A2 TRIG · A3 ECHO</text>
-        <path d="M230 67 H285 V190 H335 M230 162 H300 V225 H335 M230 257 H285 V285 H335" class="cvwire"/>
-        <rect x="690" y="35" width="205" height="65" rx="9" class="cvbox"/><text x="792" y="61" text-anchor="middle" class="cvtxt">LCD1602 I²C</text><text x="792" y="82" text-anchor="middle" class="cvsmall">A4 SDA · A5 SCL · 0x27</text>
-        <rect x="690" y="130" width="205" height="65" rx="9" class="cvbox"/><text x="792" y="156" text-anchor="middle" class="cvtxt">MPU6050</text><text x="792" y="177" text-anchor="middle" class="cvsmall">A4 SDA · A5 SCL · 0x68</text>
-        <path d="M585 205 H640 V67 H690 M585 240 H655 V162 H690" class="cvbus"/>
-        <rect x="690" y="225" width="205" height="65" rx="9" class="cvbox"/><text x="792" y="251" text-anchor="middle" class="cvtxt">Servo pan mount</text><text x="792" y="272" text-anchor="middle" class="cvsmall">D4 signal</text><path d="M585 270 H650 V257 H690" class="cvwire"/>
-        <rect x="25" y="370" width="205" height="65" rx="9" class="cvbox"/><text x="127" y="396" text-anchor="middle" class="cvtxt">Buzzer + E-STOP</text><text x="127" y="417" text-anchor="middle" class="cvsmall">D11 buzzer · D12 button</text><path d="M335 310 H285 V402 H230" class="cvwire"/>
-        <rect x="690" y="350" width="205" height="95" rx="9" class="cvbox"/><text x="792" y="377" text-anchor="middle" class="cvtxt">6 LED indicators</text><text x="792" y="399" text-anchor="middle" class="cvsmall">D5, D6, D7, D8, D9, D10</text><text x="792" y="420" text-anchor="middle" class="cvsmall">Represent motor-driver signals</text><path d="M585 310 H650 V398 H690" class="cvwire"/>
-        <text x="460" y="390" text-anchor="middle" class="cvsmall">Physical car: connect these control signals to a suitable motor driver</text>
-        <text x="460" y="414" text-anchor="middle" class="cvsmall">The Wokwi LEDs are indicators, not actual motors or an L298N module.</text>
-        <text x="460" y="478" text-anchor="middle" class="cvsmall">Power and GND connections are omitted from this simplified signal map.</text>
-      </svg>
-      <p class="circuit-visual-caption">This is a labelled overview drawn from the pin assignments in the project's Wokwi files. It is not a screenshot of the Wokwi editor; open the linked diagram.json for the exact simulation layout.</p>
-    </div>
+  <div class="project-content-block circuit-documentation" id="circuit-documentation">
+    <p class="eyebrow">04 / CIRCUIT DOCUMENTATION</p>
+    <h2>Building the RC Car Circuit</h2>
+    <p>This documentation follows the format of my Calculator Circuit report: an introduction, materials list, connection procedure with a picture space for every stage, and a code explanation divided into parts. I will add my own circuit photographs and code screenshots in the spaces provided.</p>
+
+    <h3>Introduction</h3>
+    <p>The RC car circuit uses an Arduino Uno to read three ultrasonic distance sensors and control the car's movement. The front sensor checks for obstacles, while the left and right sensors help the controller choose a clearer direction. An LCD displays the measured distances and system status. An MPU6050 monitors the car's tilt, a servo turns the camera mount, and a buzzer gives an alert. In the Wokwi simulation, six LEDs stand in for the motor-driver control signals.</p>
+    <figure class="build-photo-slot"><div class="photo-placeholder-icon">＋</div><strong>ADD PHOTO: COMPLETE CIRCUIT</strong><figcaption>Add a screenshot of the complete Wokwi circuit or a photograph of the assembled circuit.</figcaption></figure>
+
+    <h3>Simulation and Circuit Files</h3>
+    <p>The circuit is documented using Wokwi. Open the files below to view the exact component layout and Arduino program.</p>
     <div class="wokwi-panel">
-      <div class="wokwi-panel-heading"><span class="wokwi-dot"></span><strong>WOKWI SIMULATION FILES</strong><span class="wokwi-file-label">CURRENT PROJECT</span></div>
-      <p><b>Diagram:</b> Arduino Uno, three HC-SR04 sensors, servo, LCD1602 I²C, MPU6050, buzzer, emergency-stop button and six LED motor-signal indicators.</p>
+      <div class="wokwi-panel-heading"><span class="wokwi-dot"></span><strong>WOKWI PROJECT FILES</strong><span class="wokwi-file-label">ARDUINO UNO</span></div>
       <div class="wokwi-actions">
-        <a href="https://github.com/rigden-git/rigden.github.io/blob/main/rc-car/diagram.json">View circuit diagram (diagram.json) ↗</a>
-        <a href="https://github.com/rigden-git/rigden.github.io/blob/main/rc-car/sketch.ino">View Arduino code (sketch.ino) ↗</a>
-        <a href="https://github.com/rigden-git/rigden.github.io/tree/main/rc-car">View all Wokwi files ↗</a>
+        <a href="https://github.com/rigden-git/rigden.github.io/blob/main/rc-car/diagram.json">Open circuit diagram (diagram.json) ↗</a>
+        <a href="https://github.com/rigden-git/rigden.github.io/blob/main/rc-car/sketch.ino">Open Arduino program (sketch.ino) ↗</a>
+        <a href="https://github.com/rigden-git/rigden.github.io/blob/main/rc-car/libraries.txt">Open required libraries ↗</a>
         <a href="https://wokwi.com/projects/new/arduino-uno">Open Wokwi Arduino Uno ↗</a>
       </div>
-      <p class="wokwi-help"><b>To run this exact simulation:</b> Open Wokwi Arduino Uno, replace its <code>diagram.json</code> and <code>sketch.ino</code> with the files linked above, add the <code>LiquidCrystal_I2C</code> library if prompted, then start the simulation. Adjust the distance slider on each HC-SR04 sensor to test obstacle responses.</p>
     </div>
-    <p>The Wokwi prototype includes an Arduino Uno, three HC-SR04 ultrasonic sensors, an SG90 servo, an I²C LCD, an MPU6050 tilt sensor, a buzzer and an emergency-stop button. Six LEDs represent the signals normally sent to a real L298N motor driver.</p>
-    <div class="write-placeholder wiring-links">
-      <strong>WOKWI PROJECT FILES</strong>
-      <span><a href="https://github.com/rigden-git/rigden.github.io/blob/main/rc-car/diagram.json">Open diagram.json</a> · <a href="https://github.com/rigden-git/rigden.github.io/blob/main/rc-car/sketch.ino">Open sketch.ino</a> · <a href="https://github.com/rigden-git/rigden.github.io/blob/main/rc-car/libraries.txt">Open libraries.txt</a> · <a href="https://github.com/rigden-git/rigden.github.io/tree/main/rc-car">View all circuit files</a></span>
-    </div>
-    <p><strong>Arduino Uno pin connections</strong></p>
+    <figure class="build-photo-slot"><div class="photo-placeholder-icon">＋</div><strong>ADD PHOTO: WOKWI SIMULATION</strong><figcaption>Add a screenshot showing the circuit running in Wokwi.</figcaption></figure>
+
+    <h3>Materials Required</h3>
+    <ul class="plain-list">
+      <li>Arduino Uno R3</li><li>Three HC-SR04 ultrasonic sensors</li><li>16×2 LCD with I²C module</li>
+      <li>MPU6050 accelerometer and gyroscope module</li><li>SG90 servo motor</li><li>Buzzer and emergency-stop push button</li>
+      <li>Six LEDs with suitable current-limiting resistors for the Wokwi motor-signal indicators</li>
+      <li>Jumper wires and a breadboard</li><li>For the physical car: a suitable dual H-bridge motor driver, two low-voltage DC gear motors, chassis and an appropriately rated battery pack</li>
+    </ul>
+    <p class="small-note">The Wokwi circuit uses LEDs to represent the six motor-driver control signals. The LEDs are not motors. A physical car needs a suitable motor driver and a separate motor power supply. Do not connect motors directly to Arduino pins or power them from the Arduino 5V pin. Build and test the physical circuit with teacher or adult supervision.</p>
+    <figure class="build-photo-slot"><div class="photo-placeholder-icon">＋</div><strong>ADD PHOTO: COMPONENTS</strong><figcaption>Add your own photograph showing all the components before wiring.</figcaption></figure>
+
+    <h3>Procedure: Circuit Connections</h3>
+    <p>Complete the connections in order. Each step has its own space for a photograph or screenshot, just like the procedure pages in the example report.</p>
+
+    <article class="build-step">
+      <h4>1. Prepare the Arduino Uno</h4>
+      <p>Place the Arduino Uno and breadboard on a clear work surface. Identify the 5V, GND, digital pins and analogue pins. Keep the power disconnected while making the connections.</p>
+      <figure class="build-photo-slot"><div class="photo-placeholder-icon">＋</div><strong>ADD PHOTO FOR STEP 1</strong><figcaption>Show the Arduino Uno and breadboard ready for wiring.</figcaption></figure>
+    </article>
+
+    <article class="build-step">
+      <h4>2. Connect the three ultrasonic sensors</h4>
+      <p>Connect the front HC-SR04: VCC to 5V, GND to GND, TRIG to D2 and ECHO to D3. Connect the left sensor: TRIG to A0 and ECHO to A1. Connect the right sensor: TRIG to A2 and ECHO to A3. Connect the VCC and GND pins of both side sensors to the appropriate power and ground rails.</p>
+      <figure class="build-photo-slot"><div class="photo-placeholder-icon">＋</div><strong>ADD PHOTO FOR STEP 2</strong><figcaption>Show all three ultrasonic sensors and their signal connections.</figcaption></figure>
+    </article>
+
+    <article class="build-step">
+      <h4>3. Connect the LCD and MPU6050</h4>
+      <p>Connect the LCD VCC to 5V and GND to GND. Connect its SDA to A4 and SCL to A5. Connect the MPU6050 SDA to A4 and SCL to A5 as well, so both modules share the I²C bus. Connect the MPU6050 power pins according to the breakout board's voltage requirements and connect its GND to common GND.</p>
+      <figure class="build-photo-slot"><div class="photo-placeholder-icon">＋</div><strong>ADD PHOTO FOR STEP 3</strong><figcaption>Show the LCD and MPU6050 I²C wiring.</figcaption></figure>
+    </article>
+
+    <article class="build-step">
+      <h4>4. Connect the servo motor</h4>
+      <p>Connect the servo signal wire to D4. Connect its power and ground according to the servo's rating. If an external supply is used, connect its ground to the Arduino ground so the signal has a common reference.</p>
+      <figure class="build-photo-slot"><div class="photo-placeholder-icon">＋</div><strong>ADD PHOTO FOR STEP 4</strong><figcaption>Show the servo signal, power and ground connections.</figcaption></figure>
+    </article>
+
+    <article class="build-step">
+      <h4>5. Connect the buzzer and emergency-stop button</h4>
+      <p>Connect the buzzer positive pin to D11 and its negative pin to GND. Connect one side of the push button to D12 and the other side to GND. The program uses INPUT_PULLUP, so the button is read as pressed when the pin is LOW.</p>
+      <figure class="build-photo-slot"><div class="photo-placeholder-icon">＋</div><strong>ADD PHOTO FOR STEP 5</strong><figcaption>Show the buzzer and emergency-stop button wiring.</figcaption></figure>
+    </article>
+
+    <article class="build-step">
+      <h4>6. Connect the motor-control indicators</h4>
+      <p>For the Wokwi simulation, use one LED and a suitable current-limiting resistor for each signal: D5 (ENA), D6 (IN1), D7 (IN2), D8 (IN3), D9 (IN4) and D10 (ENB). These LEDs show the signals that would be sent to a dual motor driver in the physical car.</p>
+      <figure class="build-photo-slot"><div class="photo-placeholder-icon">＋</div><strong>ADD PHOTO FOR STEP 6</strong><figcaption>Show the six LED indicators and their Arduino signal pins.</figcaption></figure>
+    </article>
+
+    <article class="build-step">
+      <h4>7. Check the wiring and power connections</h4>
+      <p>Check every connection against the pin table and the Wokwi diagram before powering the circuit. Confirm that all modules share a suitable ground and that no 5V and GND connections are shorted. For a physical build, check the motor-driver and battery instructions before connecting the motors.</p>
+      <figure class="build-photo-slot"><div class="photo-placeholder-icon">＋</div><strong>ADD PHOTO FOR STEP 7</strong><figcaption>Add a clear photograph of the completed wiring before testing.</figcaption></figure>
+    </article>
+
+    <h3>Arduino Pin Connection Table</h3>
     <div class="table-scroll"><table class="pin-table">
       <thead><tr><th>Arduino pin</th><th>Component connection</th></tr></thead>
       <tbody>
         <tr><td>D2 / D3</td><td>Front HC-SR04 TRIG / ECHO</td></tr>
         <tr><td>A0 / A1</td><td>Left HC-SR04 TRIG / ECHO</td></tr>
         <tr><td>A2 / A3</td><td>Right HC-SR04 TRIG / ECHO</td></tr>
-        <tr><td>D4</td><td>Camera-pan servo signal</td></tr>
-        <tr><td>D5</td><td>L298N ENA (PWM)</td></tr>
-        <tr><td>D6 / D7</td><td>L298N IN1 / IN2</td></tr>
-        <tr><td>D8 / D9</td><td>L298N IN3 / IN4</td></tr>
-        <tr><td>D10</td><td>L298N ENB (PWM)</td></tr>
-        <tr><td>D11</td><td>Buzzer positive</td></tr>
-        <tr><td>D12</td><td>Emergency-stop button to GND</td></tr>
-        <tr><td>D13</td><td>Built-in status LED</td></tr>
-        <tr><td>A4 / A5</td><td>I²C SDA / SCL shared by LCD and MPU6050</td></tr>
+        <tr><td>D4</td><td>Servo signal</td></tr><tr><td>D5</td><td>ENA motor-control signal</td></tr>
+        <tr><td>D6 / D7</td><td>IN1 / IN2 motor-control signals</td></tr><tr><td>D8 / D9</td><td>IN3 / IN4 motor-control signals</td></tr>
+        <tr><td>D10</td><td>ENB motor-control signal</td></tr><tr><td>D11</td><td>Buzzer positive</td></tr>
+        <tr><td>D12</td><td>Emergency-stop button to GND</td></tr><tr><td>A4 / A5</td><td>I²C SDA / SCL for LCD and MPU6050</td></tr>
       </tbody>
     </table></div>
-    <p class="small-note">The MPU6050 uses I²C address 0x68 and the LCD uses 0x27. Both share the same SDA and SCL wires.</p>
+
+    <h3>Arduino Code</h3>
+    <p>The complete program is in <a href="https://github.com/rigden-git/rigden.github.io/blob/main/rc-car/sketch.ino">sketch.ino</a>. The main sections are explained below. Add your own screenshots of the code beside each explanation, as in the example PDF.</p>
+
+    <article class="build-step">
+      <h4>Code Part 1: Include Libraries and Set Pin Variables</h4>
+      <p>This section includes the libraries for I²C communication, servo control, LCD display and mathematical calculations. It then assigns Arduino pins to the sensors, servo, motor-control signals, buzzer and emergency-stop button.</p>
+      <pre class="code-sample"><code>#include &lt;Wire.h&gt;
+#include &lt;Servo.h&gt;
+#include &lt;LiquidCrystal_I2C.h&gt;
+#include &lt;math.h&gt;
+
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+Servo cameraPan;
+
+const byte FRONT_TRIG = 2;
+const byte FRONT_ECHO = 3;
+const byte LEFT_TRIG = A0;
+const byte LEFT_ECHO = A1;
+const byte RIGHT_TRIG = A2;
+const byte RIGHT_ECHO = A3;</code></pre>
+      <figure class="build-photo-slot"><div class="photo-placeholder-icon">＋</div><strong>ADD CODE SCREENSHOT: PART 1</strong><figcaption>Add a screenshot of the library and pin setup section.</figcaption></figure>
+    </article>
+
+    <article class="build-step">
+      <h4>Code Part 2: Read the Sensors</h4>
+      <p>The distance function sends a short trigger pulse and measures the echo time to estimate distance in centimetres. The MPU6050 functions initialise the tilt sensor and read its acceleration values to calculate the roll and pitch angles.</p>
+      <pre class="code-sample"><code>long readDistanceCm(byte trigPin, byte echoPin) {
+  digitalWrite(trigPin, LOW);
+  delayMicroseconds(3);
+  digitalWrite(trigPin, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trigPin, LOW);
+
+  unsigned long duration = pulseIn(echoPin, HIGH, 22000UL);
+  if (duration == 0) return 400;
+  return duration / 58;
+}</code></pre>
+      <figure class="build-photo-slot"><div class="photo-placeholder-icon">＋</div><strong>ADD CODE SCREENSHOT: PART 2</strong><figcaption>Add screenshots of the ultrasonic and MPU6050 reading functions.</figcaption></figure>
+    </article>
+
+    <article class="build-step">
+      <h4>Code Part 3: Set Up the Circuit</h4>
+      <p>The setup function starts serial communication, sets the sensor and output pin modes, starts the I²C bus and LCD, centres the servo, and checks whether the MPU6050 is ready. It stops the motors before the program begins its main loop.</p>
+      <pre class="code-sample"><code>void setup() {
+  Serial.begin(9600);
+  pinMode(FRONT_TRIG, OUTPUT);
+  pinMode(FRONT_ECHO, INPUT);
+  pinMode(LEFT_TRIG, OUTPUT);
+  pinMode(LEFT_ECHO, INPUT);
+  pinMode(RIGHT_TRIG, OUTPUT);
+  pinMode(RIGHT_ECHO, INPUT);
+
+  Wire.begin();
+  lcd.init();
+  lcd.backlight();
+  cameraPan.attach(CAMERA_SERVO_PIN);
+  cameraPan.write(90);
+  mpuReady = initialiseMpu();
+  stopCar();
+}</code></pre>
+      <figure class="build-photo-slot"><div class="photo-placeholder-icon">＋</div><strong>ADD CODE SCREENSHOT: PART 3</strong><figcaption>Add a screenshot of the setup() function.</figcaption></figure>
+    </article>
+
+    <article class="build-step">
+      <h4>Code Part 4: Control the Motors and Stop Safely</h4>
+      <p>The motor functions set each motor's direction and speed through the motor-driver pins. The stop function sets both motor speeds to zero. The emergency-stop button and tilt check are handled before the car is allowed to move.</p>
+      <pre class="code-sample"><code>void driveMotors(int leftSpeed, int rightSpeed) {
+  setOneMotor(leftSpeed, ENA, IN1, IN2);
+  setOneMotor(rightSpeed, ENB, IN3, IN4);
+}
+
+void stopCar() {
+  driveMotors(0, 0);
+  digitalWrite(STATUS_LED, LOW);
+}</code></pre>
+      <figure class="build-photo-slot"><div class="photo-placeholder-icon">＋</div><strong>ADD CODE SCREENSHOT: PART 4</strong><figcaption>Add screenshots of the motor-control and emergency-stop code.</figcaption></figure>
+    </article>
+
+    <article class="build-step">
+      <h4>Code Part 5: Detect Obstacles and Choose a Direction</h4>
+      <p>The main loop checks the emergency-stop button and tilt sensor first. It then reads the front, left and right distances. If an obstacle is close in front, the car stops and compares the side distances. It turns toward a side only when that side has enough clearance. If both sides are too close, the car remains stopped.</p>
+      <pre class="code-sample"><code>if (frontDistance &lt;= FRONT_SAFE_CM) {
+  stopCar();
+  bool leftIsClearer = leftDistance &gt;= rightDistance;
+  cameraPan.write(leftIsClearer ? 45 : 135);
+
+  if (leftDistance &gt;= SIDE_SAFE_CM ||
+      rightDistance &gt;= SIDE_SAFE_CM) {
+    if (leftIsClearer) turnLeft();
+    else turnRight();
+  } else {
+    stopCar();
+    showMessage("PATH BLOCKED", "Waiting safely");
+  }
+}</code></pre>
+      <figure class="build-photo-slot"><div class="photo-placeholder-icon">＋</div><strong>ADD CODE SCREENSHOT: PART 5</strong><figcaption>Add screenshots of the obstacle-detection and turning logic.</figcaption></figure>
+    </article>
+
+    <h3>Testing the Simulation</h3>
+    <p>Run the Wokwi simulation and change the distance sliders on the three ultrasonic sensors. Check that the LCD updates, the motor-signal LEDs respond, and the servo changes position when a front obstacle is detected. Test the emergency-stop button and confirm that the program stops if the MPU6050 is missing or reports excessive tilt.</p>
+    <figure class="build-photo-slot"><div class="photo-placeholder-icon">＋</div><strong>ADD PHOTO: TESTING RESULT</strong><figcaption>Add a screenshot showing one test, such as an obstacle detected and the car choosing a direction.</figcaption></figure>
   </div>
 
   <div class="project-content-block">
