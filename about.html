@@ -1,58 +1,257 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="A little about Rigden, his interests, hobbies and passion for learning.">
-<title>About Me | Rigden's Maker Log</title>
-<link rel="stylesheet" href="style.css">
-<style>
-.about-intro{max-width:780px;margin:0 auto 38px;text-align:center}
-.about-intro p{color:#626d71;font-size:14px;line-height:1.85}
-.about-profile{display:grid;grid-template-columns:minmax(240px,.8fr) 1.2fr;gap:34px;align-items:start;margin:30px auto 54px;max-width:1000px}
-.about-profile img,.service-photo{width:100%;height:auto;display:block;object-fit:cover;border-radius:8px}
-.about-profile img{max-height:560px;object-position:center 28%}
-.about-copy{padding:8px 0}
-.about-copy h2{margin:0 0 12px;font-size:26px;letter-spacing:-.04em}
-.about-copy p{color:#626d71;font-size:13px;line-height:1.9;margin:0 0 16px}
-.about-service{max-width:1000px;margin:0 auto 50px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
-.about-service h2{font-size:26px;letter-spacing:-.04em;margin:6px 0 12px}
-.about-service p{color:#626d71;font-size:13px;line-height:1.9}
-.about-service figure{margin:0}
-.about-service figcaption{margin-top:8px;color:#78827e;font-size:11px}
-.about-bottom{max-width:1000px;margin:0 auto 30px}
-@media(max-width:700px){.about-profile,.about-service{grid-template-columns:1fr}.about-profile{max-width:520px}.about-profile img{max-height:620px}.about-service figure{order:-1}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me | Maker Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .about-container {
+            max-width: 1050px;
+            margin: auto;
+            padding: 50px 24px;
+        }
+
+        .about-hero {
+            text-align: center;
+            margin-bottom: 65px;
+        }
+
+        .about-hero h1 {
+            font-size: clamp(38px, 6vw, 65px);
+            margin: 20px 0 10px;
+        }
+
+        .about-hero p {
+            max-width: 650px;
+            margin: auto;
+            line-height: 1.8;
+        }
+
+        .about-main-photo {
+            width: 100%;
+            max-width: 420px;
+            height: 420px;
+            object-fit: cover;
+            border-radius: 18px;
+            display: block;
+            margin: auto;
+            border: 1px solid var(--line, #ddd);
+        }
+
+        .about-section {
+            margin-bottom: 65px;
+        }
+
+        .about-section h2 {
+            font-size: 30px;
+            margin-bottom: 18px;
+        }
+
+        .about-section p {
+            line-height: 1.9;
+        }
+
+        .tech-photo-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-top: 25px;
+        }
+
+        .tech-photo {
+            border: 1px solid var(--line, #ddd);
+            border-radius: 12px;
+            overflow: hidden;
+            min-height: 190px;
+            text-align: center;
+        }
+
+        .tech-photo img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .tech-photo figcaption {
+            padding: 12px;
+            font-size: 13px;
+        }
+
+        .website-link {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 12px 20px;
+            border: 1px solid var(--line, #ddd);
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        .reflection {
+            padding: 25px;
+            border: 1px solid var(--line, #ddd);
+            border-radius: 14px;
+        }
+
+        @media (max-width: 650px) {
+            .tech-photo-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-main-photo {
+                height: 300px;
+            }
+        }
+    </style>
 </head>
+
 <body>
-<header class="site-header">
-  <a class="site-logo" href="index.html"><span class="logo-mark">✳</span> RIGDEN'S MAKER LOG</a>
-  <nav class="main-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="projects.html">Projects</a><a class="active" href="about.html">About me</a></nav>
-</header>
-<main class="page-main about-page">
-  <section class="page-heading about-intro">
-    <p class="eyebrow">A LITTLE INTRODUCTION</p>
-    <h1>Hello, I'm <span>Rigden.</span></h1>
-    <p>I enjoy sport, technology, exploring new ideas and learning through experience.</p>
-  </section>
 
-  <section class="about-profile">
-    <img src="data:image/jpeg;base64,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" alt="Rigden standing in a mountain landscape">
-    <div class="about-copy">
-      <p class="eyebrow">A LITTLE ABOUT ME</p>
-      <h2>Curious, active and always learning</h2>
-      <p>I'm a student in Bhutan who enjoys staying active and trying new things. Badminton is one of my favourite hobbies because I enjoy the challenge, the teamwork and the chance to keep improving. I also like playing chess, spending time outdoors and joining school activities.</p>
-      <p>I'm interested in technology and enjoy learning how things work. I like exploring new ideas, building practical projects and solving problems step by step. I find it rewarding when I can turn something I have imagined into something real.</p>
-      <p>I also value helping others and being part of my community. I want to keep learning, become more confident in what I do and use my skills in ways that are useful to the people around me.</p>
-    </div>
-  </section>
+<div class="about-container">
 
-  <section class="about-bottom">
-    <p class="eyebrow">MY APPROACH</p>
-    <h2>Learn by trying.<br><span>Improve by doing.</span></h2>
-    <p>I want to keep improving, learn from mistakes and use what I learn to make a positive contribution to the people around me.</p>
-  </section>
-</main>
-<footer class="site-footer"><span>© 2026 RIGDEN NIMA</span><span>ABOUT ME</span><a href="index.html">Home ↑</a></footer>
+    <!-- ABOUT ME -->
+    <section class="about-hero">
+        <p class="eyebrow">GET TO KNOW ME</p>
+
+        <!-- ADD YOUR PHOTO HERE -->
+        <img
+            src="images/my-photo.jpg"
+            alt="My portrait"
+            class="about-main-photo"
+        >
+
+        <h1>About Me</h1>
+
+        <p>
+            Hello! I am a student at The Royal Academy with an interest
+            in technology, electronics, creativity and problem-solving.
+            I enjoy exploring new ideas and learning how things work
+            through practical projects.
+        </p>
+    </section>
+
+
+    <!-- MY INTERESTS -->
+    <section class="about-section">
+        <p class="eyebrow">01 / INTRODUCTION</p>
+        <h2>A Little About Me</h2>
+
+        <p>
+            I enjoy learning beyond the classroom, especially through
+            activities that allow me to experiment, build and create.
+            I am interested in electronics, programming and engineering.
+            I like taking on challenges, developing new skills and
+            turning ideas into working projects.
+        </p>
+    </section>
+
+
+    <!-- TECHTREK PROJECT -->
+    <section class="about-section">
+        <p class="eyebrow">02 / MY PROJECT</p>
+        <h2>TechTrek – Solar Furnace</h2>
+
+        <p>
+            One of the projects I worked on was the Royal Academy Solar
+            Furnace during TechTrek. Our team, Pancakes & Syrup, explored
+            how solar energy could be used to concentrate sunlight and
+            generate heat.
+        </p>
+
+        <p>
+            I initially worked on the project website before moving
+            towards circuit building and simulation. I worked with
+            components such as an Arduino Uno, stepper motors, sensors
+            and an LCD display. This helped me understand how electronic
+            components can work together in a larger system.
+        </p>
+
+        <!-- THREE PROJECT IMAGE SPACES -->
+        <div class="tech-photo-grid">
+
+            <figure class="tech-photo">
+                <!-- Replace with your first image -->
+                <div class="photo-placeholder-icon">＋</div>
+                <figcaption>TechTrek project overview</figcaption>
+            </figure>
+
+            <figure class="tech-photo">
+                <!-- Replace with your second image -->
+                <div class="photo-placeholder-icon">＋</div>
+                <figcaption>Circuit building and electronics</figcaption>
+            </figure>
+
+            <figure class="tech-photo">
+                <!-- Replace with your third image -->
+                <div class="photo-placeholder-icon">＋</div>
+                <figcaption>Project testing and teamwork</figcaption>
+            </figure>
+
+        </div>
+
+        <!-- PROJECT WEBSITE LINK -->
+        <div style="margin-top: 30px;">
+            <h3>Explore the Project</h3>
+            <p>
+                Visit the website to learn more about the Royal Academy
+                Solar Furnace project.
+            </p>
+
+            <a
+                class="website-link"
+                href="PASTE-YOUR-TECHTREK-WEBSITE-LINK-HERE"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Visit TechTrek Project Website ↗
+            </a>
+        </div>
+    </section>
+
+
+    <!-- REFLECTION -->
+    <section class="about-section">
+        <p class="eyebrow">03 / REFLECTION</p>
+        <h2>What I Learned</h2>
+
+        <div class="reflection">
+            <p>
+                Working on the TechTrek Solar Furnace project was a
+                valuable learning experience. It helped me understand
+                that building a project involves more than just having
+                an idea. It requires research, planning, experimentation
+                and teamwork.
+            </p>
+
+            <p>
+                One of the biggest things I learned was how different
+                electronic components work together. Working with the
+                Arduino, motors and sensors also helped me develop my
+                practical skills and improve my understanding of
+                circuits and programming.
+            </p>
+
+            <p>
+                I also learned that projects do not always go exactly
+                as planned. Sometimes, I had to change my approach,
+                learn from mistakes and try different solutions.
+                This experience made me more patient, independent
+                and confident in exploring new challenges.
+            </p>
+
+            <p>
+                Overall, TechTrek taught me the importance of teamwork,
+                creativity and persistence. It encouraged me to continue
+                exploring technology and take on more challenging
+                projects in the future.
+            </p>
+        </div>
+    </section>
+
+</div>
+
 </body>
 </html>
