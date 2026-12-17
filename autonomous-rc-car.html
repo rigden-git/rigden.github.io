@@ -1,414 +1,144 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="An autonomous RC car prototype with ultrasonic obstacle detection, camera pan, tilt monitoring and automatic steering.">
-<title>Autonomous Camera RC Car | Rigden's Maker Log</title><link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A simple project record of an autonomous RC car, its circuit, parts and testing.">
+<title>Autonomous RC Car | Rigden's Maker Log</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.rc-intro{max-width:760px;margin:0 auto 38px;text-align:center}
+.rc-intro p{color:#626d71;font-size:14px;line-height:1.85}
+.rc-section{padding:32px 0;border-bottom:1px solid var(--line)}
+.rc-section h2{margin:6px 0 12px;font-size:clamp(25px,4vw,35px);letter-spacing:-.05em}
+.rc-section>p{max-width:820px;color:#626d71;font-size:13px;line-height:1.85}
+.rc-image-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.rc-image-slot{min-height:220px;margin:0;padding:16px;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;border:1px dashed #b9c4bf;border-radius:8px;background:#f3f6f2;color:#65736c}
+.rc-image-slot .photo-placeholder-icon{margin-bottom:8px}
+.rc-image-slot strong{font-size:10px;letter-spacing:.1em;color:#50635a}
+.rc-image-slot figcaption{margin-top:7px;color:#858e89;font-size:10px;line-height:1.6}
+.rc-parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0 0;padding:0;list-style:none}
+.rc-parts li{padding:13px 15px;background:#fff;border:1px solid var(--line);border-radius:6px;color:#58676c;font-size:12px}
+.rc-parts strong{display:block;margin-bottom:3px;color:#34484f;font-size:12px}
+.rc-how-list{display:grid;gap:12px;margin-top:18px}
+.rc-how-item{padding:17px 19px;background:#fff;border:1px solid var(--line);border-radius:7px}
+.rc-how-item h3{margin:0 0 5px;font-size:15px}
+.rc-how-item p{margin:0;color:#626d71;font-size:12px;line-height:1.75}
+.rc-step{display:grid;grid-template-columns:42px 1fr;gap:13px;align-items:start;margin-top:16px;padding:18px;background:#fff;border:1px solid var(--line);border-radius:8px}
+.rc-step-num{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:#f4ecd9;color:#8b692e;font-weight:700}
+.rc-step h3{margin:2px 0 5px;font-size:16px}
+.rc-step p{margin:0;color:#626d71;font-size:12px;line-height:1.75}
+.rc-step .rc-image-slot{grid-column:1/-1;min-height:170px}
+.rc-video{margin-top:20px;min-height:0;aspect-ratio:16/9}
+.rc-note{margin-top:16px;padding:15px 18px;border-radius:6px;background:#edf2e8;color:#596850;font-size:11px;line-height:1.7}
+@media(max-width:600px){.rc-image-grid,.rc-parts{grid-template-columns:1fr}.rc-step{grid-template-columns:34px 1fr;padding:14px}.rc-step-num{width:32px;height:32px}.rc-image-slot{min-height:170px}}
+</style>
 </head>
 <body>
-<header class="site-header"><a class="site-logo" href="index.html"><span class="logo-mark">✳</span> RIGDEN'S MAKER LOG</a><nav class="main-nav"><a href="index.html">Home</a><a class="active" href="projects.html">Projects</a><a href="about.html">About me</a></nav></header>
+<header class="site-header">
+  <a class="site-logo" href="index.html"><span class="logo-mark">✳</span> RIGDEN'S MAKER LOG</a>
+  <nav class="main-nav"><a href="index.html">Home</a><a class="active" href="projects.html">Projects</a><a href="about.html">About me</a></nav>
+</header>
+
 <main class="page-main project-detail-page">
-<nav class="project-breadcrumb"><a href="projects.html">← All projects</a><span>PROJECT 03 OF 03</span></nav>
-<section class="project-page-heading"><p class="eyebrow">ROBOTICS · EMBEDDED SYSTEMS · SENSORS · CAD</p><h1>Autonomous Camera<br><span>RC Car.</span></h1><p>A small robotic car that detects nearby obstacles, stops, checks which side has more space, and turns safely. A camera module can provide a live view of the route.</p><span class="project-status">PROJECT PLAN · TO BE DEVELOPED</span></section>
+  <nav class="project-breadcrumb"><a href="projects.html">← All projects</a><span>PROJECT 03 OF 03</span></nav>
 
-<section class="project-content-section">
-  <div class="project-content-block"><p class="eyebrow">01 / PURPOSE</p><h2>Why I Chose This Project</h2><p>I want to build a small smart car that can move around a simple course without continuously being controlled by a person. It will use distance sensors to detect obstacles and make decisions, while a camera can help the operator see what is in front of the car. The project combines electronics, programming, mechanical design, sensor testing and problem-solving.</p></div>
+  <section class="project-page-heading">
+    <p class="eyebrow">ROBOTICS · ELECTRONICS</p>
+    <h1>Autonomous RC Car<span>.</span></h1>
+    <p>A small car that can sense obstacles, stop, and choose a clearer direction. I am using a camera mount so the view can turn left or right.</p>
+    <span class="project-status">PROJECT IN PROGRESS</span>
+  </section>
 
-  <div class="project-content-block design-evidence" id="design-record">
-    <p class="eyebrow">02 / INITIAL PROTOTYPE DESIGN</p>
-    <h2>My Hand-Drawn Prototype Design</h2>
-    <p>Before building the car, I will sketch the first prototype by hand. The drawing will show the chassis shape, wheel positions, the front and side ultrasonic sensors, the camera and servo mount, the Arduino, motor driver and battery. I will label the parts and add approximate measurements. This first sketch will help me plan the layout before creating the 3D CAD model.</p>
-    <figure class="design-upload-slot"><div class="photo-placeholder-icon">＋</div><strong>ADD PHOTO OF MY HAND-DRAWN PROTOTYPE</strong><figcaption>Insert a clear photo or scan of the original labelled hand drawing here.</figcaption></figure>
-    <div class="design-upload-grid">
-      <figure class="design-upload-slot"><div class="photo-placeholder-icon">＋</div><strong>HAND-DRAWN TOP VIEW</strong><figcaption>Show sensor placement, wheels and electronics positions.</figcaption></figure>
-      <figure class="design-upload-slot"><div class="photo-placeholder-icon">＋</div><strong>HAND-DRAWN SIDE VIEW</strong><figcaption>Show chassis height, camera mount and wheel arrangement.</figcaption></figure>
+  <section class="project-content-section">
+    <div class="rc-section">
+      <p class="eyebrow">01 / THE IDEA</p>
+      <h2>What I Want to Make</h2>
+      <p>I want to make a small car that can move without someone steering it all the time. Sensors at the front and sides help it notice obstacles. When something is in its way, the car stops, checks which side has more space, and turns that way. A small servo can turn the camera mount so I can look in different directions.</p>
+      <figure class="rc-image-slot"><div class="photo-placeholder-icon">＋</div><strong>PROJECT DESIGN PICTURE</strong><figcaption>Project sketch or picture of the planned car.</figcaption></figure>
     </div>
-  </div>
 
-  <div class="project-content-block">
-    <p class="eyebrow">02 / DESIGN OVERVIEW</p><h2>How the Car Is Arranged</h2>
-    <p>The car will use a two-wheel-drive chassis with a caster wheel. Three ultrasonic sensors are mounted at the front, front-left and front-right to measure clearance. An Arduino Uno reads the sensors and controls a dual motor driver. A small servo can pan the camera mount. An MPU6050 checks the chassis tilt, and an LCD shows distances and system status.</p>
-    <figure class="media-placeholder project-media wide-media" style="background:#eef3f3;border-style:solid;">
-      <svg viewBox="0 0 760 340" role="img" aria-label="Top-view concept diagram of the autonomous RC car showing camera, three distance sensors, Arduino, motor driver and two wheels" width="100%" style="max-width:760px;height:auto;">
-        <rect x="215" y="45" width="330" height="255" rx="48" fill="#e2e9e4" stroke="#60766a" stroke-width="4"/>
-        <rect x="175" y="92" width="38" height="92" rx="9" fill="#39434a"/><rect x="175" y="205" width="38" height="68" rx="9" fill="#39434a"/>
-        <rect x="547" y="92" width="38" height="92" rx="9" fill="#39434a"/><rect x="547" y="205" width="38" height="68" rx="9" fill="#39434a"/>
-        <rect x="310" y="18" width="140" height="48" rx="12" fill="#d7e7f5" stroke="#51718a" stroke-width="3"/>
-        <circle cx="380" cy="42" r="12" fill="#3f586f"/><circle cx="380" cy="42" r="5" fill="#c5e1ef"/>
-        <text x="460" y="39" font-size="14" fill="#344b5b">Camera + pan servo</text>
-        <path d="M380 67 L380 83" stroke="#51718a" stroke-width="2"/>
-        <rect x="235" y="77" width="70" height="36" rx="8" fill="#f6e9c9" stroke="#a9853e" stroke-width="2"/>
-        <rect x="455" y="77" width="70" height="36" rx="8" fill="#f6e9c9" stroke="#a9853e" stroke-width="2"/>
-        <rect x="344" y="92" width="72" height="36" rx="8" fill="#f6e9c9" stroke="#a9853e" stroke-width="2"/>
-        <text x="270" y="100" text-anchor="middle" font-size="12" fill="#725a2d">Left</text><text x="490" y="100" text-anchor="middle" font-size="12" fill="#725a2d">Right</text><text x="380" y="115" text-anchor="middle" font-size="12" fill="#725a2d">Front</text>
-        <rect x="285" y="145" width="260" height="62" rx="10" fill="#dcecf0" stroke="#678892" stroke-width="2"/>
-        <text x="415" y="172" text-anchor="middle" font-size="16" font-weight="bold" fill="#38565d">Arduino Uno</text><text x="415" y="191" text-anchor="middle" font-size="12" fill="#526e75">Controller + sensor logic</text>
-        <rect x="294" y="222" width="105" height="45" rx="8" fill="#f0e3d9" stroke="#a87b61" stroke-width="2"/>
-        <text x="346" y="249" text-anchor="middle" font-size="13" fill="#734f3d">Motor driver</text>
-        <rect x="410" y="222" width="105" height="45" rx="8" fill="#e8e5f3" stroke="#8176a4" stroke-width="2"/>
-        <text x="462" y="249" text-anchor="middle" font-size="13" fill="#5c527c">Battery</text>
-        <circle cx="380" cy="286" r="10" fill="#fff" stroke="#60766a" stroke-width="3"/>
-        <text x="380" y="322" text-anchor="middle" font-size="13" fill="#54655b">Two drive wheels + caster wheel</text>
-        <path d="M272 113 L317 145 M380 128 L380 145 M488 113 L450 145" stroke="#a9853e" stroke-width="2" fill="none"/>
-      </svg>
-      <figcaption><strong>CONCEPT DESIGN · TOP VIEW</strong><br>Planning diagram only. The final chassis, sensor mounts and camera bracket should be modelled in CAD using the actual parts.</figcaption>
-    </figure>
-    <div class="project-feature-grid">
-      <div><strong>Three distance sensors</strong><p>Front, left and right HC-SR04 sensors measure nearby obstacles.</p></div>
-      <div><strong>Camera and pan mount</strong><p>A separate camera board can stream video; a servo can turn its view left or right.</p></div>
-      <div><strong>Dual motor control</strong><p>A two-channel H-bridge drives the left and right DC gear motors independently.</p></div>
-      <div><strong>Tilt monitoring</strong><p>An MPU6050 detects excessive chassis tilt and tells the controller to stop.</p></div>
+    <div class="rc-section">
+      <p class="eyebrow">02 / PARTS</p>
+      <h2>Parts I Am Using</h2>
+      <ul class="rc-parts">
+        <li><strong>Arduino Uno</strong>The main board that controls the project.</li>
+        <li><strong>3 ultrasonic sensors</strong>Check the space in front, on the left and on the right.</li>
+        <li><strong>SG90 servo motor</strong>Turns the camera mount.</li>
+        <li><strong>LCD screen</strong>Shows sensor readings and the car's status.</li>
+        <li><strong>MPU6050 sensor</strong>Checks if the car is tilting.</li>
+        <li><strong>Buzzer</strong>Makes a sound when an alert is needed.</li>
+        <li><strong>Push button</strong>Works as an emergency stop.</li>
+        <li><strong>LEDs and resistors</strong>Show the motor-control signals in the simulation.</li>
+        <li><strong>Motor driver, motors and battery</strong>Needed for the real moving car.</li>
+        <li><strong>Chassis and wheels</strong>Hold the parts and allow the car to move.</li>
+      </ul>
+      <figure class="rc-image-slot" style="margin-top:18px"><div class="photo-placeholder-icon">＋</div><strong>COMPONENTS PICTURE</strong><figcaption>Picture of the parts laid out before assembly.</figcaption></figure>
     </div>
-  </div>
 
-  <div class="project-content-block">
-    <p class="eyebrow">03 / HOW IT MAKES DECISIONS</p><h2>Obstacle Detection and Movement</h2>
-    <ol class="project-steps">
-      <li><strong>Measure.</strong> The three ultrasonic sensors take distance readings one after another.</li>
-      <li><strong>Move forward.</strong> When the front path is clear and the side clearances are safe, the two motors move the car forward.</li>
-      <li><strong>Slow steering.</strong> If one side becomes too close, the controller reduces the speed of one motor to steer away.</li>
-      <li><strong>Stop and compare.</strong> When an obstacle is detected in front, both motors stop and the controller compares the left and right distances.</li>
-      <li><strong>Turn.</strong> The camera mount pans toward the clearer side and the car turns in that direction. If neither side has enough clearance, it remains stopped.</li>
-      <li><strong>Safety stop.</strong> The emergency-stop button or excessive tilt reading stops both motors.</li>
-    </ol>
-    <p class="small-note">The ultrasonic sensors make the automatic movement decisions. The camera is an additional visual-view feature; the first prototype does not claim to recognise objects from camera images.</p>
-  </div>
+    <div class="rc-section">
+      <p class="eyebrow">03 / HOW IT WORKS</p>
+      <h2>How the Car Makes Decisions</h2>
+      <div class="rc-how-list">
+        <div class="rc-how-item"><h3>1. It checks the path</h3><p>The three distance sensors check whether anything is close to the car.</p></div>
+        <div class="rc-how-item"><h3>2. It moves forward</h3><p>If the path is clear, the controller tells the motor driver to move the car forward.</p></div>
+        <div class="rc-how-item"><h3>3. It stops near an obstacle</h3><p>If something is in front, the car stops so it does not keep moving towards it.</p></div>
+        <div class="rc-how-item"><h3>4. It checks both sides</h3><p>The left and right sensors help the car choose the side with more space.</p></div>
+        <div class="rc-how-item"><h3>5. It turns</h3><p>The car turns towards the clearer side. If both sides are blocked, it stays stopped.</p></div>
+      </div>
+      <figure class="rc-image-slot" style="margin-top:18px"><div class="photo-placeholder-icon">＋</div><strong>HOW IT WORKS PICTURE</strong><figcaption>Simple drawing or screenshot showing the sensor positions and turning direction.</figcaption></figure>
+    </div>
 
-  <div class="project-content-block circuit-documentation" id="circuit-documentation">
-    <p class="eyebrow">04 / CIRCUIT DOCUMENTATION</p>
-    <h2>Building the RC Car Circuit</h2>
-    <p>This documentation follows the format of my Calculator Circuit report: an introduction, materials list, connection procedure with a picture space for every stage, and a code explanation divided into parts. I will add my own circuit photographs and code screenshots in the spaces provided.</p>
+    <div class="rc-section">
+      <p class="eyebrow">04 / WOKWI SIMULATION</p>
+      <h2>My Circuit in Wokwi</h2>
+      <p>I am using Wokwi to build and test the circuit on screen before making the physical version. The Arduino is connected to the sensors, screen, servo, buzzer, button and indicator LEDs.</p>
+      <div class="rc-image-grid">
+        <figure class="rc-image-slot"><div class="photo-placeholder-icon">＋</div><strong>COMPONENT LAYOUT</strong><figcaption>Screenshot of all the parts placed in Wokwi.</figcaption></figure>
+        <figure class="rc-image-slot"><div class="photo-placeholder-icon">＋</div><strong>COMPLETED CIRCUIT</strong><figcaption>Screenshot of the circuit with all the wires connected.</figcaption></figure>
+        <figure class="rc-image-slot"><div class="photo-placeholder-icon">＋</div><strong>SIMULATION RUNNING</strong><figcaption>Screenshot while the simulation is running.</figcaption></figure>
+        <figure class="rc-image-slot"><div class="photo-placeholder-icon">＋</div><strong>OBSTACLE TEST</strong><figcaption>Screenshot showing the car responding to an obstacle.</figcaption></figure>
+      </div>
+      <p class="rc-note">In Wokwi, the LEDs stand in for the motor-driver signals. They do not show real wheels moving. The camera feed is not part of this simulation.</p>
+    </div>
 
-    <h3>Introduction</h3>
-    <p>The RC car circuit uses an Arduino Uno to read three ultrasonic distance sensors and control the car's movement. The front sensor checks for obstacles, while the left and right sensors help the controller choose a clearer direction. An LCD displays the measured distances and system status. An MPU6050 monitors the car's tilt, a servo turns the camera mount, and a buzzer gives an alert. In the Wokwi simulation, six LEDs stand in for the motor-driver control signals.</p>
-    <figure class="build-photo-slot"><div class="photo-placeholder-icon">＋</div><strong>ADD PHOTO: COMPLETE CIRCUIT</strong><figcaption>Add a screenshot of the complete Wokwi circuit or a photograph of the assembled circuit.</figcaption></figure>
+    <div class="rc-section">
+      <p class="eyebrow">05 / BUILDING THE CIRCUIT</p>
+      <h2>My Step-by-Step Build</h2>
+      <p>These are the main stages I will follow while putting the circuit together.</p>
 
-    <h3>Simulation and Circuit Files</h3>
-    <p>The circuit is documented using Wokwi. Open the files below to view the exact component layout and Arduino program.</p>
-    <div class="wokwi-panel">
-      <div class="wokwi-panel-heading"><span class="wokwi-dot"></span><strong>WOKWI PROJECT FILES</strong><span class="wokwi-file-label">ARDUINO UNO</span></div>
-      <div class="wokwi-actions">
-        <a href="https://github.com/rigden-git/rigden.github.io/blob/main/rc-car/diagram.json">Open circuit diagram (diagram.json) ↗</a>
-        <a href="https://github.com/rigden-git/rigden.github.io/blob/main/rc-car/sketch.ino">Open Arduino program (sketch.ino) ↗</a>
-        <a href="https://github.com/rigden-git/rigden.github.io/blob/main/rc-car/libraries.txt">Open required libraries ↗</a>
-        <a href="https://wokwi.com/projects/new/arduino-uno">Open Wokwi Arduino Uno ↗</a>
+      <article class="rc-step"><span class="rc-step-num">1</span><div><h3>Place the Arduino</h3><p>Start with the Arduino Uno and make sure there is enough space around it for the other parts.</p></div><figure class="rc-image-slot"><div class="photo-placeholder-icon">＋</div><strong>STEP 1 PICTURE</strong></figure></article>
+      <article class="rc-step"><span class="rc-step-num">2</span><div><h3>Add the distance sensors</h3><p>Place one sensor at the front, one on the left and one on the right. These will help the car notice obstacles.</p></div><figure class="rc-image-slot"><div class="photo-placeholder-icon">＋</div><strong>STEP 2 PICTURE</strong></figure></article>
+      <article class="rc-step"><span class="rc-step-num">3</span><div><h3>Connect the screen and tilt sensor</h3><p>Add the LCD screen and MPU6050. They share the Arduino's I²C connection.</p></div><figure class="rc-image-slot"><div class="photo-placeholder-icon">＋</div><strong>STEP 3 PICTURE</strong></figure></article>
+      <article class="rc-step"><span class="rc-step-num">4</span><div><h3>Add the servo</h3><p>Connect the servo so it can turn the camera mount from side to side.</p></div><figure class="rc-image-slot"><div class="photo-placeholder-icon">＋</div><strong>STEP 4 PICTURE</strong></figure></article>
+      <article class="rc-step"><span class="rc-step-num">5</span><div><h3>Add the buzzer and stop button</h3><p>Connect the buzzer for alerts and the button so the system can be stopped quickly.</p></div><figure class="rc-image-slot"><div class="photo-placeholder-icon">＋</div><strong>STEP 5 PICTURE</strong></figure></article>
+      <article class="rc-step"><span class="rc-step-num">6</span><div><h3>Add the indicator LEDs</h3><p>Place the LEDs with their resistors. In the simulation, they show the signals that would control the motors.</p></div><figure class="rc-image-slot"><div class="photo-placeholder-icon">＋</div><strong>STEP 6 PICTURE</strong></figure></article>
+      <article class="rc-step"><span class="rc-step-num">7</span><div><h3>Connect and check the wires</h3><p>Connect each part to the correct Arduino pin. Check the wiring before starting the simulation.</p></div><figure class="rc-image-slot"><div class="photo-placeholder-icon">＋</div><strong>STEP 7 PICTURE</strong></figure></article>
+    </div>
+
+    <div class="rc-section">
+      <p class="eyebrow">06 / TESTING</p>
+      <h2>Testing the Simulation</h2>
+      <p>I will test the circuit with a clear path and then place an obstacle in front of the sensor. I will check that the system stops, compares the two sides and chooses a direction. I will also check the screen, servo, buzzer and emergency-stop button.</p>
+      <div class="rc-image-grid">
+        <figure class="rc-image-slot"><div class="photo-placeholder-icon">＋</div><strong>CLEAR PATH TEST</strong><figcaption>Screenshot of the simulation with no obstacle in front.</figcaption></figure>
+        <figure class="rc-image-slot"><div class="photo-placeholder-icon">＋</div><strong>OBSTACLE TEST</strong><figcaption>Screenshot of the simulation after an obstacle is detected.</figcaption></figure>
       </div>
     </div>
-    <figure class="build-photo-slot"><div class="photo-placeholder-icon">＋</div><strong>ADD PHOTO: WOKWI SIMULATION</strong><figcaption>Add a screenshot showing the circuit running in Wokwi.</figcaption></figure>
 
-    <h3>Materials Required</h3>
-    <ul class="plain-list">
-      <li>Arduino Uno R3</li><li>Three HC-SR04 ultrasonic sensors</li><li>16×2 LCD with I²C module</li>
-      <li>MPU6050 accelerometer and gyroscope module</li><li>SG90 servo motor</li><li>Buzzer and emergency-stop push button</li>
-      <li>Six LEDs with suitable current-limiting resistors for the Wokwi motor-signal indicators</li>
-      <li>Jumper wires and a breadboard</li><li>For the physical car: a suitable dual H-bridge motor driver, two low-voltage DC gear motors, chassis and an appropriately rated battery pack</li>
-    </ul>
-    <p class="small-note">The Wokwi circuit uses LEDs to represent the six motor-driver control signals. The LEDs are not motors. A physical car needs a suitable motor driver and a separate motor power supply. Do not connect motors directly to Arduino pins or power them from the Arduino 5V pin. Build and test the physical circuit with teacher or adult supervision.</p>
-    <figure class="build-photo-slot"><div class="photo-placeholder-icon">＋</div><strong>ADD PHOTO: COMPONENTS</strong><figcaption>Add your own photograph showing all the components before wiring.</figcaption></figure>
-
-    <h3>Procedure: Circuit Connections</h3>
-    <p>Complete the connections in order. Each step has its own space for a photograph or screenshot, just like the procedure pages in the example report.</p>
-
-    <article class="build-step">
-      <h4>1. Prepare the Arduino Uno</h4>
-      <p>Place the Arduino Uno and breadboard on a clear work surface. Identify the 5V, GND, digital pins and analogue pins. Keep the power disconnected while making the connections.</p>
-      <figure class="build-photo-slot"><div class="photo-placeholder-icon">＋</div><strong>ADD PHOTO FOR STEP 1</strong><figcaption>Show the Arduino Uno and breadboard ready for wiring.</figcaption></figure>
-    </article>
-
-    <article class="build-step">
-      <h4>2. Connect the three ultrasonic sensors</h4>
-      <p>Connect the front HC-SR04: VCC to 5V, GND to GND, TRIG to D2 and ECHO to D3. Connect the left sensor: TRIG to A0 and ECHO to A1. Connect the right sensor: TRIG to A2 and ECHO to A3. Connect the VCC and GND pins of both side sensors to the appropriate power and ground rails.</p>
-      <figure class="build-photo-slot"><div class="photo-placeholder-icon">＋</div><strong>ADD PHOTO FOR STEP 2</strong><figcaption>Show all three ultrasonic sensors and their signal connections.</figcaption></figure>
-    </article>
-
-    <article class="build-step">
-      <h4>3. Connect the LCD and MPU6050</h4>
-      <p>Connect the LCD VCC to 5V and GND to GND. Connect its SDA to A4 and SCL to A5. Connect the MPU6050 SDA to A4 and SCL to A5 as well, so both modules share the I²C bus. Connect the MPU6050 power pins according to the breakout board's voltage requirements and connect its GND to common GND.</p>
-      <figure class="build-photo-slot"><div class="photo-placeholder-icon">＋</div><strong>ADD PHOTO FOR STEP 3</strong><figcaption>Show the LCD and MPU6050 I²C wiring.</figcaption></figure>
-    </article>
-
-    <article class="build-step">
-      <h4>4. Connect the servo motor</h4>
-      <p>Connect the servo signal wire to D4. Connect its power and ground according to the servo's rating. If an external supply is used, connect its ground to the Arduino ground so the signal has a common reference.</p>
-      <figure class="build-photo-slot"><div class="photo-placeholder-icon">＋</div><strong>ADD PHOTO FOR STEP 4</strong><figcaption>Show the servo signal, power and ground connections.</figcaption></figure>
-    </article>
-
-    <article class="build-step">
-      <h4>5. Connect the buzzer and emergency-stop button</h4>
-      <p>Connect the buzzer positive pin to D11 and its negative pin to GND. Connect one side of the push button to D12 and the other side to GND. The program uses INPUT_PULLUP, so the button is read as pressed when the pin is LOW.</p>
-      <figure class="build-photo-slot"><div class="photo-placeholder-icon">＋</div><strong>ADD PHOTO FOR STEP 5</strong><figcaption>Show the buzzer and emergency-stop button wiring.</figcaption></figure>
-    </article>
-
-    <article class="build-step">
-      <h4>6. Connect the motor-control indicators</h4>
-      <p>For the Wokwi simulation, use one LED and a suitable current-limiting resistor for each signal: D5 (ENA), D6 (IN1), D7 (IN2), D8 (IN3), D9 (IN4) and D10 (ENB). These LEDs show the signals that would be sent to a dual motor driver in the physical car.</p>
-      <figure class="build-photo-slot"><div class="photo-placeholder-icon">＋</div><strong>ADD PHOTO FOR STEP 6</strong><figcaption>Show the six LED indicators and their Arduino signal pins.</figcaption></figure>
-    </article>
-
-    <article class="build-step">
-      <h4>7. Check the wiring and power connections</h4>
-      <p>Check every connection against the pin table and the Wokwi diagram before powering the circuit. Confirm that all modules share a suitable ground and that no 5V and GND connections are shorted. For a physical build, check the motor-driver and battery instructions before connecting the motors.</p>
-      <figure class="build-photo-slot"><div class="photo-placeholder-icon">＋</div><strong>ADD PHOTO FOR STEP 7</strong><figcaption>Add a clear photograph of the completed wiring before testing.</figcaption></figure>
-    </article>
-
-    <h3>Arduino Pin Connection Table</h3>
-    <div class="table-scroll"><table class="pin-table">
-      <thead><tr><th>Arduino pin</th><th>Component connection</th></tr></thead>
-      <tbody>
-        <tr><td>D2 / D3</td><td>Front HC-SR04 TRIG / ECHO</td></tr>
-        <tr><td>A0 / A1</td><td>Left HC-SR04 TRIG / ECHO</td></tr>
-        <tr><td>A2 / A3</td><td>Right HC-SR04 TRIG / ECHO</td></tr>
-        <tr><td>D4</td><td>Servo signal</td></tr><tr><td>D5</td><td>ENA motor-control signal</td></tr>
-        <tr><td>D6 / D7</td><td>IN1 / IN2 motor-control signals</td></tr><tr><td>D8 / D9</td><td>IN3 / IN4 motor-control signals</td></tr>
-        <tr><td>D10</td><td>ENB motor-control signal</td></tr><tr><td>D11</td><td>Buzzer positive</td></tr>
-        <tr><td>D12</td><td>Emergency-stop button to GND</td></tr><tr><td>A4 / A5</td><td>I²C SDA / SCL for LCD and MPU6050</td></tr>
-      </tbody>
-    </table></div>
-
-    <h3>Arduino Code</h3>
-    <p>The complete program is in <a href="https://github.com/rigden-git/rigden.github.io/blob/main/rc-car/sketch.ino">sketch.ino</a>. The main sections are explained below. Add your own screenshots of the code beside each explanation, as in the example PDF.</p>
-
-    <article class="build-step">
-      <h4>Code Part 1: Include Libraries and Set Pin Variables</h4>
-      <p>This section includes the libraries for I²C communication, servo control, LCD display and mathematical calculations. It then assigns Arduino pins to the sensors, servo, motor-control signals, buzzer and emergency-stop button.</p>
-      <pre class="code-sample"><code>#include &lt;Wire.h&gt;
-#include &lt;Servo.h&gt;
-#include &lt;LiquidCrystal_I2C.h&gt;
-#include &lt;math.h&gt;
-
-LiquidCrystal_I2C lcd(0x27, 16, 2);
-Servo cameraPan;
-
-const byte FRONT_TRIG = 2;
-const byte FRONT_ECHO = 3;
-const byte LEFT_TRIG = A0;
-const byte LEFT_ECHO = A1;
-const byte RIGHT_TRIG = A2;
-const byte RIGHT_ECHO = A3;</code></pre>
-      <figure class="build-photo-slot"><div class="photo-placeholder-icon">＋</div><strong>ADD CODE SCREENSHOT: PART 1</strong><figcaption>Add a screenshot of the library and pin setup section.</figcaption></figure>
-    </article>
-
-    <article class="build-step">
-      <h4>Code Part 2: Read the Sensors</h4>
-      <p>The distance function sends a short trigger pulse and measures the echo time to estimate distance in centimetres. The MPU6050 functions initialise the tilt sensor and read its acceleration values to calculate the roll and pitch angles.</p>
-      <pre class="code-sample"><code>long readDistanceCm(byte trigPin, byte echoPin) {
-  digitalWrite(trigPin, LOW);
-  delayMicroseconds(3);
-  digitalWrite(trigPin, HIGH);
-  delayMicroseconds(10);
-  digitalWrite(trigPin, LOW);
-
-  unsigned long duration = pulseIn(echoPin, HIGH, 22000UL);
-  if (duration == 0) return 400;
-  return duration / 58;
-}</code></pre>
-      <figure class="build-photo-slot"><div class="photo-placeholder-icon">＋</div><strong>ADD CODE SCREENSHOT: PART 2</strong><figcaption>Add screenshots of the ultrasonic and MPU6050 reading functions.</figcaption></figure>
-    </article>
-
-    <article class="build-step">
-      <h4>Code Part 3: Set Up the Circuit</h4>
-      <p>The setup function starts serial communication, sets the sensor and output pin modes, starts the I²C bus and LCD, centres the servo, and checks whether the MPU6050 is ready. It stops the motors before the program begins its main loop.</p>
-      <pre class="code-sample"><code>void setup() {
-  Serial.begin(9600);
-  pinMode(FRONT_TRIG, OUTPUT);
-  pinMode(FRONT_ECHO, INPUT);
-  pinMode(LEFT_TRIG, OUTPUT);
-  pinMode(LEFT_ECHO, INPUT);
-  pinMode(RIGHT_TRIG, OUTPUT);
-  pinMode(RIGHT_ECHO, INPUT);
-
-  Wire.begin();
-  lcd.init();
-  lcd.backlight();
-  cameraPan.attach(CAMERA_SERVO_PIN);
-  cameraPan.write(90);
-  mpuReady = initialiseMpu();
-  stopCar();
-}</code></pre>
-      <figure class="build-photo-slot"><div class="photo-placeholder-icon">＋</div><strong>ADD CODE SCREENSHOT: PART 3</strong><figcaption>Add a screenshot of the setup() function.</figcaption></figure>
-    </article>
-
-    <article class="build-step">
-      <h4>Code Part 4: Control the Motors and Stop Safely</h4>
-      <p>The motor functions set each motor's direction and speed through the motor-driver pins. The stop function sets both motor speeds to zero. The emergency-stop button and tilt check are handled before the car is allowed to move.</p>
-      <pre class="code-sample"><code>void driveMotors(int leftSpeed, int rightSpeed) {
-  setOneMotor(leftSpeed, ENA, IN1, IN2);
-  setOneMotor(rightSpeed, ENB, IN3, IN4);
-}
-
-void stopCar() {
-  driveMotors(0, 0);
-  digitalWrite(STATUS_LED, LOW);
-}</code></pre>
-      <figure class="build-photo-slot"><div class="photo-placeholder-icon">＋</div><strong>ADD CODE SCREENSHOT: PART 4</strong><figcaption>Add screenshots of the motor-control and emergency-stop code.</figcaption></figure>
-    </article>
-
-    <article class="build-step">
-      <h4>Code Part 5: Detect Obstacles and Choose a Direction</h4>
-      <p>The main loop checks the emergency-stop button and tilt sensor first. It then reads the front, left and right distances. If an obstacle is close in front, the car stops and compares the side distances. It turns toward a side only when that side has enough clearance. If both sides are too close, the car remains stopped.</p>
-      <pre class="code-sample"><code>if (frontDistance &lt;= FRONT_SAFE_CM) {
-  stopCar();
-  bool leftIsClearer = leftDistance &gt;= rightDistance;
-  cameraPan.write(leftIsClearer ? 45 : 135);
-
-  if (leftDistance &gt;= SIDE_SAFE_CM ||
-      rightDistance &gt;= SIDE_SAFE_CM) {
-    if (leftIsClearer) turnLeft();
-    else turnRight();
-  } else {
-    stopCar();
-    showMessage("PATH BLOCKED", "Waiting safely");
-  }
-}</code></pre>
-      <figure class="build-photo-slot"><div class="photo-placeholder-icon">＋</div><strong>ADD CODE SCREENSHOT: PART 5</strong><figcaption>Add screenshots of the obstacle-detection and turning logic.</figcaption></figure>
-    </article>
-
-    <h3>Testing the Simulation</h3>
-    <p>Run the Wokwi simulation and change the distance sliders on the three ultrasonic sensors. Check that the LCD updates, the motor-signal LEDs respond, and the servo changes position when a front obstacle is detected. Test the emergency-stop button and confirm that the program stops if the MPU6050 is missing or reports excessive tilt.</p>
-    <figure class="build-photo-slot"><div class="photo-placeholder-icon">＋</div><strong>ADD PHOTO: TESTING RESULT</strong><figcaption>Add a screenshot showing one test, such as an obstacle detected and the car choosing a direction.</figcaption></figure>
-  </div>
-
-  <div class="project-content-block">
-    <p class="eyebrow">05 / CAMERA DESIGN</p><h2>Live View and Camera Limitations</h2>
-    <p>A separate ESP32-CAM can be mounted at the front of the car to send a live video feed over Wi-Fi. The servo can pan the camera mount so the operator can view the left or right side. The Arduino Uno remains responsible for the obstacle sensors and motor control.</p>
-    <p>Wokwi's standard simulator parts do not include a camera module, so the camera image feed is not part of this simulation. The Wokwi version tests the distance-sensor and motor-control logic, while the camera can be added to the physical prototype as a separate stage.</p>
-  </div>
-
-  <div class="project-content-block">
-    <p class="eyebrow">06 / COMPONENTS</p><h2>What I May Need</h2>
-    <ul class="plain-list">
-      <li>Arduino Uno controller</li>
-      <li>Three HC-SR04 ultrasonic distance sensors</li>
-      <li>MPU6050 accelerometer and gyroscope module</li>
-      <li>SG90 servo for the camera pan bracket</li>
-      <li>ESP32-CAM module for optional live video</li>
-      <li>Dual H-bridge motor driver, such as an L298N module</li>
-      <li>Two low-voltage DC geared motors, wheels and caster wheel</li>
-      <li>16×2 I²C LCD, buzzer, emergency-stop push button and status LEDs</li>
-      <li>Suitable low-voltage battery pack, chassis material, wires, connectors and mounting brackets</li>
-    </ul>
-  </div>
-
-  <div class="project-content-block">
-    <p class="eyebrow">07 / BUILD PLAN</p><h2>Steps</h2>
-    <ol class="project-steps">
-      <li><strong>Define the use.</strong> Choose a safe indoor course and decide the car's approximate size and speed.</li>
-      <li><strong>Sketch the chassis.</strong> Plan the two drive wheels, caster wheel, sensor positions, battery, controller and camera bracket.</li>
-      <li><strong>Build and test the Wokwi circuit.</strong> Paste the saved diagram and code into Wokwi, then adjust each ultrasonic sensor's distance slider to test clear and blocked paths.</li>
-      <li><strong>Design the parts in CAD.</strong> Model the chassis, sensor holders, electronics tray and camera bracket.</li>
-      <li><strong>Fabricate the chassis.</strong> Make the frame and mounts using suitable school workshop tools.</li>
-      <li><strong>Assemble the electronics.</strong> Connect sensors, controller, motor driver and motors using the component documentation and teacher-checked wiring.</li>
-      <li><strong>Add the camera.</strong> Mount the camera board separately and test its live view without interfering with the car controller.</li>
-      <li><strong>Calibrate and test.</strong> Measure stopping distance, compare left and right turns, test the emergency stop and record any missed obstacles.</li>
-    </ol>
-  </div>
-
-  <div class="project-content-block">
-    <p class="eyebrow">08 / TESTING AND LIMITATIONS</p><h2>What I Need to Improve</h2>
-    <p>Ultrasonic sensors can give unreliable readings on soft, angled or very narrow objects. The sensors are read one at a time to reduce interference. This first design has no rear sensor, so it does not reverse when blocked. It stops if both sides are too close. The camera is for a live view in this version, not AI object recognition. I will record these limitations and improve the design based on test results.</p>
-  </div>
-
-
-  <div class="project-content-block build-documentation" id="circuit-build">
-    <p class="eyebrow">10 / CIRCUIT BUILD DOCUMENTATION</p>
-    <h2>Step-by-Step Circuit Connections</h2>
-    <p>This guide covers only the circuit connections. Follow each step and add your own photograph in the empty space below it. To insert a photo, replace the placeholder figure with an image tag in this HTML file, for example: <code>&lt;img src="images/your-photo.jpg" alt="Your circuit connection"&gt;</code>.</p>
-    <div class="build-reference">
-      <strong>IMPORTANT: SIMULATION AND PHYSICAL CIRCUIT</strong>
-      <p>In Wokwi, six LEDs with resistors stand in for the L298N motor-driver input signals. The simulator therefore demonstrates the Arduino control logic, not actual motor movement. For the physical car, connect a suitable dual H-bridge motor driver and motors using the driver's own documentation. Keep the camera module separate: it is not part of the current Wokwi simulation.</p>
+    <div class="rc-section">
+      <p class="eyebrow">07 / VIDEO</p>
+      <h2>My Circuit-Build Video</h2>
+      <p>A video showing the circuit being built, one stage at a time.</p>
+      <div class="project-video-slot rc-video"><div class="photo-placeholder-icon">▶</div><strong>VIDEO</strong><span>Build video space</span></div>
     </div>
-    <div class="build-step-list">
-      <article class="build-step">
-        <div class="build-step-heading"><span>01</span><div><h3>Prepare the Arduino Uno</h3><p>Place the Uno on a non-conductive surface. Identify the 5V, GND, digital pins and analogue pins. Keep power disconnected while wiring.</p></div></div>
-        <!-- Replace this placeholder with your own image tag when your photo is ready. -->
-        <figure class="build-photo-slot"><div class="photo-placeholder-icon">＋</div><strong>ADD YOUR PHOTO: ARDUINO UNO</strong><figcaption>Show the board clearly before connecting the modules. Caption: Arduino Uno prepared for wiring.</figcaption></figure>
-        <p class="connection-note"><b>Record:</b> Board used, power source and any notes about the layout.</p>
-      </article>
-      <article class="build-step">
-        <div class="build-step-heading"><span>02</span><div><h3>Connect the three HC-SR04 sensors</h3><p>Connect each sensor's VCC to the Uno 5V pin and GND to GND. Connect the signal pins according to the Wokwi circuit reference.</p></div></div>
-        <div class="connection-table-wrap"><table class="pin-table"><thead><tr><th>Sensor</th><th>TRIG</th><th>ECHO</th><th>Purpose</th></tr></thead><tbody><tr><td>Front</td><td>D2</td><td>D3</td><td>Measures ahead</td></tr><tr><td>Left</td><td>A0</td><td>A1</td><td>Measures left clearance</td></tr><tr><td>Right</td><td>A2</td><td>A3</td><td>Measures right clearance</td></tr></tbody></table></div>
-        <!-- Replace this placeholder with your own image tag when your photo is ready. -->
-        <figure class="build-photo-slot"><div class="photo-placeholder-icon">＋</div><strong>ADD YOUR PHOTO: THREE ULTRASONIC SENSORS</strong><figcaption>Show the front, left and right sensor wiring. Caption: Connecting the three HC-SR04 distance sensors.</figcaption></figure>
-        <p class="connection-note"><b>Record:</b> Wire colours and the position of each sensor on the chassis.</p>
-      </article>
-      <article class="build-step">
-        <div class="build-step-heading"><span>03</span><div><h3>Connect the LCD1602 I²C display</h3><p>Connect VCC to 5V, GND to GND, SDA to A4 and SCL to A5. The LCD address in the current Wokwi diagram is 0x27.</p></div></div>
-        <!-- Replace this placeholder with your own image tag when your photo is ready. -->
-        <figure class="build-photo-slot"><div class="photo-placeholder-icon">＋</div><strong>ADD YOUR PHOTO: LCD CONNECTIONS</strong><figcaption>Show the four I²C connections and the display. Caption: Connecting the LCD status display.</figcaption></figure>
-        <p class="connection-note"><b>Check:</b> The display powers on and can show a test message.</p>
-      </article>
-      <article class="build-step">
-        <div class="build-step-heading"><span>04</span><div><h3>Connect the MPU6050 tilt sensor</h3><p>Connect VCC and GND, then share the I²C bus: SDA to A4 and SCL to A5. The current code expects the MPU6050 at address 0x68.</p></div></div>
-        <!-- Replace this placeholder with your own image tag when your photo is ready. -->
-        <figure class="build-photo-slot"><div class="photo-placeholder-icon">＋</div><strong>ADD YOUR PHOTO: MPU6050 WIRING</strong><figcaption>Show the sensor and its I²C wiring. Caption: Connecting the tilt-monitoring sensor.</figcaption></figure>
-        <p class="connection-note"><b>Check:</b> The LCD or serial monitor should not report an MPU6050 error during the test.</p>
-      </article>
-      <article class="build-step">
-        <div class="build-step-heading"><span>05</span><div><h3>Connect the servo for the camera pan mount</h3><p>Connect the servo signal wire to D4, its supply to the appropriate rated supply and its ground to common ground. The Wokwi diagram uses the Uno 5V pin for the simulated servo. Check the current requirements before choosing the physical supply.</p></div></div>
-        <!-- Replace this placeholder with your own image tag when your photo is ready. -->
-        <figure class="build-photo-slot"><div class="photo-placeholder-icon">＋</div><strong>ADD YOUR PHOTO: SERVO AND CAMERA BRACKET</strong><figcaption>Show the servo signal, supply and ground, plus the planned camera mount. Caption: Setting up the camera-pan servo.</figcaption></figure>
-      </article>
-      <article class="build-step">
-        <div class="build-step-heading"><span>06</span><div><h3>Connect the buzzer and emergency-stop button</h3><p>In the Wokwi diagram, the buzzer positive connection is on D11 and its other pin goes to GND. The emergency-stop button connects D12 to GND; the code uses INPUT_PULLUP.</p></div></div>
-        <!-- Replace this placeholder with your own image tag when your photo is ready. -->
-        <figure class="build-photo-slot"><div class="photo-placeholder-icon">＋</div><strong>ADD YOUR PHOTO: BUZZER AND E-STOP</strong><figcaption>Show the button and buzzer wiring. Caption: Adding the alert and emergency-stop controls.</figcaption></figure>
-        <p class="connection-note"><b>Check:</b> Pressing the emergency-stop button should stop the motor-control outputs in the program.</p>
-      </article>
-      <article class="build-step">
-        <div class="build-step-heading"><span>07</span><div><h3>Connect the motor-control outputs</h3><p>The sketch assigns D5 to ENA, D6 and D7 to IN1 and IN2, D8 and D9 to IN3 and IN4, and D10 to ENB. In the Wokwi circuit these six signals go through resistors to LEDs, which show the control states.</p></div></div>
-        <div class="connection-table-wrap"><table class="pin-table"><thead><tr><th>Arduino pin</th><th>Signal</th><th>Wokwi representation</th></tr></thead><tbody><tr><td>D5</td><td>ENA</td><td>Blue LED + resistor</td></tr><tr><td>D6</td><td>IN1</td><td>Green LED + resistor</td></tr><tr><td>D7</td><td>IN2</td><td>Red LED + resistor</td></tr><tr><td>D8</td><td>IN3</td><td>Green LED + resistor</td></tr><tr><td>D9</td><td>IN4</td><td>Red LED + resistor</td></tr><tr><td>D10</td><td>ENB</td><td>Blue LED + resistor</td></tr></tbody></table></div>
-        <!-- Replace this placeholder with your own image tag when your photo is ready. -->
-        <figure class="build-photo-slot"><div class="photo-placeholder-icon">＋</div><strong>ADD YOUR PHOTO: MOTOR SIGNAL INDICATORS</strong><figcaption>Show the six LED and resistor indicators in the simulation. Caption: Testing the motor-driver control signals.</figcaption></figure>
-        <p class="connection-note"><b>Physical build note:</b> Replace the LED demonstration with a suitable motor driver and connect its logic inputs as specified by its datasheet. Use a separate motor supply rated for the motors, connect grounds as required by the driver design, and have the wiring checked before powering it.</p>
-      </article>
-      <article class="build-step">
-        <div class="build-step-heading"><span>08</span><div><h3>Inspect, power and test one section at a time</h3><p>With power disconnected, check polarity, loose strands, shorts and connector placement. Ask a teacher or workshop supervisor to inspect the circuit. Then test the sensor readings, LCD, tilt sensor, servo, buzzer and stop button separately before a movement test.</p></div></div>
-        <!-- Replace this placeholder with your own image tag when your photo is ready. -->
-        <figure class="build-photo-slot"><div class="photo-placeholder-icon">＋</div><strong>ADD YOUR PHOTO: COMPLETED CIRCUIT</strong><figcaption>Show the complete circuit before the first full test. Caption: Completed and inspected controller circuit.</figcaption></figure>
-        <p class="connection-note"><b>Record:</b> What worked, what did not work and what you changed.</p>
-      </article>
-    </div>
-    <div class="build-reference"><strong>FILES USED FOR THIS CIRCUIT</strong><p><a href="https://github.com/rigden-git/rigden.github.io/blob/main/rc-car/diagram.json">Wokwi diagram.json</a> · <a href="https://github.com/rigden-git/rigden.github.io/blob/main/rc-car/sketch.ino">Arduino sketch.ino</a> · <a href="https://github.com/rigden-git/rigden.github.io/tree/main/rc-car">All RC car simulation files</a></p></div>
-  </div>
 
-  
+    <div class="rc-note"><strong>Safety:</strong> The Wokwi simulation uses LEDs to represent motor signals. A real car needs a suitable motor driver and a separate power supply for its motors. Check the physical circuit with a teacher or adult before powering it.</div>
+  </section>
 
-  <div class="project-content-block" id="circuit-video">
-    <p class="eyebrow">12 / BUILD VIDEO</p>
-    <h2>Video: Making the Circuit</h2>
-    <p>Keep this space for a video showing the circuit assembly from the first component to the completed wiring. You can add a YouTube embed or a video link when your recording is ready.</p>
-    <div class="project-video-slot"><div class="photo-placeholder-icon">▶</div><strong>ADD YOUR CIRCUIT-BUILD VIDEO</strong><span>16:9 video placeholder · Replace with your own video embed or link.</span></div>
-  </div>
-
-  <div class="project-content-block" id="cad-model">
-    <p class="eyebrow">13 / 3D CAD DESIGN</p>
-    <h2>3D Model Development</h2>
-    <p>Use this section to show how the physical car is designed in CAD before fabrication. Include screenshots of the full assembly and close-ups of the chassis, sensor holders, motor mounts and camera bracket.</p>
-    <figure class="design-upload-slot cad-slot"><div class="photo-placeholder-icon">＋</div><strong>INSERT 3D MODEL OVERVIEW</strong><figcaption>Upload a screenshot or rendered view of the complete 3D car assembly.</figcaption></figure>
-    <div class="design-upload-grid">
-      <figure class="design-upload-slot"><div class="photo-placeholder-icon">＋</div><strong>CHASSIS MODEL</strong><figcaption>Show dimensions, mounting holes and material thickness.</figcaption></figure>
-      <figure class="design-upload-slot"><div class="photo-placeholder-icon">＋</div><strong>SENSOR AND CAMERA MOUNTS</strong><figcaption>Show how the sensors and camera bracket attach.</figcaption></figure>
-    </div>
-    <div class="build-reference"><strong>CAD NOTES</strong><p>Software used: [Add software name] · Units: [mm/inches] · Main dimensions: [Add measurements] · File format: [Add STL/STEP/F3D or other format].</p></div>
-  </div>
-
-  <div class="project-content-block" id="cad-video">
-    <p class="eyebrow">14 / CAD PROCESS VIDEO</p>
-    <h2>Video: Creating the 3D Model</h2>
-    <p>Use this space for a screen recording of the CAD process. Show the chassis being created, dimensions being added, mounting points being designed, components being positioned and the final assembly being checked.</p>
-    <div class="project-video-slot"><div class="photo-placeholder-icon">▶</div><strong>ADD 3D DESIGN PROCESS VIDEO</strong><span>16:9 video placeholder · Add your own CAD screen recording or video embed.</span></div>
-  </div>
-
-  <div class="safety-note"><strong>SAFETY</strong>Build and test a small low-voltage model on a clear indoor course, at low speed, with a teacher or workshop supervisor checking the wiring and battery. Keep fingers, loose clothing and cables away from moving wheels. Use the emergency stop during testing. Do not modify or experiment with mains electricity.</div>
-
-  <div class="project-content-block">
-    <p class="eyebrow">09 / DOCUMENTATION</p><h2>My Experience and Results</h2>
-    <p>Document the actual CAD work, sensor readings, stopping distances, turning tests, camera setup, errors and design improvements. Add only photographs and results from tests I have completed.</p>
-    <div class="write-placeholder"><strong>MY BUILD NOTES</strong><span>[Add dates, sketches, test results, problems and solutions.]</span></div>
-    <div class="write-placeholder"><strong>FILES AND LINKS</strong><span>[Add CAD files, Wokwi simulation, final circuit, code, camera demonstration and test videos.]</span></div>
-  </div>
-</section>
-<nav class="project-pagination"><a href="plant-care.html">← Previous project: Plant Care</a><a href="projects.html">Back to all projects →</a></nav>
+  <nav class="project-pagination"><a href="plant-care.html">← Previous project: Plant Care</a><a href="projects.html">Back to all projects →</a></nav>
 </main>
+
 <footer class="site-footer"><span>© 2026 RIGDEN NIMA</span><span>PROJECT 03 · AUTONOMOUS RC CAR</span><a href="projects.html">All projects ↑</a></footer>
-</body></html>
+</body>
+</html>
