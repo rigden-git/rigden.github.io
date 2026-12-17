@@ -6,252 +6,146 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About Me | Maker Portfolio</title>
     <link rel="stylesheet" href="style.css">
-
-    <style>
-        .about-container {
-            max-width: 1050px;
-            margin: auto;
-            padding: 50px 24px;
-        }
-
-        .about-hero {
-            text-align: center;
-            margin-bottom: 65px;
-        }
-
-        .about-hero h1 {
-            font-size: clamp(38px, 6vw, 65px);
-            margin: 20px 0 10px;
-        }
-
-        .about-hero p {
-            max-width: 650px;
-            margin: auto;
-            line-height: 1.8;
-        }
-
-        .about-main-photo {
-            width: 100%;
-            max-width: 420px;
-            height: 420px;
-            object-fit: cover;
-            border-radius: 18px;
-            display: block;
-            margin: auto;
-            border: 1px solid var(--line, #ddd);
-        }
-
-        .about-section {
-            margin-bottom: 65px;
-        }
-
-        .about-section h2 {
-            font-size: 30px;
-            margin-bottom: 18px;
-        }
-
-        .about-section p {
-            line-height: 1.9;
-        }
-
-        .tech-photo-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 18px;
-            margin-top: 25px;
-        }
-
-        .tech-photo {
-            border: 1px solid var(--line, #ddd);
-            border-radius: 12px;
-            overflow: hidden;
-            min-height: 190px;
-            text-align: center;
-        }
-
-        .tech-photo img {
-            width: 100%;
-            height: 190px;
-            object-fit: cover;
-            display: block;
-        }
-
-        .tech-photo figcaption {
-            padding: 12px;
-            font-size: 13px;
-        }
-
-        .website-link {
-            display: inline-block;
-            margin-top: 12px;
-            padding: 12px 20px;
-            border: 1px solid var(--line, #ddd);
-            border-radius: 8px;
-            text-decoration: none;
-        }
-
-        .reflection {
-            padding: 25px;
-            border: 1px solid var(--line, #ddd);
-            border-radius: 14px;
-        }
-
-        @media (max-width: 650px) {
-            .tech-photo-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .about-main-photo {
-                height: 300px;
-            }
-        }
-    </style>
 </head>
 
 <body>
 
-<div class="about-container">
+<!-- PAGE CONTENT -->
+<main class="rc-page">
 
-    <!-- ABOUT ME -->
-    <section class="about-hero">
+    <!-- ABOUT ME HERO -->
+    <section class="rc-section rc-overview">
         <p class="eyebrow">GET TO KNOW ME</p>
-
-        <!-- ADD YOUR PHOTO HERE -->
-        <img
-            src="images/my-photo.jpg"
-            alt="My portrait"
-            class="about-main-photo"
-        >
-
         <h1>About Me</h1>
+
+        <figure class="rc-image-slot rc-photo">
+            <img src="images/my-photo.jpg" alt="My portrait">
+            <figcaption>A little introduction about me.</figcaption>
+        </figure>
 
         <p>
             Hello! I am a student at The Royal Academy with an interest
             in technology, electronics, creativity and problem-solving.
-            I enjoy exploring new ideas and learning how things work
-            through practical projects.
+            I enjoy exploring new ideas, learning new skills and
+            understanding how things work through practical projects.
+        </p>
+
+        <p>
+            I believe that learning goes beyond the classroom.
+            I enjoy opportunities where I can experiment, work with
+            others and turn ideas into something meaningful.
         </p>
     </section>
 
 
-    <!-- MY INTERESTS -->
-    <section class="about-section">
-        <p class="eyebrow">01 / INTRODUCTION</p>
-        <h2>A Little About Me</h2>
+    <!-- MY WORK -->
+    <section class="rc-section">
+        <p class="eyebrow">01 / MY WORK</p>
+        <h2>TechTrek – Royal Academy Solar Furnace</h2>
 
         <p>
-            I enjoy learning beyond the classroom, especially through
-            activities that allow me to experiment, build and create.
-            I am interested in electronics, programming and engineering.
-            I like taking on challenges, developing new skills and
-            turning ideas into working projects.
+            One of the main projects I worked on was the Royal Academy
+            Solar Furnace during TechTrek. As part of the team
+            Pancakes & Syrup, we explored how solar energy could be
+            concentrated to generate heat.
+        </p>
+
+        <p>
+            My role initially involved working on the project website,
+            before I moved towards circuit building and simulation.
+            I explored components such as the Arduino Uno, stepper
+            motors, sensors and LCD display.
+        </p>
+
+        <p>
+            Through this project, I learned how different electronic
+            components connect and work together to create a larger system.
         </p>
     </section>
 
 
-    <!-- TECHTREK PROJECT -->
-    <section class="about-section">
-        <p class="eyebrow">02 / MY PROJECT</p>
-        <h2>TechTrek – Solar Furnace</h2>
+    <!-- PROJECT IMAGES -->
+    <section class="rc-section">
+        <p class="eyebrow">02 / PROJECT GALLERY</p>
+        <h2>Inside TechTrek</h2>
 
-        <p>
-            One of the projects I worked on was the Royal Academy Solar
-            Furnace during TechTrek. Our team, Pancakes & Syrup, explored
-            how solar energy could be used to concentrate sunlight and
-            generate heat.
-        </p>
+        <div class="rc-image-grid">
 
-        <p>
-            I initially worked on the project website before moving
-            towards circuit building and simulation. I worked with
-            components such as an Arduino Uno, stepper motors, sensors
-            and an LCD display. This helped me understand how electronic
-            components can work together in a larger system.
-        </p>
-
-        <!-- THREE PROJECT IMAGE SPACES -->
-        <div class="tech-photo-grid">
-
-            <figure class="tech-photo">
-                <!-- Replace with your first image -->
+            <figure class="rc-image-slot">
                 <div class="photo-placeholder-icon">＋</div>
-                <figcaption>TechTrek project overview</figcaption>
+                <figcaption>Image 01 – Solar Furnace project</figcaption>
             </figure>
 
-            <figure class="tech-photo">
-                <!-- Replace with your second image -->
+            <figure class="rc-image-slot">
                 <div class="photo-placeholder-icon">＋</div>
-                <figcaption>Circuit building and electronics</figcaption>
+                <figcaption>Image 02 – Circuit building</figcaption>
             </figure>
 
-            <figure class="tech-photo">
-                <!-- Replace with your third image -->
+            <figure class="rc-image-slot">
                 <div class="photo-placeholder-icon">＋</div>
-                <figcaption>Project testing and teamwork</figcaption>
+                <figcaption>Image 03 – Teamwork and testing</figcaption>
             </figure>
 
         </div>
+    </section>
 
-        <!-- PROJECT WEBSITE LINK -->
-        <div style="margin-top: 30px;">
-            <h3>Explore the Project</h3>
-            <p>
-                Visit the website to learn more about the Royal Academy
-                Solar Furnace project.
-            </p>
 
-            <a
-                class="website-link"
-                href="PASTE-YOUR-TECHTREK-WEBSITE-LINK-HERE"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-                Visit TechTrek Project Website ↗
-            </a>
-        </div>
+    <!-- PROJECT WEBSITE -->
+    <section class="rc-section">
+        <p class="eyebrow">03 / EXPLORE THE PROJECT</p>
+        <h2>TechTrek Project Website</h2>
+
+        <p>
+            Explore the project website to learn more about the
+            Royal Academy Solar Furnace, its design and development.
+        </p>
+
+        <a class="rc-button"
+           href="PASTE-YOUR-TECHTREK-WEBSITE-LINK-HERE"
+           target="_blank"
+           rel="noopener noreferrer">
+            Visit Project Website ↗
+        </a>
     </section>
 
 
     <!-- REFLECTION -->
-    <section class="about-section">
-        <p class="eyebrow">03 / REFLECTION</p>
+    <section class="rc-section">
+        <p class="eyebrow">04 / REFLECTION</p>
         <h2>What I Learned</h2>
 
-        <div class="reflection">
-            <p>
-                Working on the TechTrek Solar Furnace project was a
-                valuable learning experience. It helped me understand
-                that building a project involves more than just having
-                an idea. It requires research, planning, experimentation
-                and teamwork.
-            </p>
+        <p>
+            Working on the TechTrek Solar Furnace was a valuable
+            learning experience. It taught me that creating a project
+            requires more than just having an idea. It involves
+            research, planning, teamwork and continuous improvement.
+        </p>
 
-            <p>
-                One of the biggest things I learned was how different
-                electronic components work together. Working with the
-                Arduino, motors and sensors also helped me develop my
-                practical skills and improve my understanding of
-                circuits and programming.
-            </p>
+        <p>
+            Moving from website development to circuit building
+            allowed me to explore a different area of technology.
+            I gained a better understanding of how components such
+            as Arduino boards, motors and sensors work together.
+        </p>
 
-            <p>
-                I also learned that projects do not always go exactly
-                as planned. Sometimes, I had to change my approach,
-                learn from mistakes and try different solutions.
-                This experience made me more patient, independent
-                and confident in exploring new challenges.
-            </p>
+        <p>
+            There were also challenges along the way. I learned that
+            things do not always work as expected and that mistakes
+            are part of the learning process. Instead of giving up,
+            I had to explore different approaches and find solutions.
+        </p>
 
-            <p>
-                Overall, TechTrek taught me the importance of teamwork,
-                creativity and persistence. It encouraged me to continue
-                exploring technology and take on more challenging
-                projects in the future.
-            </p>
-        </div>
+        <p>
+            Overall, TechTrek helped me become more independent,
+            patient and confident in trying unfamiliar things.
+            It also increased my interest in electronics and
+            engineering. Most importantly, it showed me how an idea
+            can gradually develop into a working project through
+            effort, collaboration and experimentation.
+        </p>
     </section>
 
-</div>
+</main>
 
 </body>
 </html>
