@@ -14,6 +14,17 @@
 <section class="project-content-section">
   <div class="project-content-block"><p class="eyebrow">01 / PURPOSE</p><h2>Why I Chose This Project</h2><p>I want to build a small smart car that can move around a simple course without continuously being controlled by a person. It will use distance sensors to detect obstacles and make decisions, while a camera can help the operator see what is in front of the car. The project combines electronics, programming, mechanical design, sensor testing and problem-solving.</p></div>
 
+  <div class="project-content-block design-evidence" id="design-record">
+    <p class="eyebrow">02 / INITIAL PROTOTYPE DESIGN</p>
+    <h2>My Hand-Drawn Prototype Design</h2>
+    <p>Before building the car, I will sketch the first prototype by hand. The drawing will show the chassis shape, wheel positions, the front and side ultrasonic sensors, the camera and servo mount, the Arduino, motor driver and battery. I will label the parts and add approximate measurements. This first sketch will help me plan the layout before creating the 3D CAD model.</p>
+    <figure class="design-upload-slot"><div class="photo-placeholder-icon">＋</div><strong>ADD PHOTO OF MY HAND-DRAWN PROTOTYPE</strong><figcaption>Insert a clear photo or scan of the original labelled hand drawing here.</figcaption></figure>
+    <div class="design-upload-grid">
+      <figure class="design-upload-slot"><div class="photo-placeholder-icon">＋</div><strong>HAND-DRAWN TOP VIEW</strong><figcaption>Show sensor placement, wheels and electronics positions.</figcaption></figure>
+      <figure class="design-upload-slot"><div class="photo-placeholder-icon">＋</div><strong>HAND-DRAWN SIDE VIEW</strong><figcaption>Show chassis height, camera mount and wheel arrangement.</figcaption></figure>
+    </div>
+  </div>
+
   <div class="project-content-block">
     <p class="eyebrow">02 / DESIGN OVERVIEW</p><h2>How the Car Is Arranged</h2>
     <p>The car will use a two-wheel-drive chassis with a caster wheel. Three ultrasonic sensors are mounted at the front, front-left and front-right to measure clearance. An Arduino Uno reads the sensors and controls a dual motor driver. A small servo can pan the camera mount. An MPU6050 checks the chassis tilt, and an LCD shows distances and system status.</p>
@@ -66,6 +77,27 @@
   <div class="project-content-block">
     <p class="eyebrow">04 / ELECTRONICS AND WOKWI</p><h2>Controller Circuit</h2>
     <p>The circuit shown here is the current Wokwi Arduino Uno simulation saved in this repository. Use the links below to open the exact diagram and code files. To display a live interactive Wokwi window here, a public Wokwi project share link must first be created.</p>
+    <div class="circuit-visual" role="img" aria-label="Simplified overview of the Wokwi Arduino Uno circuit and connected sensors and modules">
+      <div class="circuit-visual-title">WOKWI CIRCUIT OVERVIEW · SIMPLIFIED CONNECTION MAP</div>
+      <svg viewBox="0 0 920 510" xmlns="http://www.w3.org/2000/svg" aria-label="Arduino Uno connected to three ultrasonic sensors, LCD, MPU6050, servo, buzzer, emergency stop and six motor signal LEDs">
+        <defs><style>.cvbox{fill:#fffefa;stroke:#9eaaa3;stroke-width:2}.cvmain{fill:#e5edf0;stroke:#55717a;stroke-width:3}.cvtxt{font:14px Arial,sans-serif;fill:#33434a}.cvsmall{font:11px Arial,sans-serif;fill:#58676b}.cvwire{fill:none;stroke:#9b7c43;stroke-width:2.5}.cvbus{fill:none;stroke:#71918b;stroke-width:2.5;stroke-dasharray:6 5}</style></defs>
+        <rect x="335" y="165" width="250" height="170" rx="16" class="cvmain"/><text x="460" y="205" text-anchor="middle" class="cvtxt" style="font-weight:bold;font-size:20px">ARDUINO UNO</text><text x="460" y="230" text-anchor="middle" class="cvsmall">Main controller</text><text x="460" y="257" text-anchor="middle" class="cvsmall">Reads sensors · Runs decisions</text><text x="460" y="280" text-anchor="middle" class="cvsmall">Controls servo, buzzer and signals</text><text x="460" y="307" text-anchor="middle" class="cvsmall">I²C bus: A4 SDA / A5 SCL</text>
+        <rect x="25" y="35" width="205" height="65" rx="9" class="cvbox"/><text x="127" y="61" text-anchor="middle" class="cvtxt">Front HC-SR04</text><text x="127" y="82" text-anchor="middle" class="cvsmall">D2 TRIG · D3 ECHO</text>
+        <rect x="25" y="130" width="205" height="65" rx="9" class="cvbox"/><text x="127" y="156" text-anchor="middle" class="cvtxt">Left HC-SR04</text><text x="127" y="177" text-anchor="middle" class="cvsmall">A0 TRIG · A1 ECHO</text>
+        <rect x="25" y="225" width="205" height="65" rx="9" class="cvbox"/><text x="127" y="251" text-anchor="middle" class="cvtxt">Right HC-SR04</text><text x="127" y="272" text-anchor="middle" class="cvsmall">A2 TRIG · A3 ECHO</text>
+        <path d="M230 67 H285 V190 H335 M230 162 H300 V225 H335 M230 257 H285 V285 H335" class="cvwire"/>
+        <rect x="690" y="35" width="205" height="65" rx="9" class="cvbox"/><text x="792" y="61" text-anchor="middle" class="cvtxt">LCD1602 I²C</text><text x="792" y="82" text-anchor="middle" class="cvsmall">A4 SDA · A5 SCL · 0x27</text>
+        <rect x="690" y="130" width="205" height="65" rx="9" class="cvbox"/><text x="792" y="156" text-anchor="middle" class="cvtxt">MPU6050</text><text x="792" y="177" text-anchor="middle" class="cvsmall">A4 SDA · A5 SCL · 0x68</text>
+        <path d="M585 205 H640 V67 H690 M585 240 H655 V162 H690" class="cvbus"/>
+        <rect x="690" y="225" width="205" height="65" rx="9" class="cvbox"/><text x="792" y="251" text-anchor="middle" class="cvtxt">Servo pan mount</text><text x="792" y="272" text-anchor="middle" class="cvsmall">D4 signal</text><path d="M585 270 H650 V257 H690" class="cvwire"/>
+        <rect x="25" y="370" width="205" height="65" rx="9" class="cvbox"/><text x="127" y="396" text-anchor="middle" class="cvtxt">Buzzer + E-STOP</text><text x="127" y="417" text-anchor="middle" class="cvsmall">D11 buzzer · D12 button</text><path d="M335 310 H285 V402 H230" class="cvwire"/>
+        <rect x="690" y="350" width="205" height="95" rx="9" class="cvbox"/><text x="792" y="377" text-anchor="middle" class="cvtxt">6 LED indicators</text><text x="792" y="399" text-anchor="middle" class="cvsmall">D5, D6, D7, D8, D9, D10</text><text x="792" y="420" text-anchor="middle" class="cvsmall">Represent motor-driver signals</text><path d="M585 310 H650 V398 H690" class="cvwire"/>
+        <text x="460" y="390" text-anchor="middle" class="cvsmall">Physical car: connect these control signals to a suitable motor driver</text>
+        <text x="460" y="414" text-anchor="middle" class="cvsmall">The Wokwi LEDs are indicators, not actual motors or an L298N module.</text>
+        <text x="460" y="478" text-anchor="middle" class="cvsmall">Power and GND connections are omitted from this simplified signal map.</text>
+      </svg>
+      <p class="circuit-visual-caption">This is a labelled overview drawn from the pin assignments in the project's Wokwi files. It is not a screenshot of the Wokwi editor; open the linked diagram.json for the exact simulation layout.</p>
+    </div>
     <div class="wokwi-panel">
       <div class="wokwi-panel-heading"><span class="wokwi-dot"></span><strong>WOKWI SIMULATION FILES</strong><span class="wokwi-file-label">CURRENT PROJECT</span></div>
       <p><b>Diagram:</b> Arduino Uno, three HC-SR04 sensors, servo, LCD1602 I²C, MPU6050, buzzer, emergency-stop button and six LED motor-signal indicators.</p>
@@ -144,6 +176,13 @@
   </div>
 
 
+  <div class="project-content-block" id="simulation-video">
+    <p class="eyebrow">05 / SIMULATION DEMONSTRATION</p>
+    <h2>Video: Building and Testing the Wokwi Simulation</h2>
+    <p>This video space is for a screen recording showing how the Wokwi circuit is assembled, how the Arduino code is added, and how the sensors are tested by changing their distance values. Include examples of a clear path, an obstacle ahead, choosing a clearer side and the emergency-stop button.</p>
+    <div class="project-video-slot"><div class="photo-placeholder-icon">▶</div><strong>ADD WOKWI SIMULATION BUILD VIDEO</strong><span>16:9 video placeholder · Add your own screen recording or video embed.</span></div>
+  </div>
+
   <div class="project-content-block build-documentation" id="circuit-build">
     <p class="eyebrow">10 / CIRCUIT BUILD DOCUMENTATION</p>
     <h2>Step-by-Step Circuit Connections</h2>
@@ -198,16 +237,7 @@
     <div class="build-reference"><strong>FILES USED FOR THIS CIRCUIT</strong><p><a href="https://github.com/rigden-git/rigden.github.io/blob/main/rc-car/diagram.json">Wokwi diagram.json</a> · <a href="https://github.com/rigden-git/rigden.github.io/blob/main/rc-car/sketch.ino">Arduino sketch.ino</a> · <a href="https://github.com/rigden-git/rigden.github.io/tree/main/rc-car">All RC car simulation files</a></p></div>
   </div>
 
-  <div class="project-content-block design-evidence" id="design-record">
-    <p class="eyebrow">11 / DESIGN DEVELOPMENT</p>
-    <h2>Hand-Drawn Design and Planning</h2>
-    <p>Use this space for your original hand-drawn sketches. Include dimensions, sensor positions, wheel locations, camera position and notes showing how the design changed.</p>
-    <figure class="design-upload-slot"><div class="photo-placeholder-icon">＋</div><strong>INSERT HAND-DRAWN DESIGN</strong><figcaption>Upload a clear photograph or scan of your labelled sketch here. Add a caption and explain the design decisions.</figcaption></figure>
-    <div class="design-upload-grid">
-      <figure class="design-upload-slot"><div class="photo-placeholder-icon">＋</div><strong>TOP VIEW SKETCH</strong><figcaption>Show component placement and dimensions.</figcaption></figure>
-      <figure class="design-upload-slot"><div class="photo-placeholder-icon">＋</div><strong>SIDE VIEW SKETCH</strong><figcaption>Show chassis height, wheel size and camera mount.</figcaption></figure>
-    </div>
-  </div>
+  
 
   <div class="project-content-block" id="circuit-video">
     <p class="eyebrow">12 / BUILD VIDEO</p>
@@ -226,6 +256,13 @@
       <figure class="design-upload-slot"><div class="photo-placeholder-icon">＋</div><strong>SENSOR AND CAMERA MOUNTS</strong><figcaption>Show how the sensors and camera bracket attach.</figcaption></figure>
     </div>
     <div class="build-reference"><strong>CAD NOTES</strong><p>Software used: [Add software name] · Units: [mm/inches] · Main dimensions: [Add measurements] · File format: [Add STL/STEP/F3D or other format].</p></div>
+  </div>
+
+  <div class="project-content-block" id="cad-video">
+    <p class="eyebrow">14 / CAD PROCESS VIDEO</p>
+    <h2>Video: Creating the 3D Model</h2>
+    <p>Use this space for a screen recording of the CAD process. Show the chassis being created, dimensions being added, mounting points being designed, components being positioned and the final assembly being checked.</p>
+    <div class="project-video-slot"><div class="photo-placeholder-icon">▶</div><strong>ADD 3D DESIGN PROCESS VIDEO</strong><span>16:9 video placeholder · Add your own CAD screen recording or video embed.</span></div>
   </div>
 
   <div class="safety-note"><strong>SAFETY</strong>Build and test a small low-voltage model on a clear indoor course, at low speed, with a teacher or workshop supervisor checking the wiring and battery. Keep fingers, loose clothing and cables away from moving wheels. Use the emergency stop during testing. Do not modify or experiment with mains electricity.</div>
