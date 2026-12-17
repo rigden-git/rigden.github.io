@@ -55,3 +55,28 @@
 .pin-table th,.pin-table td{padding:10px 13px;text-align:left;border-bottom:1px solid var(--line)}
 .pin-table th{background:#edf2ef;color:#50635b;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
 .pin-table td:first-child{font-weight:700;white-space:nowrap;color:#725a2d}
+
+
+/* RC car build documentation: step photos, sketches, video and CAD evidence */
+.build-documentation .build-reference{margin:20px 0;padding:18px 20px;background:#edf2e8;border-left:4px solid #91a486;border-radius:5px;color:#566451;font-size:12px;line-height:1.75}
+.build-reference strong{display:block;color:#526747;font-size:10px;letter-spacing:.12em;margin-bottom:5px}
+.build-reference p{margin:4px 0}.build-reference a{color:#80612c;text-decoration:underline;text-underline-offset:3px;font-weight:700}
+.build-step-list{display:grid;gap:17px;margin-top:24px}
+.build-step{padding:22px;background:#fff;border:1px solid var(--line);border-radius:8px}
+.build-step-heading{display:grid;grid-template-columns:44px 1fr;gap:15px;align-items:start}
+.build-step-heading>span{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#f4ecd9;color:#8b692e;font-weight:700;font-size:13px}
+.build-step-heading h3{margin:2px 0 5px;font-size:18px;letter-spacing:-.025em}
+.build-step-heading p{margin:0;color:#626d71;font-size:12px;line-height:1.75}
+.build-photo-slot,.design-upload-slot{min-height:190px;margin:18px 0 10px;padding:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:1px dashed #b9c4bf;border-radius:7px;background:#f3f6f2;color:#65736c}
+.photo-placeholder-icon{width:36px;height:36px;margin-bottom:9px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#987437;font-size:23px}
+.build-photo-slot strong,.design-upload-slot strong,.project-video-slot strong{font-size:10px;letter-spacing:.12em;color:#50635a}
+.build-photo-slot figcaption,.design-upload-slot figcaption{max-width:520px;margin-top:8px;color:#858e89;font-size:10px;line-height:1.6}
+.connection-note{margin:10px 0 0;color:#67716d;font-size:11px;line-height:1.7}
+.connection-note b{color:#80652f}
+.connection-table-wrap{overflow-x:auto;margin:14px 0}
+.design-upload-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.design-upload-slot{min-height:240px;background:#f7f4ec;border-color:#cbbf9f}
+.cad-slot{min-height:340px;background:#edf2f4;border-color:#aebfc4}
+.project-video-slot{min-height:0;aspect-ratio:16/9;margin:20px 0;padding:25px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:1px dashed #aebdc0;border-radius:8px;background:#eaf0f1;color:#687777}
+.project-video-slot span{margin-top:8px;color:#899391;font-size:10px}
+@media(max-width:600px){.build-step{padding:17px}.build-step-heading{grid-template-columns:36px 1fr;gap:10px}.build-step-heading>span{width:34px;height:34px}.design-upload-grid{grid-template-columns:1fr}.build-photo-slot{min-height:165px}}
