@@ -435,3 +435,52 @@
   border-radius: 5px;
   background: #fff;
 }
+
+
+/* FINAL GOLD COIN FINISH */
+.coin {
+  background: linear-gradient(145deg, #fff3b0 0%, #d99b20 48%, #8a5708 100%);
+  border-radius: 50%;
+  box-shadow:
+    0 9px 15px rgba(83, 55, 10, 0.28),
+    0 2px 3px rgba(255, 255, 255, 0.7);
+}
+
+.coin-face {
+  background:
+    radial-gradient(ellipse at 30% 22%,
+      #fffde5 0%,
+      #ffe99a 13%,
+      #f6cd58 31%,
+      #dba02a 57%,
+      #b87913 79%,
+      #80500b 100%);
+  border: 3px solid #8c5b08;
+  outline: 5px solid #f5d36f;
+  outline-offset: -10px;
+  box-shadow:
+    inset 0 0 0 4px rgba(255, 250, 218, 0.82),
+    inset 0 0 0 8px rgba(112, 69, 5, 0.22),
+    inset 0 7px 12px rgba(255, 255, 255, 0.72),
+    inset 0 -8px 12px rgba(92, 52, 0, 0.32);
+}
+
+.coin-face:before {
+  border: 1px dashed rgba(104, 65, 5, 0.78);
+}
+
+.coin-face svg {
+  stroke: #684006;
+  stroke-width: 2.5;
+}
+
+.coin-back {
+  color: #684006;
+  background:
+    radial-gradient(circle at 30% 25%, #fff1b9 0%, #e5b747 48%, #96600e 100%);
+}
+
+.coin-item:hover .coin,
+.coin-item:focus-visible .coin {
+  filter: drop-shadow(0 14px 12px rgba(80, 53, 10, 0.42));
+}
