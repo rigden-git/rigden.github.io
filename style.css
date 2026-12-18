@@ -424,3 +424,14 @@
   margin-top: 0;
 }
 
+/* Reference image for the Smart School Waste Station page */
+.project-reference-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 330px;
+  min-height: 0;
+  object-fit: contain;
+  border-radius: 5px;
+  background: #fff;
+}
