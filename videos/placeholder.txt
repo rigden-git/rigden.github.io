@@ -1,0 +1,5 @@
+This folder stores the RC car project videos.
+
+Upload these files here:
+- rc-car-simulation.mp4
+- rc-car-3d-design.mp4
