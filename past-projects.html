@@ -1,239 +1,359 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Past Projects | Rigden's Maker Log</title>
+
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        .past-project {
+            padding: 35px 0;
+            border-top: 1px solid var(--line);
+        }
+
+        .past-project-layout {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 30px;
+            align-items: start;
+            margin-top: 20px;
+        }
+
+        .past-project-image {
+            min-height: 250px;
+            background: #edf2ef;
+            border: 1px dashed #bdc7c4;
+            border-radius: 7px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            color: var(--muted);
+        }
+
+        .past-project-image img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .past-project-info h2 {
+            font-size: 32px;
+            line-height: 1.2;
+            letter-spacing: -0.04em;
+            margin: 8px 0 15px;
+        }
+
+        .past-project-info p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .past-project-info h3 {
+            font-size: 15px;
+            margin: 22px 0 5px;
+        }
+
+        .website-link {
+            display: inline-block;
+            margin-top: 14px;
+            padding: 7px 11px;
+            border: 1px solid var(--line);
+            border-radius: 4px;
+            background: white;
+            font-size: 11px;
+            color: #80652f;
+        }
+
+        .website-link:hover {
+            border-color: var(--gold);
+        }
+
+        .past-project-number {
+            color: #a77c32;
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 0.15em;
+        }
+
+        .past-project-note {
+            padding: 25px;
+            background: var(--sage);
+            border-radius: 7px;
+            margin-top: 35px;
+        }
+
+        .past-project-note h2 {
+            font-size: 25px;
+            margin: 5px 0;
+        }
+
+        .past-project-note p {
+            color: #59645d;
+            font-size: 13px;
+            line-height: 1.8;
+            max-width: 700px;
+        }
+
+        @media (max-width: 650px) {
+            .past-project-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-    <!-- NAVIGATION -->
-    <header class="site-header">
+<!-- HEADER -->
+<header class="site-header">
 
-        <a class="site-logo" href="index.html">
-            <span class="logo-mark">✳</span> RIGDEN'S MAKER LOG
-        </a>
+    <a class="site-logo" href="index.html">
+        <span class="logo-mark">✳</span>
+        RIGDEN'S MAKER LOG
+    </a>
 
-        <nav class="main-nav">
-            <a href="index.html">Home</a>
-            <a href="projects.html">Projects</a>
-            <a href="past-projects.html" class="active">Past Projects</a>
-            <a href="about.html">About me</a>
-        </nav>
+    <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a class="active" href="past-projects.html">Past Projects</a>
+        <a href="about.html">About me</a>
+    </nav>
 
-    </header>
-
-
-    <main class="page-main">
-
-        <!-- PAGE INTRODUCTION -->
-        <section class="page-heading">
-
-            <p class="eyebrow">MY WORK AND EXPERIENCES</p>
-
-            <h1>Past <span>Projects.</span></h1>
-
-            <p>
-                A collection of projects I have worked on during
-                my learning journey in Fab Academy. This page
-                documents the ideas, experiments, designs and
-                skills I have developed along the way.
-            </p>
-
-        </section>
+</header>
 
 
-        <!-- PROJECT 01 -->
-        <section class="project-section">
+<main class="page-main">
 
-            <div class="project-heading">
+    <!-- PAGE INTRODUCTION -->
+    <section class="page-heading">
 
+        <p class="eyebrow">MY WORK & EXPERIENCES</p>
+
+        <h1>Past <span>Projects.</span></h1>
+
+        <p>
+            A collection of projects I have worked on, the ideas
+            I explored and the skills I developed through
+            experimenting, designing and building.
+        </p>
+
+    </section>
+
+
+    <!-- PROJECT 01 -->
+    <section class="past-project">
+
+        <p class="past-project-number">PROJECT 01</p>
+
+        <div class="past-project-layout">
+
+            <figure class="past-project-image">
+
+                <!-- ADD YOUR PROJECT 1 IMAGE HERE -->
                 <div>
-                    <p class="eyebrow">01 / PAST PROJECT</p>
-                    <h2>Project One</h2>
-                </div>
-
-                <span class="project-status">Completed</span>
-
-            </div>
-
-            <p class="project-lead">
-                Write a short introduction about your first
-                Fab Academy project here. Explain what you
-                wanted to create and what the project does.
-            </p>
-
-            <div class="project-overview-grid">
-
-                <figure class="media-placeholder">
                     <span class="placeholder-icon">＋</span>
-                    <figcaption>
-                        <strong>PROJECT IMAGE</strong>
-                        <br>
-                        Add your project photograph.
-                    </figcaption>
-                </figure>
-
-                <div class="info-panel">
-
-                    <h3>About the Project</h3>
-
-                    <p>
-                        Describe the purpose of this project,
-                        the materials or components used and
-                        how you developed it.
-                    </p>
-
-                    <h3>What I Learned</h3>
-
-                    <p>
-                        Explain the skills you gained and
-                        the challenges you experienced.
-                    </p>
-
+                    <strong>PROJECT IMAGE 01</strong>
+                    <br>
+                    <small>Add your project photograph here.</small>
                 </div>
+
+                <!-- To add an image, replace the placeholder above with:
+                <img src="images/your-image.png" alt="Project 1">
+                -->
+
+            </figure>
+
+
+            <div class="past-project-info">
+
+                <p class="eyebrow">PAST PROJECT</p>
+
+                <h2>Project Name One</h2>
+
+                <p>
+                    Write a short introduction about this project.
+                    Explain what you wanted to create, the purpose
+                    of the project and how you worked on it.
+                </p>
+
+                <h3>What I Learned</h3>
+
+                <p>
+                    Write about the skills, knowledge and
+                    experience you gained while working on
+                    this project.
+                </p>
+
+                <!-- WEBSITE LINK -->
+                <a class="website-link"
+                   href="PASTE-PROJECT-1-WEBSITE-LINK-HERE"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    View Project Website ↗
+                </a>
 
             </div>
 
-        </section>
+        </div>
+
+    </section>
 
 
-        <!-- PROJECT 02 -->
-        <section class="project-section">
+    <!-- PROJECT 02 -->
+    <section class="past-project">
 
-            <div class="project-heading">
+        <p class="past-project-number">PROJECT 02</p>
 
+        <div class="past-project-layout">
+
+            <figure class="past-project-image">
+
+                <!-- ADD YOUR PROJECT 2 IMAGE HERE -->
                 <div>
-                    <p class="eyebrow">02 / PAST PROJECT</p>
-                    <h2>Project Two</h2>
-                </div>
-
-                <span class="project-status">Completed</span>
-
-            </div>
-
-            <p class="project-lead">
-                Add a short description of your second project here.
-            </p>
-
-            <div class="project-overview-grid">
-
-                <figure class="media-placeholder">
                     <span class="placeholder-icon">＋</span>
-                    <figcaption>
-                        <strong>PROJECT IMAGE</strong>
-                        <br>
-                        Add your project photograph.
-                    </figcaption>
-                </figure>
-
-                <div class="info-panel">
-
-                    <h3>About the Project</h3>
-
-                    <p>
-                        Explain what you created and how it works.
-                    </p>
-
-                    <h3>What I Learned</h3>
-
-                    <p>
-                        Describe the techniques, tools and
-                        skills you developed.
-                    </p>
-
+                    <strong>PROJECT IMAGE 02</strong>
+                    <br>
+                    <small>Add your project photograph here.</small>
                 </div>
+
+                <!-- To add an image, replace the placeholder above with:
+                <img src="images/your-image.png" alt="Project 2">
+                -->
+
+            </figure>
+
+
+            <div class="past-project-info">
+
+                <p class="eyebrow">PAST PROJECT</p>
+
+                <h2>Project Name Two</h2>
+
+                <p>
+                    Introduce your second project here. Describe
+                    the main idea, what you created and the
+                    process you followed.
+                </p>
+
+                <h3>What I Learned</h3>
+
+                <p>
+                    Explain what you learned from this experience.
+                    You can mention the challenges you faced
+                    and how you improved your work.
+                </p>
+
+                <!-- WEBSITE LINK -->
+                <a class="website-link"
+                   href="PASTE-PROJECT-2-WEBSITE-LINK-HERE"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    View Project Website ↗
+                </a>
 
             </div>
 
-        </section>
+        </div>
+
+    </section>
 
 
-        <!-- PROJECT 03 -->
-        <section class="project-section">
+    <!-- PROJECT 03 -->
+    <section class="past-project">
 
-            <div class="project-heading">
+        <p class="past-project-number">PROJECT 03</p>
 
+        <div class="past-project-layout">
+
+            <figure class="past-project-image">
+
+                <!-- ADD YOUR PROJECT 3 IMAGE HERE -->
                 <div>
-                    <p class="eyebrow">03 / PAST PROJECT</p>
-                    <h2>Project Three</h2>
-                </div>
-
-                <span class="project-status">Completed</span>
-
-            </div>
-
-            <p class="project-lead">
-                Add a short introduction to your third project here.
-            </p>
-
-            <div class="project-overview-grid">
-
-                <figure class="media-placeholder">
                     <span class="placeholder-icon">＋</span>
-                    <figcaption>
-                        <strong>PROJECT IMAGE</strong>
-                        <br>
-                        Add your project photograph.
-                    </figcaption>
-                </figure>
-
-                <div class="info-panel">
-
-                    <h3>About the Project</h3>
-
-                    <p>
-                        Explain the idea behind your project
-                        and how you made it.
-                    </p>
-
-                    <h3>What I Learned</h3>
-
-                    <p>
-                        Share your experience and the
-                        knowledge you gained.
-                    </p>
-
+                    <strong>PROJECT IMAGE 03</strong>
+                    <br>
+                    <small>Add your project photograph here.</small>
                 </div>
+
+                <!-- To add an image, replace the placeholder above with:
+                <img src="images/your-image.png" alt="Project 3">
+                -->
+
+            </figure>
+
+
+            <div class="past-project-info">
+
+                <p class="eyebrow">PAST PROJECT</p>
+
+                <h2>Project Name Three</h2>
+
+                <p>
+                    Introduce your third project here. Explain
+                    what the project was about and describe
+                    the work you completed.
+                </p>
+
+                <h3>What I Learned</h3>
+
+                <p>
+                    Reflect on the experience and mention
+                    the new skills or ideas you gained.
+                </p>
+
+                <!-- WEBSITE LINK -->
+                <a class="website-link"
+                   href="PASTE-PROJECT-3-WEBSITE-LINK-HERE"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    View Project Website ↗
+                </a>
 
             </div>
 
-        </section>
+        </div>
+
+    </section>
 
 
-        <!-- FINAL REFLECTION -->
-        <section class="about-bottom">
+    <!-- FINAL REFLECTION -->
+    <section class="past-project-note">
 
-            <p class="eyebrow">MY LEARNING JOURNEY</p>
+        <p class="eyebrow">LOOKING BACK</p>
 
-            <h2>Make.<br>
-                <span>Experiment. Improve.</span>
-            </h2>
+        <h2>Learning through making.</h2>
 
-            <p>
-                Each project gives me an opportunity to learn
-                something new. Through designing, building and
-                experimenting, I hope to continue developing
-                my skills and creating more meaningful projects.
-            </p>
+        <p>
+            Every project gives me an opportunity to try
+            something new, solve problems and develop my
+            skills. Looking back at my work helps me understand
+            how much I have learned and what I can improve
+            in my future projects.
+        </p>
 
-        </section>
+    </section>
 
-    </main>
+</main>
 
 
-    <!-- FOOTER -->
-    <footer class="site-footer">
+<!-- FOOTER -->
+<footer class="site-footer">
 
-        <span>© 2026 RIGDEN NIMA</span>
-        <span>MADE IN BHUTAN</span>
-        <a href="index.html">Back to top ↑</a>
+    <span>© 2026 RIGDEN NIMA</span>
 
-    </footer>
+    <span>PROJECTS · EXPERIMENTS · LEARNING</span>
+
+    <a href="index.html">Home ↑</a>
+
+</footer>
 
 </body>
 </html>
