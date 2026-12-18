@@ -8,273 +8,340 @@
 <title>Autonomous RC Car | Rigden's Maker Log</title>
 <link rel="stylesheet" href="style.css">
 
+<style>
+.rc-image-slot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 420px;
+    object-fit: contain;
+    border-radius: 6px;
+}
 
+.rc-image-grid .rc-image-slot img {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    background: #f5f5f5;
+}
+
+.rc-how-image {
+    margin-top: 20px;
+}
+
+.rc-how-image img {
+    width: 100%;
+    max-height: 450px;
+    object-fit: contain;
+}
+</style>
 </head>
 
 <body>
 
 <header class="site-header">
-  <a class="site-logo" href="index.html"><span class="logo-mark">✳</span> RIGDEN'S MAKER LOG</a>
-  <nav class="main-nav" aria-label="Main navigation">
-    <a href="index.html">Home</a>
-    <a class="active" href="projects.html">Projects</a>
-    <a href="past-projects.html">Past Experiences</a>
-    <a href="about.html">About me</a>
-  </nav>
+    <a class="site-logo" href="index.html">
+        <span class="logo-mark">✳</span> RIGDEN'S MAKER LOG
+    </a>
+
+    <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a class="active" href="projects.html">Projects</a>
+        <a href="past-projects.html">Past Experiences</a>
+        <a href="about.html">About me</a>
+    </nav>
 </header>
 
 <main class="page-main project-detail-page">
 
-  <nav class="project-breadcrumb">
-    <a href="projects.html">← All projects</a>
-    <span>PROJECT 03 OF 03</span>
-  </nav>
+    <nav class="project-breadcrumb">
+        <a href="projects.html">← All projects</a>
+        <span>PROJECT 03 OF 03</span>
+    </nav>
 
-  <section class="project-page-heading">
-    <p class="eyebrow">ROBOTICS · ELECTRONICS</p>
-    <h1>Autonomous RC Car<span>.</span></h1>
-    <p>A small car that can sense obstacles, stop, and choose a clearer direction. I am using a camera mount so the view can turn left or right.</p>
-    <span class="project-status">PROJECT IN PROGRESS</span>
-  </section>
+    <section class="project-page-heading">
+        <p class="eyebrow">ROBOTICS · ELECTRONICS</p>
+        <h1>Autonomous RC Car<span>.</span></h1>
+        <p>A small car that can sense obstacles, stop, and choose a clearer direction. I am using a camera mount so the view can turn left or right.</p>
+        <span class="project-status">PROJECT IN PROGRESS</span>
+    </section>
 
-  <section class="project-content-section">
+    <section class="project-content-section">
 
-<!-- PROJECT OVERVIEW -->
-<div class="rc-section rc-overview">
-  <p class="eyebrow">PROJECT OVERVIEW</p>
-  <h2>At a Glance</h2>
-  <p>I am building a small autonomous car that drives itself and avoids obstacles using three ultrasonic sensors: front, left and right. When an obstacle blocks its path, the car stops, checks both sides and turns towards the clearer space.</p>
-  <p>An Arduino Uno controls the system, together with an LCD screen, a servo motor for the camera mount, a buzzer and an emergency-stop button.</p>
-  <p><strong>My aim:</strong> To create a car that can detect obstacles and make simple movement decisions without constant manual steering.</p>
-  <p><strong>Simulation and physical build:</strong> I am testing the circuit in Wokwi first. The physical car will also need a motor driver, motors, wheels, a chassis and a suitable battery.</p>
-</div>
-    <!-- THE IDEA -->
-    <div class="rc-section">
-      <p class="eyebrow">01 / THE IDEA</p>
-      <h2>What I Want to Make</h2>
-      <p>I want to make a small car that can move without someone steering it all the time. Sensors at the front and sides help it notice obstacles. When something is in its way, the car stops, checks which side has more space, and turns that way. A small servo can turn the camera mount so I can look in different directions.</p>
+        <!-- PROJECT OVERVIEW -->
+        <div class="rc-section rc-overview">
+            <p class="eyebrow">PROJECT OVERVIEW</p>
+            <h2>At a Glance</h2>
 
-      <figure class="rc-image-slot rc-photo">
-    <img src="images/CAR.png" alt="Autonomous RC Car">
-    <figcaption>Autonomous RC Car project picture.</figcaption>
-</figure>
-    </div>
+            <p>I am building a small autonomous car that drives itself and avoids obstacles using three ultrasonic sensors: front, left and right. When an obstacle blocks its path, the car stops, checks both sides and turns towards the clearer space.</p>
 
+            <p>An Arduino Uno controls the system, together with an LCD screen, a servo motor for the camera mount, a buzzer and an emergency-stop button.</p>
 
-<!-- PARTS -->
-<div class="rc-section">
-    <p class="eyebrow">02 / PARTS</p>
-    <h2>Parts I Am Using</h2>
+            <p><strong>My aim:</strong> To create a car that can detect obstacles and make simple movement decisions without constant manual steering.</p>
 
-    <ul class="rc-parts">
-        <li><strong>Arduino Uno</strong> – Main controller of the project.</li>
-        <li><strong>3 Ultrasonic Sensors</strong> – Detect obstacles from different directions.</li>
-        <li><strong>SG90 Servo Motor</strong> – Turns the camera mount.</li>
-        <li><strong>LCD Screen</strong> – Displays sensor readings and car status.</li>
-        <li><strong>MPU6050 Sensor</strong> – Detects the car's tilt.</li>
-        <li><strong>Buzzer</strong> – Gives sound alerts.</li>
-        <li><strong>Push Button</strong> – Acts as an emergency stop.</li>
-        <li><strong>LEDs and Resistors</strong> – Indicate motor-control signals.</li>
-        <li><strong>Motor Driver, Motors and Battery</strong> – Power and control the car's movement.</li>
-        <li><strong>Chassis and Wheels</strong> – Support the components and allow movement.</li>
-    </ul>
-
-    <figure class="rc-image-slot rc-photo" style="margin-top: 20px;">
-        <img src="images/jjk.jpeg" alt="Autonomous RC Car components">
-        <figcaption>Parts used in the Autonomous RC Car project.</figcaption>
-    </figure>
-</div>
-    <!-- HOW IT WORKS -->
-    <div class="rc-section">
-      <p class="eyebrow">03 / HOW IT WORKS</p>
-      <h2>How the Car Makes Decisions</h2>
-
-      <div class="rc-how-list">
-        <div class="rc-how-item">
-          <h3>1. It checks the path</h3>
-          <p>The three distance sensors check whether anything is close to the car.</p>
+            <p><strong>Simulation and physical build:</strong> I am testing the circuit in Wokwi first. The physical car will also need a motor driver, motors, wheels, a chassis and a suitable battery.</p>
         </div>
-        <div class="rc-how-item">
-          <h3>2. It moves forward</h3>
-          <p>If the path is clear, the controller tells the motor driver to move the car forward.</p>
+
+        <!-- THE IDEA -->
+        <div class="rc-section">
+            <p class="eyebrow">01 / THE IDEA</p>
+            <h2>What I Want to Make</h2>
+
+            <p>I want to make a small car that can move without someone steering it all the time. Sensors at the front and sides help it notice obstacles. When something is in its way, the car stops, checks which side has more space, and turns that way. A small servo can turn the camera mount so I can look in different directions.</p>
+
+            <figure class="rc-image-slot rc-photo">
+                <img src="images/CAR.png" alt="Autonomous RC Car">
+                <figcaption>Autonomous RC Car project picture.</figcaption>
+            </figure>
         </div>
-        <div class="rc-how-item">
-          <h3>3. It stops near an obstacle</h3>
-          <p>If something is in front, the car stops so it does not keep moving towards it.</p>
+
+        <!-- PARTS -->
+        <div class="rc-section">
+            <p class="eyebrow">02 / PARTS</p>
+            <h2>Parts I Am Using</h2>
+
+            <ul class="rc-parts">
+                <li><strong>Arduino Uno</strong> – Main controller of the project.</li>
+                <li><strong>3 Ultrasonic Sensors</strong> – Detect obstacles from different directions.</li>
+                <li><strong>SG90 Servo Motor</strong> – Turns the camera mount.</li>
+                <li><strong>LCD Screen</strong> – Displays sensor readings and car status.</li>
+                <li><strong>MPU6050 Sensor</strong> – Detects the car's tilt.</li>
+                <li><strong>Buzzer</strong> – Gives sound alerts.</li>
+                <li><strong>Push Button</strong> – Acts as an emergency stop.</li>
+                <li><strong>LEDs and Resistors</strong> – Indicate motor-control signals.</li>
+                <li><strong>Motor Driver, Motors and Battery</strong> – Power and control the car's movement.</li>
+                <li><strong>Chassis and Wheels</strong> – Support the components and allow movement.</li>
+            </ul>
+
+            <figure class="rc-image-slot rc-photo" style="margin-top: 20px;">
+                <img src="images/jjk.jpeg" alt="Autonomous RC Car components">
+                <figcaption>Parts used in the Autonomous RC Car project.</figcaption>
+            </figure>
         </div>
-        <div class="rc-how-item">
-          <h3>4. It checks both sides</h3>
-          <p>The left and right sensors help the car choose the side with more space.</p>
+
+        <!-- HOW IT WORKS -->
+        <div class="rc-section">
+            <p class="eyebrow">03 / HOW IT WORKS</p>
+            <h2>How the Car Makes Decisions</h2>
+
+            <div class="rc-how-list">
+
+                <div class="rc-how-item">
+                    <h3>1. It checks the path</h3>
+                    <p>The three distance sensors check whether anything is close to the car.</p>
+                </div>
+
+                <div class="rc-how-item">
+                    <h3>2. It moves forward</h3>
+                    <p>If the path is clear, the controller tells the motor driver to move the car forward.</p>
+                </div>
+
+                <div class="rc-how-item">
+                    <h3>3. It stops near an obstacle</h3>
+                    <p>If something is in front, the car stops so it does not keep moving towards it.</p>
+                </div>
+
+                <div class="rc-how-item">
+                    <h3>4. It checks both sides</h3>
+                    <p>The left and right sensors help the car choose the side with more space.</p>
+                </div>
+
+                <div class="rc-how-item">
+                    <h3>5. It turns</h3>
+                    <p>The car turns towards the clearer side. If both sides are blocked, it stays stopped.</p>
+                </div>
+
+            </div>
+
+            <!-- OBSTACLE TEST IMAGE -->
+            <figure class="rc-image-slot rc-photo rc-how-image">
+                <img src="images/obstacle%20test.png" alt="Autonomous RC car detecting an obstacle and stopping">
+                <figcaption>
+                    How the car responds when an obstacle is detected.
+                </figcaption>
+            </figure>
         </div>
-        <div class="rc-how-item">
-          <h3>5. It turns</h3>
-          <p>The car turns towards the clearer side. If both sides are blocked, it stays stopped.</p>
+
+        <!-- WOKWI SIMULATION -->
+        <div class="rc-section">
+            <p class="eyebrow">04 / WOKWI SIMULATION</p>
+            <h2>My Circuit in Wokwi</h2>
+
+            <p>I am using Wokwi to build and test the circuit on screen before making the physical version. The Arduino is connected to the sensors, screen, servo, buzzer, button and indicator LEDs.</p>
+
+            <div class="rc-image-grid">
+
+                <!-- COMPONENT LAYOUT -->
+                <figure class="rc-image-slot rc-photo">
+                    <img
+                        src="images/component%20layout.png"
+                        alt="Component layout in Wokwi"
+                        loading="lazy"
+                    >
+                    <strong>COMPONENT LAYOUT</strong>
+                    <figcaption>All the components placed in Wokwi before connecting the wires.</figcaption>
+                </figure>
+
+                <!-- COMPLETED CIRCUIT -->
+                <figure class="rc-image-slot rc-photo">
+                    <img
+                        src="images/completed%20circuit.png"
+                        alt="Completed Arduino circuit in Wokwi"
+                        loading="lazy"
+                    >
+                    <strong>COMPLETED CIRCUIT</strong>
+                    <figcaption>The circuit with all the wires connected.</figcaption>
+                </figure>
+
+                <!-- SIMULATION RUNNING -->
+                <figure class="rc-image-slot rc-photo">
+                    <img
+                        src="images/simulation%20running.png"
+                        alt="Autonomous RC car circuit simulation running in Wokwi"
+                        loading="lazy"
+                    >
+                    <strong>SIMULATION RUNNING</strong>
+                    <figcaption>The circuit while the Wokwi simulation is running.</figcaption>
+                </figure>
+
+                <!-- OBSTACLE TEST -->
+                <figure class="rc-image-slot rc-photo">
+                    <img
+                        src="images/obstacle%20test.png"
+                        alt="Autonomous RC car obstacle test"
+                        loading="lazy"
+                    >
+                    <strong>OBSTACLE TEST</strong>
+                    <figcaption>The car responding when an obstacle is detected.</figcaption>
+                </figure>
+
+            </div>
+
+            <p class="rc-note">In Wokwi, the LEDs stand in for the motor-driver signals. They do not show real wheels moving. The camera feed is not part of this simulation.</p>
         </div>
-      </div>
 
-      <figure class="rc-image-slot" style="margin-top:18px">
-        <div class="photo-placeholder-icon">＋</div>
-        <strong>HOW IT WORKS PICTURE</strong>
-        <figcaption>Simple drawing or screenshot showing the sensor positions and turning direction.</figcaption>
-      </figure>
-    </div>
+        <!-- STEP 1 -->
+        <article class="rc-step">
+            <span class="rc-step-num">1</span>
+            <div>
+                <h3>Place the Arduino</h3>
+                <p>Start with the Arduino Uno and make sure there is enough space around it for the other parts.</p>
+            </div>
+            <figure class="rc-image-slot rc-photo">
+                <img src="images/ehehe.png" alt="Step 1 Arduino circuit screenshot">
+                <figcaption>Step 1: Arduino Uno setup in Wokwi.</figcaption>
+            </figure>
+        </article>
 
-    <!-- WOKWI SIMULATION -->
-    <div class="rc-section">
-      <p class="eyebrow">04 / WOKWI SIMULATION</p>
-      <h2>My Circuit in Wokwi</h2>
-      <p>I am using Wokwi to build and test the circuit on screen before making the physical version. The Arduino is connected to the sensors, screen, servo, buzzer, button and indicator LEDs.</p>
+        <!-- STEP 2 -->
+        <article class="rc-step">
+            <span class="rc-step-num">2</span>
+            <div>
+                <h3>Add the distance sensors</h3>
+                <p>Place one sensor at the front, one on the left and one on the right. These help the car detect obstacles.</p>
+            </div>
+            <figure class="rc-image-slot rc-photo">
+                <img src="images/2.png" alt="Step 2 RC car circuit screenshot">
+                <figcaption>Step 2: Adding the ultrasonic sensors in Wokwi.</figcaption>
+            </figure>
+        </article>
 
-      
+        <!-- STEP 3 -->
+        <article class="rc-step">
+            <span class="rc-step-num">3</span>
+            <div>
+                <h3>Connect the screen and tilt sensor</h3>
+                <p>Add the LCD screen and MPU6050. They share the Arduino's I²C connection.</p>
+            </div>
+            <figure class="rc-image-slot rc-photo">
+                <img src="images/3.png" alt="Step 3 RC car circuit screenshot">
+                <figcaption>Step 3: Adding the LCD display and MPU6050 sensor in Wokwi.</figcaption>
+            </figure>
+        </article>
 
-      <div class="rc-image-grid">
-        <figure class="rc-image-slot">
-          <div class="photo-placeholder-icon">＋</div>
-          <strong>COMPONENT LAYOUT</strong>
-          <figcaption>Screenshot of all the parts placed in Wokwi.</figcaption>
-        </figure>
-        <figure class="rc-image-slot">
-          <div class="photo-placeholder-icon">＋</div>
-          <strong>COMPLETED CIRCUIT</strong>
-          <figcaption>Screenshot of the circuit with all the wires connected.</figcaption>
-        </figure>
-        <figure class="rc-image-slot">
-          <div class="photo-placeholder-icon">＋</div>
-          <strong>SIMULATION RUNNING</strong>
-          <figcaption>Screenshot while the simulation is running.</figcaption>
-        </figure>
-        <figure class="rc-image-slot">
-          <div class="photo-placeholder-icon">＋</div>
-          <strong>OBSTACLE TEST</strong>
-          <figcaption>Screenshot showing the car responding to an obstacle.</figcaption>
-        </figure>
-      </div>
+        <!-- STEP 4 -->
+        <article class="rc-step">
+            <span class="rc-step-num">4</span>
+            <div>
+                <h3>Add the servo</h3>
+                <p>Connect the servo so it can turn the camera mount from side to side.</p>
+            </div>
+            <figure class="rc-image-slot rc-photo">
+                <img src="images/4.png" alt="Step 4 RC car circuit screenshot">
+                <figcaption>Step 4: Adding the SG90 servo motor in Wokwi.</figcaption>
+            </figure>
+        </article>
 
-      <p class="rc-note">In Wokwi, the LEDs stand in for the motor-driver signals. They do not show real wheels moving. The camera feed is not part of this simulation.</p>
-    </div>
+        <!-- STEP 5 -->
+        <article class="rc-step">
+            <span class="rc-step-num">5</span>
+            <div>
+                <h3>Add the buzzer and stop button</h3>
+                <p>Connect the buzzer for alerts and the button so the system can be stopped quickly.</p>
+            </div>
+            <figure class="rc-image-slot rc-photo">
+                <img src="images/5.png" alt="Step 5 RC car circuit screenshot">
+                <figcaption>Step 5: Adding the buzzer and emergency-stop button in Wokwi.</figcaption>
+            </figure>
+        </article>
 
-    <!-- STEP 1 -->
-<article class="rc-step">
-    <span class="rc-step-num">1</span>
-    <div>
-        <h3>Place the Arduino</h3>
-        <p>Start with the Arduino Uno and make sure there is enough space around it for the other parts.</p>
-    </div>
-    <figure class="rc-image-slot rc-photo">
-        <img src="images/ehehe.png" alt="Step 1 Arduino circuit screenshot">
-        <figcaption>Step 1: Arduino Uno setup in Wokwi.</figcaption>
-    </figure>
-</article>
+        <!-- STEP 6 -->
+        <article class="rc-step">
+            <span class="rc-step-num">6</span>
+            <div>
+                <h3>Add the indicator LEDs</h3>
+                <p>Place the LEDs with their resistors. In the simulation, they show the signals that would control the motors.</p>
+            </div>
+            <figure class="rc-image-slot rc-photo">
+                <img src="images/6.png" alt="Step 6 RC car circuit screenshot">
+                <figcaption>Step 6: Adding the LED indicators and resistors in Wokwi.</figcaption>
+            </figure>
+        </article>
 
-<!-- STEP 2 -->
-<article class="rc-step">
-    <span class="rc-step-num">2</span>
-    <div>
-        <h3>Add the distance sensors</h3>
-        <p>Place one sensor at the front, one on the left and one on the right. These help the car detect obstacles.</p>
-    </div>
-    <figure class="rc-image-slot rc-photo">
-        <img src="images/2.png" alt="Step 2 RC car circuit screenshot">
-        <figcaption>Step 2: Adding the ultrasonic sensors in Wokwi.</figcaption>
-    </figure>
-</article>
+        <!-- STEP 7 -->
+        <article class="rc-step">
+            <span class="rc-step-num">7</span>
+            <div>
+                <h3>Connect and check the wires</h3>
+                <p>Connect each part to the correct Arduino pin. Check the wiring before starting the simulation.</p>
+            </div>
+            <figure class="rc-image-slot rc-photo">
+                <img src="images/7.png" alt="Step 7 completed RC car circuit in Wokwi">
+                <figcaption>Step 7: Completed circuit with all connections checked.</figcaption>
+            </figure>
+        </article>
 
-<!-- STEP 3 -->
-<article class="rc-step">
-    <span class="rc-step-num">3</span>
-    <div>
-        <h3>Connect the screen and tilt sensor</h3>
-        <p>Add the LCD screen and MPU6050. They share the Arduino's I²C connection.</p>
-    </div>
-    <figure class="rc-image-slot rc-photo">
-        <img src="images/3.png" alt="Step 3 RC car circuit screenshot">
-        <figcaption>Step 3: Adding the LCD display and MPU6050 sensor in Wokwi.</figcaption>
-    </figure>
-</article>
+        <!-- VIDEO -->
+        <div class="rc-section">
+            <p class="eyebrow">06 / VIDEO</p>
+            <h2>My Circuit-Build Video</h2>
+            <p>A video showing the circuit being built, one stage at a time.</p>
 
-<!-- STEP 4 -->
-<article class="rc-step">
-    <span class="rc-step-num">4</span>
-    <div>
-        <h3>Add the servo</h3>
-        <p>Connect the servo so it can turn the camera mount from side to side.</p>
-    </div>
-    <figure class="rc-image-slot rc-photo">
-        <img src="images/4.png" alt="Step 4 RC car circuit screenshot">
-        <figcaption>Step 4: Adding the SG90 servo motor in Wokwi.</figcaption>
-    </figure>
-</article>
+            <div class="rc-video-space">
+                <div class="photo-placeholder-icon">▶</div>
+                <strong>ADD YOUR CIRCUIT-BUILD VIDEO HERE</strong>
+                <span>Keep this space for your video link or embed.</span>
+            </div>
+        </div>
 
-<!-- STEP 5 -->
-<article class="rc-step">
-    <span class="rc-step-num">5</span>
-    <div>
-        <h3>Add the buzzer and stop button</h3>
-        <p>Connect the buzzer for alerts and the button so the system can be stopped quickly.</p>
-    </div>
-    <figure class="rc-image-slot rc-photo">
-        <img src="images/5.png" alt="Step 5 RC car circuit screenshot">
-        <figcaption>Step 5: Adding the buzzer and emergency-stop button in Wokwi.</figcaption>
-    </figure>
-</article>
+        <!-- SAFETY NOTE -->
+        <div class="rc-note">
+            <strong>Safety:</strong> The Wokwi simulation uses LEDs to represent motor signals. A real car needs a suitable motor driver and a separate power supply for its motors. Check the physical circuit with a teacher or adult before powering it.
+        </div>
 
-<!-- STEP 6 -->
-<article class="rc-step">
-    <span class="rc-step-num">6</span>
-    <div>
-        <h3>Add the indicator LEDs</h3>
-        <p>Place the LEDs with their resistors. In the simulation, they show the signals that would control the motors.</p>
-    </div>
-    <figure class="rc-image-slot rc-photo">
-        <img src="images/6.png" alt="Step 6 RC car circuit screenshot">
-        <figcaption>Step 6: Adding the LED indicators and resistors in Wokwi.</figcaption>
-    </figure>
-</article>
+    </section>
 
-<!-- STEP 7 -->
-<article class="rc-step">
-    <span class="rc-step-num">7</span>
-    <div>
-        <h3>Connect and check the wires</h3>
-        <p>Connect each part to the correct Arduino pin. Check the wiring before starting the simulation.</p>
-    </div>
-    <figure class="rc-image-slot rc-photo">
-        <img src="images/7.png" alt="Step 7 completed RC car circuit in Wokwi">
-        <figcaption>Step 7: Completed circuit with all connections checked.</figcaption>
-    </figure>
-</article>
-   
-
-    <!-- VIDEO -->
-    <div class="rc-section">
-      <p class="eyebrow">06 / VIDEO</p>
-      <h2>My Circuit-Build Video</h2>
-      <p>A video showing the circuit being built, one stage at a time.</p>
-
-      <div class="rc-video-space">
-        <div class="photo-placeholder-icon">▶</div>
-        <strong>ADD YOUR CIRCUIT-BUILD VIDEO HERE</strong>
-        <span>Keep this space for your video link or embed.</span>
-      </div>
-    </div>
-
-    <div class="rc-note">
-      <strong>Safety:</strong> The Wokwi simulation uses LEDs to represent motor signals. A real car needs a suitable motor driver and a separate power supply for its motors. Check the physical circuit with a teacher or adult before powering it.
-    </div>
-
-  </section>
-
-  <nav class="project-pagination">
-    <a href="plant-care.html">← Previous project: Plant Care</a>
-    <a href="projects.html">Back to all projects →</a>
-  </nav>
+    <nav class="project-pagination">
+        <a href="plant-care.html">← Previous project: Plant Care</a>
+        <a href="projects.html">Back to all projects →</a>
+    </nav>
 
 </main>
 
 <footer class="site-footer">
-  <span>© 2026 RIGDEN NIMA</span>
-  <span>PROJECT 03 · AUTONOMOUS RC CAR</span>
-  <a href="projects.html">All projects ↑</a>
+    <span>© 2026 RIGDEN NIMA</span>
+    <span>PROJECT 03 · AUTONOMOUS RC CAR</span>
+    <a href="projects.html">All projects ↑</a>
 </footer>
 
 </body>
