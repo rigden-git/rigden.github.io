@@ -10,32 +10,36 @@
 
 
 <style id="gold-coins-final">
-/* Solid gold finish for all four homepage coins */
-.coin-navigation .coin {
-  position: relative !important;
-  background: none !important;
+/* Force the homepage navigation coins to a gold finish */
+.coin-navigation .coin,
+.coin-navigation .coin-item .coin {
+  background: linear-gradient(145deg,#fff2a6 0%,#e9aa12 52%,#9b6100 100%) !important;
+  border: 5px solid #a66b00 !important;
   border-radius: 50% !important;
-  filter: drop-shadow(0 7px 7px rgba(80, 50, 0, .35)) !important;
+  box-shadow: 0 0 0 4px #f6d36b, 0 8px 18px rgba(70,43,0,.35) !important;
+  animation: none !important;
+  transform: none !important;
 }
-.coin-navigation .coin .coin-face {
-  background: radial-gradient(circle at 32% 25%, #fffde7 0%, #fff29a 18%, #ffd52e 43%, #e6a900 70%, #996000 100%) !important;
-  background-color: #f2bd18 !important;
-  border: 4px solid #a36b00 !important;
+.coin-navigation .coin-face,
+.coin-navigation .coin-item .coin .coin-face,
+.coin-navigation .coin-front,
+.coin-navigation .coin-back {
+  background: radial-gradient(circle at 30% 25%,#fffde0 0%,#fff078 18%,#ffd21c 42%,#e9a400 68%,#9a5c00 100%) !important;
+  background-color: #e9a400 !important;
+  border: 4px solid #8a5700 !important;
   outline: 4px solid #ffe27a !important;
-  outline-offset: -9px !important;
-  box-shadow: inset 0 0 0 4px rgba(255,255,220,.9), inset 0 -8px 12px rgba(93,55,0,.35), inset 0 7px 12px rgba(255,255,255,.8) !important;
+  outline-offset: -10px !important;
+  box-shadow: inset 0 0 0 4px #fff0a0, inset 0 -8px 12px rgba(90,48,0,.38) !important;
 }
-.coin-navigation .coin .coin-face:before {
-  border-color: #996000 !important;
+.coin-navigation .coin-face:before {
+  border: 1px dashed rgba(104,64,0,.8) !important;
 }
-.coin-navigation .coin .coin-face svg {
+.coin-navigation .coin-face svg {
   stroke: #684000 !important;
   fill: none !important;
 }
-.coin-navigation .coin .coin-back {
+.coin-navigation .coin-back {
   color: #684000 !important;
-  background: radial-gradient(circle at 32% 25%, #fff9ca 0%, #ffdf62 38%, #e5a000 72%, #996000 100%) !important;
-  border: 4px solid #a36b00 !important;
 }
 </style>
 
