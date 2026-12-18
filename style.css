@@ -233,3 +233,48 @@
 .coin-item:hover .coin {
   filter: drop-shadow(0 13px 12px rgba(80, 53, 10, 0.45));
 }
+
+
+/* Keep all four navigation links visible on every page */
+.site-header {
+  flex-wrap: wrap;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.main-nav a {
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .site-header {
+    padding: 12px 5vw 0;
+    row-gap: 4px;
+  }
+
+  .main-nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px 14px;
+  }
+
+  .main-nav a {
+    font-size: 12px;
+    padding: 9px 0 11px;
+  }
+}
+
+@media (max-width: 390px) {
+  .main-nav {
+    justify-content: flex-start;
+    column-gap: 15px;
+  }
+
+  .main-nav a {
+    font-size: 11px;
+  }
+}
