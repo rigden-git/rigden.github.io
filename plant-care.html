@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,28 +7,134 @@
 <meta name="description" content="An early idea for an autonomous plant care system.">
 <title>Autonomous Plant Care System | Rigden's Maker Log</title>
 <link rel="stylesheet" href="style.css">
+
+<style>
+.project-reference-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 330px;
+    object-fit: contain;
+    border-radius: 5px;
+    background: #ffffff;
+}
+</style>
 </head>
+
 <body>
-<header class="site-header"><a class="site-logo" href="index.html"><span class="logo-mark">✳</span> RIGDEN'S MAKER LOG</a><nav class="main-nav" aria-label="Main navigation">
-    <a href="index.html">Home</a>
-    <a class="active" href="projects.html">Projects</a>
-    <a href="past-projects.html">Past Experiences</a>
-    <a href="about.html">About me</a>
-  </nav></header>
+
+<header class="site-header">
+    <a class="site-logo" href="index.html">
+        <span class="logo-mark">✳</span> RIGDEN'S MAKER LOG
+    </a>
+
+    <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a class="active" href="projects.html">Projects</a>
+        <a href="past-projects.html">Past Experiences</a>
+        <a href="about.html">About me</a>
+    </nav>
+</header>
+
 <main class="page-main project-detail-page">
-<nav class="project-breadcrumb"><a href="projects.html">← All projects</a><span>PROJECT 02 OF 03</span></nav>
-<section class="project-page-heading"><p class="eyebrow">SENSORS · AUTOMATION · IDEA</p><h1>Autonomous Plant<br><span>Care System.</span></h1><p>An idea for a small system that checks soil moisture and helps a plant receive water when it needs it.</p><span class="project-status">IDEA ONLY · NOT YET BUILT</span></section>
-<section class="project-content-section">
-<div class="project-content-block"><p class="eyebrow">01 / THE IDEA</p><h2>Helping Plants Get the Care They Need</h2><p>I would like to explore a simple plant-care system that checks how moist the soil is. The aim is to make plant care easier and reduce the chance of forgetting to water a plant. This is an early project idea, not a completed design or working prototype.</p></div>
-<div class="project-media-grid">
-<figure class="media-placeholder project-media"><span class="placeholder-icon">＋</span><figcaption><strong>PROJECT REFERENCE PICTURE</strong><br>Add a picture or inspiration image here if I develop this idea later.</figcaption></figure>
-<figure class="media-placeholder project-media sketch-placeholder"><span class="placeholder-icon">✎</span><figcaption><strong>MY IDEA SKETCH</strong><br>Space for a future hand-drawn sketch.</figcaption></figure>
-</div>
-<div class="project-content-block"><p class="eyebrow">02 / HOW IT COULD WORK</p><h2>A Simple Concept</h2><p>A moisture sensor could be placed in the soil and send information to a small controller. If the soil becomes too dry, the system could alert the user or activate a small watering pump. A light or display could show the current soil condition.</p></div>
-<div class="project-content-block"><p class="eyebrow">03 / POSSIBLE PARTS</p><h2>What It Might Use</h2><ul class="plain-list"><li>A microcontroller such as an Arduino</li><li>A soil-moisture sensor</li><li>An indicator light or small display</li><li>A low-voltage water pump, if automatic watering is included</li><li>A plant pot, water container and tubing</li></ul></div>
-<div class="project-content-block"><p class="eyebrow">04 / WHY THIS IDEA</p><h2>What I Could Learn</h2><p>This idea could help me learn about sensors, automation and practical problem-solving. It could also be useful for looking after plants in classrooms or other school spaces. If I choose to develop it, I would first test the sensor and plan a safe way to keep water away from the electronics.</p></div>
-</section>
-<nav class="project-pagination"><a href="smart-waste-station.html">← Previous: Smart Waste Station</a><a href="autonomous-rc-car.html">Next: Autonomous RC Car →</a></nav>
+
+    <nav class="project-breadcrumb">
+        <a href="projects.html">← All projects</a>
+        <span>PROJECT 02 OF 03</span>
+    </nav>
+
+    <section class="project-page-heading">
+        <p class="eyebrow">SENSORS · AUTOMATION · IDEA</p>
+        <h1>Autonomous Plant<br><span>Care System.</span></h1>
+        <p>An idea for a small system that checks soil moisture and helps a plant receive water when it needs it.</p>
+        <span class="project-status">IDEA ONLY · NOT YET BUILT</span>
+    </section>
+
+    <section class="project-content-section">
+
+        <div class="project-content-block">
+            <p class="eyebrow">01 / THE IDEA</p>
+            <h2>Helping Plants Get the Care They Need</h2>
+            <p>
+                I would like to explore a simple plant-care system that checks how moist the soil is.
+                The aim is to make plant care easier and reduce the chance of forgetting to water a plant.
+                This is an early project idea, not a completed design or working prototype.
+            </p>
+        </div>
+
+        <div class="project-media-grid">
+
+            <!-- PLANT REFERENCE IMAGE -->
+            <figure class="project-media">
+                <img
+                    class="project-reference-image"
+                    src="https://raw.githubusercontent.com/rigden-git/rigden.github.io/main/images/plant.png"
+                    alt="Plant care system reference picture"
+                >
+                <figcaption>
+                    <strong>PROJECT REFERENCE PICTURE</strong><br>
+                    Inspiration for my autonomous plant care system.
+                </figcaption>
+            </figure>
+
+            <!-- FUTURE SKETCH PLACEHOLDER -->
+            <figure class="media-placeholder project-media sketch-placeholder">
+                <span class="placeholder-icon">✎</span>
+                <figcaption>
+                    <strong>MY IDEA SKETCH</strong><br>
+                    Space for a future hand-drawn sketch.
+                </figcaption>
+            </figure>
+
+        </div>
+
+        <div class="project-content-block">
+            <p class="eyebrow">02 / HOW IT COULD WORK</p>
+            <h2>A Simple Concept</h2>
+            <p>
+                A moisture sensor could be placed in the soil and send information to a small controller.
+                If the soil becomes too dry, the system could alert the user or activate a small watering pump.
+                A light or display could show the current soil condition.
+            </p>
+        </div>
+
+        <div class="project-content-block">
+            <p class="eyebrow">03 / POSSIBLE PARTS</p>
+            <h2>What It Might Use</h2>
+            <ul class="plain-list">
+                <li>A microcontroller such as an Arduino</li>
+                <li>A soil-moisture sensor</li>
+                <li>An indicator light or small display</li>
+                <li>A low-voltage water pump, if automatic watering is included</li>
+                <li>A plant pot, water container and tubing</li>
+            </ul>
+        </div>
+
+        <div class="project-content-block">
+            <p class="eyebrow">04 / WHY THIS IDEA</p>
+            <h2>What I Could Learn</h2>
+            <p>
+                This idea could help me learn about sensors, automation and practical problem-solving.
+                It could also be useful for looking after plants in classrooms or other school spaces.
+                If I choose to develop it, I would first test the sensor and plan a safe way to keep water
+                away from the electronics.
+            </p>
+        </div>
+
+    </section>
+
+    <nav class="project-pagination">
+        <a href="smart-waste-station.html">← Previous: Smart Waste Station</a>
+        <a href="autonomous-rc-car.html">Next: Autonomous RC Car →</a>
+    </nav>
+
 </main>
-<footer class="site-footer"><span>© 2026 RIGDEN NIMA</span><span>PROJECT 02 · PLANT CARE IDEA</span><a href="projects.html">All projects ↑</a></footer>
-</body></html>
+
+<footer class="site-footer">
+    <span>© 2026 RIGDEN NIMA</span>
+    <span>PROJECT 02 · PLANT CARE IDEA</span>
+    <a href="projects.html">All projects ↑</a>
+</footer>
+
+</body>
+</html>
