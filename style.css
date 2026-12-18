@@ -80,3 +80,103 @@
 .project-video-slot{min-height:0;aspect-ratio:16/9;margin:20px 0;padding:25px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:1px dashed #aebdc0;border-radius:8px;background:#eaf0f1;color:#687777}
 .project-video-slot span{margin-top:8px;color:#899391;font-size:10px}
 @media(max-width:600px){.build-step{padding:17px}.build-step-heading{grid-template-columns:36px 1fr;gap:10px}.build-step-heading>span{width:34px;height:34px}.design-upload-grid{grid-template-columns:1fr}.build-photo-slot{min-height:165px}}
+
+/* PAST PROJECTS PAGE */
+
+.past-project {
+    padding: 35px 0;
+    border-top: 1px solid var(--line);
+}
+
+.past-project-layout {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 30px;
+    align-items: start;
+    margin-top: 20px;
+}
+
+.past-project-image {
+    min-height: 250px;
+    background: #edf2ef;
+    border: 1px dashed #bdc7c4;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    color: var(--muted);
+}
+
+.past-project-image img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.past-project-info h2 {
+    font-size: 32px;
+    line-height: 1.2;
+    margin: 8px 0 15px;
+}
+
+.past-project-info p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.past-project-info h3 {
+    font-size: 15px;
+    margin: 22px 0 5px;
+}
+
+.website-link {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 7px 11px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: white;
+    font-size: 11px;
+    color: #80652f;
+    text-decoration: none;
+}
+
+.website-link:hover {
+    border-color: var(--gold);
+}
+
+.past-project-number {
+    color: #a77c32;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 0.15em;
+}
+
+.past-project-note {
+    padding: 25px;
+    background: var(--sage);
+    border-radius: 7px;
+    margin-top: 35px;
+}
+
+.past-project-note h2 {
+    font-size: 25px;
+    margin: 5px 0;
+}
+
+.past-project-note p {
+    color: #59645d;
+    font-size: 13px;
+    line-height: 1.8;
+    max-width: 700px;
+}
+
+@media (max-width: 650px) {
+    .past-project-layout {
+        grid-template-columns: 1fr;
+    }
+}
