@@ -278,3 +278,149 @@
     font-size: 11px;
   }
 }
+
+/* Styles moved from projects.html into the shared stylesheet */
+.project-menu-note {
+      max-width: 780px;
+      margin: 24px auto 10px;
+      color: #687277;
+      font-size: 12px;
+      line-height: 1.8;
+      text-align: center;
+    }
+
+    .project-stage-note {
+      display: block;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 5px;
+      background: #f1f0e9;
+      color: #66716b;
+      font-size: 10px;
+      line-height: 1.6;
+    }
+
+    .project-menu-card.primary-project {
+      outline: 2px solid #d8a944;
+      outline-offset: 3px;
+    }
+
+
+/* Styles moved from autonomous-rc-car.html into the shared stylesheet */
+.rc-intro{max-width:760px;margin:0 auto 38px;text-align:center}
+.rc-intro p{color:#626d71;font-size:14px;line-height:1.85}
+.rc-section{padding:32px 0;border-bottom:1px solid var(--line)}
+.rc-section h2{margin:6px 0 12px;font-size:clamp(25px,4vw,35px);letter-spacing:-.05em}
+.rc-section>p{max-width:820px;color:#626d71;font-size:13px;line-height:1.85}
+.rc-image-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.rc-image-slot{min-height:220px;margin:0;padding:16px;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;border:1px dashed #b9c4bf;border-radius:8px;background:#f3f6f2;color:#65736c}
+.rc-image-slot .photo-placeholder-icon{margin-bottom:8px}
+.rc-image-slot strong{font-size:10px;letter-spacing:.1em;color:#50635a}
+.rc-image-slot figcaption{margin-top:7px;color:#858e89;font-size:10px;line-height:1.6}
+
+.rc-photo{padding:0;overflow:hidden}
+.rc-photo img{display:block;width:100%;height:auto;max-height:480px;object-fit:contain}
+.rc-photo figcaption{padding:12px}
+
+.rc-parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0 0;padding:0;list-style:none}
+.rc-parts li{padding:13px 15px;background:#fff;border:1px solid var(--line);border-radius:6px;color:#58676c;font-size:12px}
+.rc-parts strong{display:block;margin-bottom:3px;color:#34484f;font-size:12px}
+.rc-how-list{display:grid;gap:12px;margin-top:18px}
+.rc-how-item{padding:17px 19px;background:#fff;border:1px solid var(--line);border-radius:7px}
+.rc-how-item h3{margin:0 0 5px;font-size:15px}
+.rc-how-item p{margin:0;color:#626d71;font-size:12px;line-height:1.75}
+.rc-step{display:grid;grid-template-columns:42px 1fr;gap:13px;align-items:start;margin-top:16px;padding:18px;background:#fff;border:1px solid var(--line);border-radius:8px}
+.rc-step-num{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:#f4ecd9;color:#8b692e;font-weight:700}
+.rc-step h3{margin:2px 0 5px;font-size:16px}
+.rc-step p{margin:0;color:#626d71;font-size:12px;line-height:1.75}
+.rc-step .rc-image-slot{grid-column:1/-1;min-height:170px}
+.rc-video{margin-top:20px;min-height:0;aspect-ratio:16/9}
+.rc-note{margin-top:16px;padding:15px 18px;border-radius:6px;background:#edf2e8;color:#596850;font-size:11px;line-height:1.7}
+
+.rc-drawing{grid-column:1/-1;margin:0;padding:14px 16px 10px;border:1px solid #d9ded6;border-radius:8px;background:#fbfcf8}
+.rc-drawing svg{display:block;width:100%;height:auto;max-height:190px}
+.rc-drawing figcaption{margin-top:7px;text-align:center;color:#77817a;font-size:10px}
+.rc-drawing .ink{fill:none;stroke:#42544d;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.rc-drawing .accent{fill:#e8c878;stroke:#42544d;stroke-width:2}
+.rc-drawing .soft{fill:#e9f0e8;stroke:#42544d;stroke-width:2}
+.rc-drawing text{font-family:Arial,sans-serif;fill:#53635b;font-size:11px}
+.rc-sim-layout{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.rc-sim-layout .rc-image-slot{min-height:190px}
+.rc-video-space{margin-top:18px;min-height:250px;aspect-ratio:16/9;border:1px dashed #b9c4bf;border-radius:8px;background:#f3f6f2;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#65736c;text-align:center}
+.rc-video-space strong{font-size:11px;letter-spacing:.1em}
+.rc-video-space span{font-size:11px;margin-top:7px}
+
+@media(max-width:600px){
+.rc-image-grid,.rc-parts{grid-template-columns:1fr}
+.rc-step{grid-template-columns:34px 1fr;padding:14px}
+.rc-step-num{width:32px;height:32px}
+.rc-image-slot{min-height:170px}
+.rc-sim-layout{grid-template-columns:1fr}
+}
+
+
+/* Four evenly spaced gold navigation coins on the home page */
+.coin-navigation {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: nowrap;
+  gap: clamp(10px, 3.5vw, 52px);
+}
+
+.coin-item {
+  flex: 0 1 126px;
+  min-width: 0;
+}
+
+.coin-past .coin-face svg {
+  width: 39px;
+  height: 39px;
+}
+
+@media (max-width: 560px) {
+  .coin-navigation {
+    width: 100%;
+    justify-content: space-between;
+    gap: 4px;
+  }
+
+  .coin-item {
+    flex: 1 1 0;
+    width: 25%;
+  }
+
+  .coin {
+    width: 70px;
+    height: 70px;
+  }
+
+  .coin-face svg,
+  .coin-past .coin-face svg {
+    width: 27px;
+    height: 27px;
+  }
+
+  .coin-title {
+    font-size: 11px;
+  }
+
+  .coin-caption {
+    max-width: 82px;
+    font-size: 8px;
+  }
+}
+
+/* Links shown below the Tech Trek and Fab Academy images */
+.past-project-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.past-project-visual .website-link {
+  margin-top: 0;
+}
+
