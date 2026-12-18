@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="A detailed project record of an autonomous RC car, its circuit, design, simulation and testing.">
+<meta name="description" content="A project record of an autonomous RC car, its circuit, 3D design, simulation and testing.">
 <title>Autonomous RC Car | Rigden's Fab Academy Project</title>
 <link rel="stylesheet" href="style.css">
 
@@ -51,44 +51,15 @@
 
 .rc-video-caption {
     margin-top: 12px;
-    color: inherit;
     font-size: 0.95rem;
 }
 
-.rc-video-placeholder {
-    width: 100%;
-    min-height: 260px;
-    background: #f1f1f1;
-    border: 1px dashed #999;
-    border-radius: 8px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 25px;
-    gap: 12px;
-    margin-top: 18px;
-    color: #333;
-}
-
-.rc-video-placeholder .placeholder-icon {
-    font-size: 38px;
-}
-
-.rc-video-placeholder p {
-    margin: 0;
-}
-
-.rc-video-note {
-    font-size: 0.9rem;
-    margin-top: 12px;
-}
 </style>
 </head>
 
 <body>
 
+<!-- HEADER -->
 <header class="site-header">
     <a class="site-logo" href="index.html">
         <span class="logo-mark">✳</span> RIGDEN'S FAB ACADEMY PROJECT
@@ -104,6 +75,7 @@
 
 <main class="page-main project-detail-page">
 
+    <!-- BREADCRUMB -->
     <nav class="project-breadcrumb">
         <a href="projects.html">← All projects</a>
         <span>PROJECT 03 OF 03</span>
@@ -113,7 +85,9 @@
     <section class="project-page-heading">
         <p class="eyebrow">ROBOTICS · ELECTRONICS</p>
 
-        <h1>Autonomous RC Car<span>.</span></h1>
+        <h1>
+            Autonomous RC Car<span>.</span>
+        </h1>
 
         <p>
             A small car that can sense obstacles, stop, and choose
@@ -282,6 +256,7 @@
 
             <div class="rc-image-grid">
 
+                <!-- COMPONENT LAYOUT -->
                 <figure class="rc-image-slot rc-photo">
                     <img
                         src="https://raw.githubusercontent.com/rigden-git/rigden.github.io/main/images/component%20layout.png"
@@ -294,6 +269,7 @@
                     </figcaption>
                 </figure>
 
+                <!-- COMPLETED CIRCUIT -->
                 <figure class="rc-image-slot rc-photo">
                     <img
                         src="https://raw.githubusercontent.com/rigden-git/rigden.github.io/main/images/completed%20circuit.png"
@@ -306,6 +282,7 @@
                     </figcaption>
                 </figure>
 
+                <!-- SIMULATION RUNNING -->
                 <figure class="rc-image-slot rc-photo">
                     <img
                         src="https://raw.githubusercontent.com/rigden-git/rigden.github.io/main/images/simulation%20running.png"
@@ -318,6 +295,7 @@
                     </figcaption>
                 </figure>
 
+                <!-- OBSTACLE TEST -->
                 <figure class="rc-image-slot rc-photo">
                     <img
                         src="https://raw.githubusercontent.com/rigden-git/rigden.github.io/main/images/obstacle%20test.png"
@@ -339,10 +317,11 @@
             </p>
         </div>
 
-        <!-- 05 STEP BY STEP CIRCUIT BUILD -->
+        <!-- 05 CIRCUIT BUILDING STEPS -->
         <div class="rc-section">
             <p class="eyebrow">05 / CIRCUIT BUILD</p>
             <h2>Building the Circuit Step by Step</h2>
+
             <p>
                 These images document how I arranged and connected
                 the components in my Wokwi simulation.
@@ -359,6 +338,7 @@
                     is enough space around it for the other parts.
                 </p>
             </div>
+
             <figure class="rc-image-slot rc-photo">
                 <img src="images/ehehe.png" alt="Step 1 Arduino circuit screenshot">
                 <figcaption>Step 1: Arduino Uno setup in Wokwi.</figcaption>
@@ -376,6 +356,7 @@
                     obstacles.
                 </p>
             </div>
+
             <figure class="rc-image-slot rc-photo">
                 <img src="images/2.png" alt="Step 2 RC car circuit screenshot">
                 <figcaption>Step 2: Adding the ultrasonic sensors in Wokwi.</figcaption>
@@ -392,6 +373,7 @@
                     the Arduino's I²C connection.
                 </p>
             </div>
+
             <figure class="rc-image-slot rc-photo">
                 <img src="images/3.png" alt="Step 3 RC car circuit screenshot">
                 <figcaption>Step 3: Adding the LCD display and MPU6050 sensor in Wokwi.</figcaption>
@@ -408,6 +390,7 @@
                     mount from side to side.
                 </p>
             </div>
+
             <figure class="rc-image-slot rc-photo">
                 <img src="images/4.png" alt="Step 4 RC car circuit screenshot">
                 <figcaption>Step 4: Adding the SG90 servo motor in Wokwi.</figcaption>
@@ -424,6 +407,7 @@
                     so the system can be stopped quickly.
                 </p>
             </div>
+
             <figure class="rc-image-slot rc-photo">
                 <img src="images/5.png" alt="Step 5 RC car circuit screenshot">
                 <figcaption>Step 5: Adding the buzzer and emergency-stop button in Wokwi.</figcaption>
@@ -441,6 +425,7 @@
                     control the motors.
                 </p>
             </div>
+
             <figure class="rc-image-slot rc-photo">
                 <img src="images/6.png" alt="Step 6 RC car circuit screenshot">
                 <figcaption>Step 6: Adding the LED indicators and resistors in Wokwi.</figcaption>
@@ -457,6 +442,7 @@
                     Check the wiring before starting the simulation.
                 </p>
             </div>
+
             <figure class="rc-image-slot rc-photo">
                 <img src="images/7.png" alt="Step 7 completed RC car circuit in Wokwi">
                 <figcaption>Step 7: Completed circuit with all connections checked.</figcaption>
@@ -465,20 +451,16 @@
 
         <!-- 06 SIMULATION VIDEO -->
         <div class="rc-section rc-video-section">
+
             <p class="eyebrow">06 / SIMULATION VIDEO</p>
-            <h2>My Wokwi Simulation</h2>
+            <h2>Wokwi Simulation Demonstration</h2>
 
             <p>
-                This video will demonstrate my autonomous RC car
-                circuit running in Wokwi. It will show how the
-                sensors respond to obstacles and how the system
-                changes its movement signals.
+                This video demonstrates my autonomous RC car
+                circuit running in Wokwi. It shows how the
+                sensors detect obstacles and how the system
+                responds during the simulation.
             </p>
-
-            <!--
-            Upload your video to the videos folder.
-            Rename it rc-car-simulation.mp4
-            -->
 
             <video controls preload="metadata">
                 <source src="videos/rc-car-simulation.mp4" type="video/mp4">
@@ -486,39 +468,36 @@
             </video>
 
             <p class="rc-video-caption">
-                Wokwi simulation demonstration.
+                Wokwi simulation of the autonomous RC car.
             </p>
+
         </div>
 
-        <!-- 07 DESIGN VIDEO -->
+        <!-- 07 3D DESIGN VIDEO -->
         <div class="rc-section rc-video-section">
-            <p class="eyebrow">07 / CAR DESIGN VIDEO</p>
-            <h2>My RC Car Design</h2>
+
+            <p class="eyebrow">07 / 3D DESIGN VIDEO</p>
+            <h2>My Autonomous RC Car 3D Design</h2>
 
             <p>
-                This section will show the design of my autonomous
-                RC car, including the chassis, component placement,
-                sensor positions and camera mount. I will add a
-                video explaining how I plan to arrange the parts
-                and develop the physical design.
+                This video presents my 3D model of the autonomous
+                RC car. It shows the chassis, overall structure,
+                component placement, sensor positions and camera
+                mount.
             </p>
 
-            <!--
-            Upload your design video to the videos folder.
-            Rename it rc-car-design.mp4
-            -->
-
             <video controls preload="metadata">
-                <source src="videos/rc-car-design.mp4" type="video/mp4">
+                <source src="videos/rc-car-3d-design.mp4" type="video/mp4">
                 Your browser does not support video playback.
             </video>
 
             <p class="rc-video-caption">
-                Design explanation and planned physical arrangement of the RC car.
+                3D model and design of my autonomous RC car.
             </p>
+
         </div>
 
-        <!-- 08 SAFETY AND NEXT STEPS -->
+        <!-- 08 NEXT STEPS -->
         <div class="rc-section">
             <p class="eyebrow">08 / NEXT STEPS</p>
             <h2>What I Plan to Do Next</h2>
