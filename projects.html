@@ -8,7 +8,104 @@
   <title>Projects | Rigden's Fab Academy Project</title>
   <link rel="stylesheet" href="style.css">
 
-  
+  <style>
+    /* PROJECT GRID */
+    .project-menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    /* EQUAL PROJECT CARDS */
+    .project-menu-card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      min-width: 0;
+      text-decoration: none;
+    }
+
+    /* EQUAL IMAGE AREAS */
+    .project-menu-art {
+      height: 230px;
+      min-height: 230px;
+      flex: 0 0 230px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 15px;
+      box-sizing: border-box;
+      background: #f0eee5;
+    }
+
+    /* PROJECT IMAGES */
+    .project-card-image {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+    }
+
+    /* IMAGE NUMBER */
+    .project-menu-art .menu-number {
+      position: absolute;
+      top: 15px;
+      left: 16px;
+      z-index: 2;
+    }
+
+    /* EQUAL CONTENT SECTIONS */
+    .project-menu-content {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 24px;
+      box-sizing: border-box;
+    }
+
+    .project-menu-content h2 {
+      margin-bottom: 14px;
+    }
+
+    .project-menu-content > p:not(.eyebrow) {
+      margin-bottom: 20px;
+    }
+
+    /* KEEP PROJECT NOTES ALIGNED */
+    .project-stage-note {
+      display: block;
+      margin-top: auto;
+    }
+
+    .project-menu-link {
+      display: inline-block;
+      margin-bottom: 15px;
+    }
+
+    /* TABLET */
+    @media (max-width: 900px) {
+      .project-menu-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    /* MOBILE */
+    @media (max-width: 600px) {
+      .project-menu-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .project-menu-art {
+        height: 230px;
+        min-height: 230px;
+        flex-basis: 230px;
+      }
+    }
+  </style>
 </head>
 
 <body>
@@ -44,18 +141,20 @@
 
   <section class="project-menu-grid">
 
-    <!-- PROJECT 01 -->
+    <!-- PROJECT 01: WASTE STATION -->
     <a class="project-menu-card" href="smart-waste-station.html">
 
       <div class="project-menu-art waste-art">
         <span class="menu-number">01</span>
-        <div class="waste-symbol">
-          <i></i>
-          <i></i>
-        </div>
+
+        <img
+          src="images/waste_sketch.png"
+          class="project-card-image"
+          alt="Smart School Waste Station sketch">
       </div>
 
       <div class="project-menu-content">
+
         <p class="eyebrow">SCHOOL INNOVATION · IDEA</p>
 
         <h2>Smart School<br>Waste Station</h2>
@@ -69,25 +168,25 @@
           IDEA ONLY · I will not be making a 3D design or Wokwi
           simulation for this project.
         </span>
-      </div>
 
+      </div>
     </a>
 
-    <!-- PROJECT 02 -->
+
+    <!-- PROJECT 02: PLANT CARE -->
     <a class="project-menu-card" href="plant-care.html">
 
       <div class="project-menu-art plant-art">
         <span class="menu-number">02</span>
 
-        <div class="plant-symbol">
-          <span></span>
-          <i></i>
-          <i></i>
-          <b></b>
-        </div>
+        <img
+          src="images/plant_sketch.png"
+          class="project-card-image"
+          alt="Autonomous Plant Care System sketch">
       </div>
 
       <div class="project-menu-content">
+
         <p class="eyebrow">SENSORS & AUTOMATION · IDEA</p>
 
         <h2>Autonomous<br>Plant Care System</h2>
@@ -101,24 +200,25 @@
           IDEA ONLY · I will not be making a 3D design or Wokwi
           simulation for this project.
         </span>
-      </div>
 
+      </div>
     </a>
 
-    <!-- PROJECT 03 -->
+
+    <!-- PROJECT 03: AUTONOMOUS RC CAR -->
     <a class="project-menu-card primary-project" href="autonomous-rc-car.html">
 
       <div class="project-menu-art rc-car-art">
         <span class="menu-number">03</span>
 
-        <div class="rc-car-mark">
-          <span class="rc-camera"></span>
-          <i></i>
-          <b></b>
-        </div>
+        <img
+          src="images/autonomous_car.png"
+          class="project-card-image"
+          alt="Autonomous Camera RC Car design">
       </div>
 
       <div class="project-menu-content">
+
         <p class="eyebrow">ROBOTICS · MAIN PROJECT</p>
 
         <h2>Autonomous<br>Camera RC Car</h2>
@@ -134,8 +234,8 @@
           MAIN PROJECT · Includes circuit layout, Wokwi simulation
           screenshots and build documentation.
         </span>
-      </div>
 
+      </div>
     </a>
 
   </section>
