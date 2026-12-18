@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,28 +7,178 @@
 <meta name="description" content="An early idea for a smart school waste station.">
 <title>Smart School Waste Station | Rigden's Maker Log</title>
 <link rel="stylesheet" href="style.css">
+
+<style>
+/* Waste station reference image */
+.project-reference-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    max-height: 330px;
+    object-fit: contain;
+    border-radius: 5px;
+    background: #ffffff;
+}
+</style>
 </head>
+
 <body>
-<header class="site-header"><a class="site-logo" href="index.html"><span class="logo-mark">✳</span> RIGDEN'S MAKER LOG</a><nav class="main-nav" aria-label="Main navigation">
-    <a href="index.html">Home</a>
-    <a class="active" href="projects.html">Projects</a>
-    <a href="past-projects.html">Past Experiences</a>
-    <a href="about.html">About me</a>
-  </nav></header>
+
+<header class="site-header">
+    <a class="site-logo" href="index.html">
+        <span class="logo-mark">✳</span> RIGDEN'S MAKER LOG
+    </a>
+
+    <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a class="active" href="projects.html">Projects</a>
+        <a href="past-projects.html">Past Experiences</a>
+        <a href="about.html">About me</a>
+    </nav>
+</header>
+
 <main class="page-main project-detail-page">
-<nav class="project-breadcrumb"><a href="projects.html">← All projects</a><span>PROJECT 01 OF 03</span></nav>
-<section class="project-page-heading"><p class="eyebrow">SCHOOL INNOVATION · IDEA</p><h1>Smart School<br><span>Waste Station.</span></h1><p>An idea for a waste station that encourages sorting and shows when a bin is getting full.</p><span class="project-status">IDEA ONLY · NOT YET BUILT</span></section>
-<section class="project-content-section">
-<div class="project-content-block"><p class="eyebrow">01 / THE IDEA</p><h2>A Cleaner and More Organised School</h2><p>I would like to explore a smart waste station that could make it easier for students to put waste in the correct bin. It could also show when a bin is nearly full so that it can be emptied before it overflows. This is an early idea, not a completed design or working prototype.</p></div>
-<div class="project-media-grid">
-<figure class="media-placeholder project-media"><img class="project-reference-image" src="images/waste-bin.png" alt="Waste bin design inspiration"><figcaption><strong>PROJECT REFERENCE PICTURE</strong><br>Inspiration image for the smart school waste station.</figcaption></figure>
-<figure class="media-placeholder project-media sketch-placeholder"><span class="placeholder-icon">✎</span><figcaption><strong>MY IDEA SKETCH</strong><br>Space for a future hand-drawn sketch.</figcaption></figure>
-</div>
-<div class="project-content-block"><p class="eyebrow">02 / HOW IT COULD WORK</p><h2>A Simple Concept</h2><p>The station could have clearly labelled compartments for the waste categories used by the school. A distance sensor above each bin could estimate how full it is. Indicator lights could show whether the bin has plenty of space, is getting full, or needs to be emptied.</p></div>
-<div class="project-content-block"><p class="eyebrow">03 / POSSIBLE PARTS</p><h2>What It Might Use</h2><ul class="plain-list"><li>Separate, removable waste bins</li><li>A microcontroller such as an Arduino</li><li>Distance sensors to estimate the fill level</li><li>Indicator lights or a small display</li><li>A stable frame and a protected electronics enclosure</li></ul></div>
-<div class="project-content-block"><p class="eyebrow">04 / WHY THIS IDEA</p><h2>What I Could Learn</h2><p>This idea could help me explore sensors, simple electronics and designing useful objects for the school. Before developing it, I would need to understand the school's waste-sorting system and decide where a station would be most useful.</p></div>
-</section>
-<nav class="project-pagination"><a href="projects.html">← All projects</a><a href="plant-care.html">Next: Plant Care →</a></nav>
+
+    <nav class="project-breadcrumb">
+        <a href="projects.html">← All projects</a>
+        <span>PROJECT 01 OF 03</span>
+    </nav>
+
+    <!-- PROJECT HEADING -->
+    <section class="project-page-heading">
+        <p class="eyebrow">SCHOOL INNOVATION · IDEA</p>
+
+        <h1>
+            Smart School<br>
+            <span>Waste Station.</span>
+        </h1>
+
+        <p>
+            An idea for a waste station that encourages sorting
+            and shows when a bin is getting full.
+        </p>
+
+        <span class="project-status">
+            IDEA ONLY · NOT YET BUILT
+        </span>
+    </section>
+
+    <section class="project-content-section">
+
+        <!-- 01 THE IDEA -->
+        <div class="project-content-block">
+            <p class="eyebrow">01 / THE IDEA</p>
+
+            <h2>A Cleaner and More Organised School</h2>
+
+            <p>
+                I would like to explore a smart waste station that
+                could make it easier for students to put waste in
+                the correct bin. It could also show when a bin is
+                nearly full so that it can be emptied before it
+                overflows. This is an early idea, not a completed
+                design or working prototype.
+            </p>
+        </div>
+
+        <!-- PROJECT IMAGES -->
+        <div class="project-media-grid">
+
+            <!-- INSPIRATION IMAGE -->
+            <figure class="media-placeholder project-media">
+
+                <img
+                    class="project-reference-image"
+                    src="https://raw.githubusercontent.com/rigden-git/rigden.github.io/main/images/waste-bin.png"
+                    alt="Waste bin design inspiration"
+                >
+
+                <figcaption>
+                    <strong>PROJECT REFERENCE PICTURE</strong>
+                    <br>
+                    Inspiration image for the smart school waste station.
+                </figcaption>
+
+            </figure>
+
+            <!-- YOUR SKETCH -->
+            <figure class="media-placeholder project-media sketch-placeholder">
+
+                <span class="placeholder-icon">✎</span>
+
+                <figcaption>
+                    <strong>MY IDEA SKETCH</strong>
+                    <br>
+                    Space for a future hand-drawn sketch.
+                </figcaption>
+
+            </figure>
+
+        </div>
+
+        <!-- 02 HOW IT COULD WORK -->
+        <div class="project-content-block">
+            <p class="eyebrow">02 / HOW IT COULD WORK</p>
+
+            <h2>A Simple Concept</h2>
+
+            <p>
+                The station could have clearly labelled compartments
+                for the waste categories used by the school. A
+                distance sensor above each bin could estimate how
+                full it is. Indicator lights could show whether the
+                bin has plenty of space, is getting full, or needs
+                to be emptied.
+            </p>
+        </div>
+
+        <!-- 03 POSSIBLE PARTS -->
+        <div class="project-content-block">
+            <p class="eyebrow">03 / POSSIBLE PARTS</p>
+
+            <h2>What It Might Use</h2>
+
+            <ul class="plain-list">
+                <li>Separate, removable waste bins</li>
+                <li>A microcontroller such as an Arduino</li>
+                <li>Distance sensors to estimate the fill level</li>
+                <li>Indicator lights or a small display</li>
+                <li>A stable frame and a protected electronics enclosure</li>
+            </ul>
+        </div>
+
+        <!-- 04 WHY THIS IDEA -->
+        <div class="project-content-block">
+            <p class="eyebrow">04 / WHY THIS IDEA</p>
+
+            <h2>What I Could Learn</h2>
+
+            <p>
+                This idea could help me explore sensors, simple
+                electronics and designing useful objects for the
+                school. Before developing it, I would need to
+                understand the school's waste-sorting system and
+                decide where a station would be most useful.
+            </p>
+        </div>
+
+    </section>
+
+    <!-- PROJECT NAVIGATION -->
+    <nav class="project-pagination">
+        <a href="projects.html">← All projects</a>
+        <a href="plant-care.html">Next: Plant Care →</a>
+    </nav>
+
 </main>
-<footer class="site-footer"><span>© 2026 RIGDEN NIMA</span><span>PROJECT 01 · WASTE STATION IDEA</span><a href="projects.html">All projects ↑</a></footer>
-</body></html>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+    <span>© 2026 RIGDEN NIMA</span>
+    <span>PROJECT 01 · WASTE STATION IDEA</span>
+    <a href="projects.html">All projects ↑</a>
+</footer>
+
+</body>
+</html>
